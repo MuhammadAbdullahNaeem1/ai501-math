@@ -1,34 +1,292 @@
 {
-  "short": "AI 501",
-  "subtitle": "Mathematics for AI \u00b7 Fall 2026",
-  "nav": [
-    {"id": "index", "title": "Home", "file": "index.md"},
-    {"id": "start-here", "title": "Start here (how to use)", "file": "start-here.md"},
-    {"section": "Lectures"},
-    {"id": "l00", "title": "L00 · Course Overview & ML", "children": [{"id": "l00-notes", "title": "Notes", "file": "lectures/l00.md"}, {"id": "l00-quiz", "title": "Practice quizzes", "file": "quizzes/l00-quiz.md"}]},
-    {"id": "l01", "title": "L01 · Vectors", "children": [{"id": "l01-notes", "title": "Notes", "file": "lectures/l01.md"}, {"id": "l01-quiz", "title": "Practice quizzes", "file": "quizzes/l01-quiz.md"}]},
-    {"id": "l02", "title": "L02 · Matrices & Linear Systems", "children": [{"id": "l02-notes", "title": "Notes", "file": "lectures/l02.md"}, {"id": "l02-quiz", "title": "Practice quizzes", "file": "quizzes/l02-quiz.md"}]},
-    {"id": "l03", "title": "L03 · Rank, Column & Null Space", "children": [{"id": "l03-notes", "title": "Notes", "file": "lectures/l03.md"}, {"id": "l03-quiz", "title": "Practice quizzes", "file": "quizzes/l03-quiz.md"}]},
-    {"id": "l04", "title": "L04 · Supervised Learning & kNN", "children": [{"id": "l04-notes", "title": "Notes", "file": "lectures/l04.md"}, {"id": "l04-quiz", "title": "Practice quizzes", "file": "quizzes/l04-quiz.md"}]},
-    {"id": "l05", "title": "L05 · Regression & Regularization", "children": [{"id": "l05-notes", "title": "Notes", "file": "lectures/l05.md"}, {"id": "l05-quiz", "title": "Practice quizzes", "file": "quizzes/l05-quiz.md"}]},
-    {"id": "l06", "title": "L06 · Eigenvalue Decomposition", "children": [{"id": "l06-notes", "title": "Notes", "file": "lectures/l06.md"}, {"id": "l06-quiz", "title": "Practice quizzes", "file": "quizzes/l06-quiz.md"}]},
-    {"id": "l07", "title": "L07 · Singular Value Decomposition", "children": [{"id": "l07-notes", "title": "Notes", "file": "lectures/l07.md"}, {"id": "l07-quiz", "title": "Practice quizzes", "file": "quizzes/l07-quiz.md"}]},
-    {"id": "l08", "title": "L08 · Curse of Dimensionality & PCA", "children": [{"id": "l08-notes", "title": "Notes", "file": "lectures/l08.md"}, {"id": "l08-quiz", "title": "Practice quizzes", "file": "quizzes/l08-quiz.md"}]},
-    {"id": "l09", "title": "L09 · Vector Calculus & Gradient Descent", "children": [{"id": "l09-notes", "title": "Notes", "file": "lectures/l09.md"}, {"id": "l09-quiz", "title": "Practice quizzes", "file": "quizzes/l09-quiz.md"}]},
-    {"section": "Quiz 7 (convexity · gradient descent)"},
-    {"id": "quiz7-prep", "title": "★ Quiz 7 prep: affine/convex, GD, PSet 8 P6–P9", "file": "quiz7-prep.md"},
-    {"section": "Quiz 6 (SVD · PCA · calculus)"},
-    {"id": "quiz6-prep", "title": "★ Quiz 6 prep: scope, Worksheet 4, mocks", "file": "quiz6-prep.md"},
-    {"id": "pset07-explained", "title": "★ PSet 7 explained in depth", "file": "psets/pset07-explained.md"},
-    {"section": "Mid exam (18 Oct)"},
-    {"id": "mid-guide", "title": "Mid guide & formula sheet", "file": "mids/mid-guide.md"},
-    {"id": "mid-mock-1", "title": "Mock Mid 1", "file": "mids/mock-1.md"},
-    {"id": "mid-mock-2", "title": "Mock Mid 2", "file": "mids/mock-2.md"},
-    {"id": "mid-mock-3", "title": "Mock Mid 3", "file": "mids/mock-3.md"},
-    {"id": "mid-mock-4", "title": "★ Mock Mid 4 (official format)", "file": "mids/mock-4.md"},
-    {"id": "cheatsheet", "title": "★ Cheat sheet (2 sheets, 4 sides)", "file": "mids/cheatsheet-page.md"},
-    {"section": "Archive"},
-    {"id": "quizzes-2026", "title": "Real quizzes 2026 (solved)", "file": "quizzes-2026.md"},
-    {"id": "resources", "title": "PDFs, problem sets & past papers", "file": "resources.md"}
-  ]
+ "short": "AI 501",
+ "subtitle": "Mathematics for AI · Fall 2026",
+ "nav": [
+  {
+   "id": "index",
+   "title": "Home",
+   "file": "index.md"
+  },
+  {
+   "id": "start-here",
+   "title": "Start here (how to use)",
+   "file": "start-here.md"
+  },
+  {
+   "section": "Lectures"
+  },
+  {
+   "id": "l00",
+   "title": "L00 · Course Overview & ML",
+   "children": [
+    {
+     "id": "l00-notes",
+     "title": "Notes",
+     "file": "lectures/l00.md"
+    },
+    {
+     "id": "l00-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l00-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l01",
+   "title": "L01 · Vectors",
+   "children": [
+    {
+     "id": "l01-notes",
+     "title": "Notes",
+     "file": "lectures/l01.md"
+    },
+    {
+     "id": "l01-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l01-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l02",
+   "title": "L02 · Matrices & Linear Systems",
+   "children": [
+    {
+     "id": "l02-notes",
+     "title": "Notes",
+     "file": "lectures/l02.md"
+    },
+    {
+     "id": "l02-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l02-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l03",
+   "title": "L03 · Rank, Column & Null Space",
+   "children": [
+    {
+     "id": "l03-notes",
+     "title": "Notes",
+     "file": "lectures/l03.md"
+    },
+    {
+     "id": "l03-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l03-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l04",
+   "title": "L04 · Supervised Learning & kNN",
+   "children": [
+    {
+     "id": "l04-notes",
+     "title": "Notes",
+     "file": "lectures/l04.md"
+    },
+    {
+     "id": "l04-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l04-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l05",
+   "title": "L05 · Regression & Regularization",
+   "children": [
+    {
+     "id": "l05-notes",
+     "title": "Notes",
+     "file": "lectures/l05.md"
+    },
+    {
+     "id": "l05-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l05-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l06",
+   "title": "L06 · Eigenvalue Decomposition",
+   "children": [
+    {
+     "id": "l06-notes",
+     "title": "Notes",
+     "file": "lectures/l06.md"
+    },
+    {
+     "id": "l06-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l06-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l07",
+   "title": "L07 · Singular Value Decomposition",
+   "children": [
+    {
+     "id": "l07-notes",
+     "title": "Notes",
+     "file": "lectures/l07.md"
+    },
+    {
+     "id": "l07-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l07-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l08",
+   "title": "L08 · Curse of Dimensionality & PCA",
+   "children": [
+    {
+     "id": "l08-notes",
+     "title": "Notes",
+     "file": "lectures/l08.md"
+    },
+    {
+     "id": "l08-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l08-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l09",
+   "title": "L09 · Vector Calculus & Gradient Descent",
+   "children": [
+    {
+     "id": "l09-notes",
+     "title": "Notes",
+     "file": "lectures/l09.md"
+    },
+    {
+     "id": "l09-quiz",
+     "title": "Practice quizzes",
+     "file": "quizzes/l09-quiz.md"
+    }
+   ]
+  },
+  {
+   "id": "l10",
+   "title": "L10 · Convex Optimization",
+   "children": [
+    {
+     "id": "l10-notes",
+     "title": "Notes",
+     "file": "lectures/l10.md"
+    }
+   ]
+  },
+  {
+   "id": "l11",
+   "title": "L11 · Support Vector Machines",
+   "children": [
+    {
+     "id": "l11-notes",
+     "title": "Notes",
+     "file": "lectures/l11.md"
+    }
+   ]
+  },
+  {
+   "id": "l12",
+   "title": "L12 · Probability Theory",
+   "children": [
+    {
+     "id": "l12-notes",
+     "title": "Notes",
+     "file": "lectures/l12.md"
+    }
+   ]
+  },
+  {
+   "section": "Quizzes 8 & 9 (Sunday · SVM · probability)"
+  },
+  {
+   "id": "quiz8-prep",
+   "title": "★ Quiz 8 prep: SVM (PSet 9, HW3, mocks)",
+   "file": "quiz8-prep.md"
+  },
+  {
+   "id": "quiz9-prep",
+   "title": "★ Quiz 9 prep: probability (formula sheet, mocks)",
+   "file": "quiz9-prep.md"
+  },
+  {
+   "section": "Quiz 7 (convexity · gradient descent)"
+  },
+  {
+   "id": "quiz7-prep",
+   "title": "★ Quiz 7 prep: affine/convex, GD, PSet 8 P6–P9",
+   "file": "quiz7-prep.md"
+  },
+  {
+   "section": "Quiz 6 (SVD · PCA · calculus)"
+  },
+  {
+   "id": "quiz6-prep",
+   "title": "★ Quiz 6 prep: scope, Worksheet 4, mocks",
+   "file": "quiz6-prep.md"
+  },
+  {
+   "id": "pset07-explained",
+   "title": "★ PSet 7 explained in depth",
+   "file": "psets/pset07-explained.md"
+  },
+  {
+   "section": "Mid exam (18 Oct)"
+  },
+  {
+   "id": "mid-guide",
+   "title": "Mid guide & formula sheet",
+   "file": "mids/mid-guide.md"
+  },
+  {
+   "id": "mid-mock-1",
+   "title": "Mock Mid 1",
+   "file": "mids/mock-1.md"
+  },
+  {
+   "id": "mid-mock-2",
+   "title": "Mock Mid 2",
+   "file": "mids/mock-2.md"
+  },
+  {
+   "id": "mid-mock-3",
+   "title": "Mock Mid 3",
+   "file": "mids/mock-3.md"
+  },
+  {
+   "id": "mid-mock-4",
+   "title": "★ Mock Mid 4 (official format)",
+   "file": "mids/mock-4.md"
+  },
+  {
+   "id": "cheatsheet",
+   "title": "★ Cheat sheet (2 sheets, 4 sides)",
+   "file": "mids/cheatsheet-page.md"
+  },
+  {
+   "section": "Archive"
+  },
+  {
+   "id": "quizzes-2026",
+   "title": "Real quizzes 2026 (solved)",
+   "file": "quizzes-2026.md"
+  },
+  {
+   "id": "resources",
+   "title": "PDFs, problem sets & past papers",
+   "file": "resources.md"
+  }
+ ]
 }

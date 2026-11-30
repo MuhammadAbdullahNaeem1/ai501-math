@@ -7,11 +7,13 @@ Fall 2026 · LUMS · Dr. Zubair Khalid · study notes, mock quizzes and mock mid
 <a href="resources.html">All PDFs</a>
 </div>
 
-## 🎯 Up next: Quiz 7 — affine & convex, gradient descent
+## 🎯 Up next (Sunday): Quiz 8 — SVM · Quiz 9 — probability
 
-**[Quiz 7 prep page](quiz7-prep.html)** — L09 slides 23–50 (Taylor, convex functions, gradient descent, SGD, mini-batch) and the last four problems of Problem Set 8, all explained step by step, plus two mock quizzes.
+**[Quiz 8 prep: SVM](quiz8-prep.html)** — checklist, a recipe for solving a hard SVM by hand, **all eight Problem Set 9 problems** worked step by step with diagrams, last year's SVM homework (2025 HW3 P8–P10), and two mock quizzes. Theory: [L11 SVM notes](l11-notes.html) (with the [L10 convex-optimisation](l10-notes.html) vocabulary).
 
-Earlier: [Quiz 6 prep](quiz6-prep.html) · [PSet 7 explained in depth](pset07-explained.html)
+**[Quiz 9 prep: probability](quiz9-prep.html)** — a one-page formula sheet, a method for every problem type, last year's probability quiz (2025 Quiz 6) solved, extra practice and two mock quizzes. Theory: [L12 probability notes](l12-notes.html), every slide tutorial problem worked.
+
+Earlier: [Quiz 7 prep](quiz7-prep.html) · [Quiz 6 prep](quiz6-prep.html) · [PSet 7 explained in depth](pset07-explained.html)
 
 ## Mid exam (done — 18 October)
 
@@ -31,6 +33,9 @@ Earlier: [Quiz 6 prep](quiz6-prep.html) · [PSet 7 explained in depth](pset07-ex
 | L07 | Definite matrices, singular value decomposition, rank, low-rank approximation | [notes](l07-notes.html) | [3 quizzes](l07-quiz.html) | [PDF](pdfs/lectures/L07-SVD.pdf) |
 | L08 | Curse of dimensionality, principal component analysis | [notes](l08-notes.html) | [3 quizzes](l08-quiz.html) | [PDF](pdfs/lectures/L08-PCA.pdf) |
 | L09 | Vector calculus: functions, derivatives, gradient, Jacobian, Hessian, Taylor, convexity, gradient descent | [notes](l09-notes.html) | [3 quizzes](l09-quiz.html) | [PDF](pdfs/lectures/L09-Vector-Calculus.pdf) |
+| L10 | Convex optimisation: standard form, LP, QP | [notes](l10-notes.html) | — | [PDF](pdfs/lectures/L10-Convex-Optimization.pdf) |
+| L11 | Support vector machines: hard and soft margin, hinge loss, kernels | [notes](l11-notes.html) | [Quiz 8 prep](quiz8-prep.html) | [PDF](pdfs/lectures/L11-SVM.pdf) |
+| L12 | Probability: Bayes, independence, random variables, expectation, entropy | [notes](l12-notes.html) | [Quiz 9 prep](quiz9-prep.html) | [PDF](pdfs/lectures/L12-Probability.pdf) |
 
 Every notes page starts with the lecture PDF, follows the slides in order, adds the revision-note examples and the problem-set and past-paper questions on that topic, and ends each section with a **★ Remember** line.
 

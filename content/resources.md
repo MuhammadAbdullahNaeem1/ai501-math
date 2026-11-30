@@ -12,11 +12,14 @@
 - [L07 Singular value decomposition](pdfs/lectures/L07-SVD.pdf)
 - [L08 Principal component analysis](pdfs/lectures/L08-PCA.pdf)
 - [L09 Vector calculus](pdfs/lectures/L09-Vector-Calculus.pdf)
+- [L10 Convex optimization overview](pdfs/lectures/L10-Convex-Optimization.pdf)
+- [L11 Support vector machines](pdfs/lectures/L11-SVM.pdf)
+- [L12 Probability theory](pdfs/lectures/L12-Probability.pdf)
 - [Course outline 2026](pdfs/AI501-Outline-2026.pdf)
 
 ## Revision notes (2026)
 
-[Vectors (traffic control)](pdfs/revision/R01-Vectors.pdf) · [Matrices (traffic networks)](pdfs/revision/R02-Matrices.pdf) · [Rank, spaces, kNN & metrics](pdfs/revision/R03-04-Rank-kNN.pdf) · [Linear & polynomial regression](pdfs/revision/R05-Regression.pdf) · [Ridge & lasso](pdfs/revision/R06-Ridge-Lasso.pdf) · [Eigenvalue decomposition](pdfs/revision/R07-Eigen.pdf) · [SVD (flat-to-3D filter)](pdfs/revision/R08-SVD.pdf) · [PCA (two sensors)](pdfs/revision/R09-PCA.pdf) · [Vector calculus & gradient descent](pdfs/revision/R10-Vector-Calculus.pdf)
+[Vectors (traffic control)](pdfs/revision/R01-Vectors.pdf) · [Matrices (traffic networks)](pdfs/revision/R02-Matrices.pdf) · [Rank, spaces, kNN & metrics](pdfs/revision/R03-04-Rank-kNN.pdf) · [Linear & polynomial regression](pdfs/revision/R05-Regression.pdf) · [Ridge & lasso](pdfs/revision/R06-Ridge-Lasso.pdf) · [Eigenvalue decomposition](pdfs/revision/R07-Eigen.pdf) · [SVD (flat-to-3D filter)](pdfs/revision/R08-SVD.pdf) · [PCA (two sensors)](pdfs/revision/R09-PCA.pdf) · [Vector calculus & gradient descent](pdfs/revision/R10-Vector-Calculus.pdf) · [SVM (separating-line problem)](pdfs/revision/R11-SVM.pdf)
 
 Worked-problems notebook for matrices (symmetric–skew split, left pseudo-inverse, transformations, inverses): [view on GitHub](https://github.com/MuhammadAbdullahNaeem1/ai501-math/blob/main/pdfs/revision/R02-Matrices-Worked-Problems.ipynb) · [download .ipynb](pdfs/revision/R02-Matrices-Worked-Problems.ipynb)
 
@@ -32,6 +35,7 @@ Worked-problems notebook for matrices (symmetric–skew split, left pseudo-inver
 | PSet 6 — ridge, eigen | [PDF](pdfs/psets/PSet-06.pdf) | [PDF](pdfs/psets/PSet-06-Solution.pdf) |
 | PSet 7 — SVD and PCA | [PDF](pdfs/psets/PSet-07.pdf) | solutions inside the PDF |
 | PSet 8 — vector calculus, gradient descent | [PDF](pdfs/psets/PSet-08.pdf) | worked in [L09 notes](l09-notes.html) |
+| PSet 9 — support vector machines | [PDF](pdfs/psets/PSet-09-with-Solutions.pdf) | (solutions inside; every problem worked on the [Quiz 8 prep page](quiz8-prep.html)) |
 | Tutorial 1 — Gram matrix, 3-D least squares | [PDF](pdfs/psets/Tutorial-01.pdf) | |
 | Worksheet 2 — rank, confusion matrix, curse of dimensionality | [PDF](pdfs/psets/Worksheet-02.pdf) | (solutions inside) |
 | Worksheet 3 — least squares, singular cubic | [PDF](pdfs/psets/Worksheet-03.pdf) | worked in [L05 notes](l05-notes.html) |

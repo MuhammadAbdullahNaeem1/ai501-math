@@ -94,7 +94,7 @@ function renderBlocks(src, store) {
     if (c.type === 'figs') {
       const items = c.children.map(x => x.md || '').join('\n').split('\n').map(l => l.trim()).filter(Boolean);
       return `<div class="figs">${items.map(l => { const [f, cap] = l.split('|');
-        return `<figure><a href="assets/fig/${f}.jpg" class="zoom"><img src="assets/fig/${f}.jpg" alt="${cap || ''}" loading="lazy" decoding="async"></a><figcaption>Slide ${f.replace(/^l(\d+)-p0?/, 'L$1 · p')} — ${cap || ''}</figcaption></figure>`; }).join('')}</div>`;
+        return `<figure><a href="assets/fig/${f}.jpg" class="zoom"><img src="assets/fig/${f}.jpg" alt="${cap || ''}" loading="lazy" decoding="async"></a><figcaption>${/^l\d+-p/.test(f) ? 'Slide ' + f.replace(/^l(\d+)-p0?/, 'L$1 · p') : 'Diagram'} — ${cap || ''}</figcaption></figure>`; }).join('')}</div>`;
     }
     if (c.type === 'background' || c.type === 'derive') {
       const lab = c.type === 'background' ? 'Background you need' : 'Where does this come from?';
