@@ -13,6 +13,39 @@
    "file": "start-here.md"
   },
   {
+   "section": "★ Final exam (Notes 07–13 · PSets 07–10)"
+  },
+  {
+   "id": "final-review",
+   "title": "★ One-page final review (start here)",
+   "file": "final/final-review.md"
+  },
+  {
+   "id": "final-formulas",
+   "title": "★ Formula sheet + 6 cheat-sheet sides",
+   "file": "final/formulas.md"
+  },
+  {
+   "id": "final-past-paper",
+   "title": "Fall 2025 final + 2025 quizzes, solved",
+   "file": "final/past-paper.md"
+  },
+  {
+   "id": "final-mock",
+   "title": "Mock final (official format)",
+   "file": "final/mock-final.md"
+  },
+  {
+   "id": "pset08-explained",
+   "title": "PSet 8 explained (P1–P5)",
+   "file": "psets/pset08-explained.md"
+  },
+  {
+   "id": "pset10-explained",
+   "title": "PSet 10 explained (all 13)",
+   "file": "psets/pset10-explained.md"
+  },
+  {
    "section": "Lectures"
   },
   {
@@ -205,6 +238,17 @@
      "id": "l12-notes",
      "title": "Notes",
      "file": "lectures/l12.md"
+    }
+   ]
+  },
+  {
+   "id": "l13",
+   "title": "L13 · Logistic Regression (to the boundary)",
+   "children": [
+    {
+     "id": "l13-notes",
+     "title": "Notes",
+     "file": "lectures/l13.md"
     }
    ]
   },

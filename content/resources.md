@@ -52,3 +52,9 @@ Worked-problems notebook for matrices (symmetric–skew split, left pseudo-inver
 ## Books
 
 Deisenroth, Faisal & Ong, *Mathematics for Machine Learning* (free at mml-book.github.io) · Boyd & Vandenberghe, *Introduction to Applied Linear Algebra* (free at web.stanford.edu/~boyd/vmls).
+
+## Final exam material
+
+- Notes 13 slides: [L13 Logistic Regression](pdfs/lectures/L13-Logistic-Regression.pdf)
+- [Problem Set 10 with solutions](pdfs/psets/PSet-10-with-Solutions.pdf)
+- Fall 2025 final: [Part I (MCQs)](pdfs/past/Final-2025-Part1.pdf) · [Part II (with solutions)](pdfs/past/Final-2025-Part2.pdf)

@@ -362,3 +362,9 @@ details.oq-fold .oq-body li { margin: .3rem 0; }
 @media (max-width: 420px) { .steps .eq .katex-display > .katex, .katex-display > .katex { font-size: 1em; } }
 .steps .katex-display, .result .katex-display { text-align: left; }
 .steps .katex-display > .katex, .result .katex-display > .katex { text-align: left; }
+
+/* final cheat-sheet sides */
+.sheet-imgs { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 1rem; margin: 1.2rem 0 1.6rem; }
+.sheet-imgs a { display: block; border: 1px solid var(--rule); border-radius: 8px; overflow: hidden; background: #fff; cursor: zoom-in; }
+.sheet-imgs img { display: block; width: 100%; height: auto; aspect-ratio: 1240 / 1754; }
+@media (max-width: 700px) { .sheet-imgs { grid-template-columns: 1fr; } }
