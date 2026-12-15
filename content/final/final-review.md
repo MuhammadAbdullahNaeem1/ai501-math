@@ -1,4 +1,4 @@
-# Final review — the whole syllabus on one page
+# Final review — the whole syllabus, taught from scratch, on one page
 
 **Scope (official):** Notes 07–13 and Problem Sets 07–10. Notes 13 (logistic regression) only **up to and including the decision boundary**. Expectation is tested **in proportion** to how briefly it was covered. Pre-mid ideas (rank, eigenvectors, least squares, norms) appear only as tools inside questions. Coding is not examinable.
 
@@ -13,109 +13,179 @@
 <a href="l13-notes.html">L13 logistic regression</a>
 </div>
 
-:::note How to use this page
-Read it top to bottom in one sitting. Each section has the **idea in one line**, the **formulas** in display form, **one worked example** with every step, the **trap** that MCQs use, and a **★ Remember** line. The deep notes are one click away in each heading's link. The drill at the very end is marked like a viva: say the reason out loud.
+:::note This page teaches, it does not just list
+Every topic on the syllabus is here, built up in the order you need it: **the problem** that makes the idea necessary, the **precise definition**, the **derivation** (so you can say it out loud in a viva), the **picture**, a **worked example** with every step, the **trap** MCQs use, and a **★ Remember** line. Pre-mid tools are recalled in a "Background you need" box the first time they appear. Read it top to bottom; the deep notes linked in each section have more examples if a topic feels thin.
 :::
 
 ## The course in one table
 
 | Notes | Topic | What the exam asks you to *do* | Deep notes |
 |---|---|---|---|
-| 07 | Definite matrices, SVD | test PD/PSD; compute $U,\Sigma,V$ of a 2×2; rank; best rank-$k$ error | [L07](l07-notes.html) |
+| 07 | Definite matrices, SVD | test PD/PSD; compute $U,\Sigma,V$ of a small matrix; rank; best rank-$k$ error | [L07](l07-notes.html) |
 | 08 | Curse of dimensionality, PCA | shell fraction $1-(1-\varepsilon)^d$; five PCA steps; choose $k$; size of $W$ | [L08](l08-notes.html) |
-| 09 | Gradient, Hessian, Taylor, convexity, GD | gradients of $a^\top x$, $x^\top Ax$, $\lVert Ax-b\rVert^2$; classify critical points; GD / SGD steps | [L09](l09-notes.html) |
+| 09 | Derivatives, gradient, Jacobian, Hessian, Taylor, convexity, GD | gradients of $a^\top x$, $x^\top Ax$, $\lVert Ax-b\rVert^2$; classify critical points; GD / SGD steps | [L09](l09-notes.html) |
 | 10 | Convex optimisation | standard form; LP at a vertex; QP needs $P\succeq0$ | [L10](l10-notes.html) |
 | 11 | SVM | margin $2/\lVert w\rVert$; hard and soft primal; slacks; hinge loss; kernels and feature maps | [L11](l11-notes.html) |
-| 12 | Probability | Bayes; independence; pmf, **pdf, CDF**; **expectation**, LOTUS, variance, covariance; entropy, KL | [L12](l12-notes.html) |
+| 12 | Probability | sets and axioms; Bayes; independence; counting; pmf, **pdf, CDF**; **expectation**, LOTUS, variance, covariance; entropy, KL | [L12](l12-notes.html) |
 | 13 | Logistic regression (to the boundary) | sigmoid facts; $P(y=1\mid x)$; boundary $\theta^\top x=0$; non-linear boundary from features | [L13](l13-notes.html) |
 
-:::remember The two links examiners love
-**PCA is the SVD of the centred data** (eigenvectors of $S$ = right singular vectors of $X_c$, $\lambda_i=\sigma_i^2/n$). **SVM and logistic regression both draw a hyperplane** $w^\top x+b=0$ (or $\theta^\top x=0$): SVM picks the one with the widest margin, logistic regression turns the signed score into a probability.
+:::remember The links examiners love (the course derives central results twice)
+**PCA = the SVD of the centred data** (eigenvectors of $S$ = right singular vectors of $X_c$, $\lambda_i=\sigma_i^2/n$). **Least squares is convex** three ways: its Hessian $2A^\top A\succeq0$, it is a QP, and gradient descent solves it. **SVM and logistic regression both draw a hyperplane** $w^\top x+b=0$: the SVM picks the widest-margin one, logistic regression turns the signed score into a probability. **Kernels, polynomial regression and non-linear logistic boundaries are the same trick**: add features, stay linear in the parameters.
 :::
 
 ---
 
 ## 1. Definite matrices (Notes 07)
 
-**Idea.** A symmetric $A$ is positive definite if the "energy" $x^\top Ax$ is positive in every direction: a bowl with one lowest point.
+### The problem
 
-:::def Definitions ($A$ symmetric, $n\times n$)
+In optimisation we meet expressions like $f(x)=x^\top Ax$ (the curvature term of a Taylor expansion, the loss of least squares). We need to know: is this a **bowl** (one lowest point), an **upside-down bowl**, or a **saddle**? The answer depends only on the matrix $A$.
+
+:::note Background you need — Quadratic forms and symmetric matrices
+For $x=(x_1,x_2)$ and $A=\begin{bmatrix}a&b\\b&c\end{bmatrix}$:
+$$
+x^\top Ax=\begin{bmatrix}x_1&x_2\end{bmatrix}\begin{bmatrix}a&b\\b&c\end{bmatrix}\begin{bmatrix}x_1\\x_2\end{bmatrix}=ax_1^2+2bx_1x_2+cx_2^2
+$$
+A number, built from the squares and the cross term. Only the symmetric part of $A$ matters ($x^\top Ax=x^\top\tfrac{A+A^\top}{2}x$), so we always take $A=A^\top$. A real symmetric matrix has **real eigenvalues** and **orthonormal eigenvectors**: $A=Q\Lambda Q^\top$ with $Q^\top Q=I$ (L06).
+:::
+
+:::def Definiteness ($A$ symmetric, $n\times n$)
 $$
 \begin{aligned}
-A\succ0 &\iff x^\top Ax>0\ \text{ for all }x\neq0 &&\text{(positive definite)}\\
-A\succeq0 &\iff x^\top Ax\ge0\ \text{ for all }x &&\text{(positive semi-definite)}\\
-A\prec0,\ A\preceq0 &\ \text{ — same with the signs flipped} &&\text{(negative (semi-)definite)}
+A\succ0 &\iff x^\top Ax>0\ \text{ for all }x\neq0 &&\text{(positive definite, PD)}\\
+A\succeq0 &\iff x^\top Ax\ge0\ \text{ for all }x &&\text{(positive semi-definite, PSD)}\\
+A\prec0 &\iff x^\top Ax<0\ \text{ for all }x\neq0 &&\text{(negative definite)}\\
+A\preceq0 &\iff x^\top Ax\le0\ \text{ for all }x &&\text{(negative semi-definite)}
 \end{aligned}
 $$
-Neither: **indefinite** (a saddle).
+If $x^\top Ax$ takes both signs, $A$ is **indefinite**.
 :::
 
-:::thm The eigenvalue test
-$A\succ0\iff$ every eigenvalue $\lambda_i>0$; $A\succeq0\iff$ every $\lambda_i\ge0$. For a 2×2 $\begin{bmatrix}a&b\\b&c\end{bmatrix}$: positive definite $\iff a>0$ and $\det=ac-b^2>0$.
-:::
+**Picture.** Plot $z=x^\top Ax$ over the plane. PD: a bowl, zero only at the origin. PSD but not PD: a trough (a valley floor along a line, where $x^\top Ax=0$). Indefinite: a saddle (up in one direction, down in another).
 
-:::derive why the eigenvalues decide it
+:::proof the eigenvalue test
 :::steps
-Write $x$ in the orthonormal eigenbasis of the symmetric $A=Q\Lambda Q^\top$
+Diagonalise the symmetric matrix and change coordinates
 $$
-y=Q^\top x
+A=Q\Lambda Q^\top,\qquad y=Q^\top x\quad(\text{a rotation, so }y=0\iff x=0)
 $$
-The energy becomes a weighted sum of squares
+The quadratic form becomes a weighted sum of squares
 $$
-x^\top Ax=x^\top Q\Lambda Q^\top x=y^\top\Lambda y=\lambda_1y_1^2+\cdots+\lambda_ny_n^2
+x^\top Ax=x^\top Q\Lambda Q^\top x=(Q^\top x)^\top\Lambda(Q^\top x)=y^\top\Lambda y=\lambda_1y_1^2+\lambda_2y_2^2+\cdots+\lambda_ny_n^2
 $$
-All $\lambda_i>0$ makes every term positive for $y\neq0$; one $\lambda_i<0$ lets you pick $y=e_i$ and get a negative value.
+If every $\lambda_i>0$, every term is $\ge0$ and at least one is $>0$ when $y\neq0$: positive. If some $\lambda_i<0$, choose $y=e_i$ (i.e. $x=q_i$, its eigenvector): $x^\top Ax=\lambda_i<0$.
 :::
 :::
 
-:::thm Gram matrices are always PSD
+:::thm Tests you can use in the exam
+$$
+A\succ0\iff\text{all }\lambda_i>0,\qquad A\succeq0\iff\text{all }\lambda_i\ge0,\qquad\text{indefinite}\iff\text{eigenvalues of both signs}
+$$
+For $2\times2$, since $\det A=\lambda_1\lambda_2$ and $\operatorname{tr}A=\lambda_1+\lambda_2$:
+$$
+\begin{bmatrix}a&b\\b&c\end{bmatrix}\succ0\iff a>0\ \text{and}\ ac-b^2>0;\qquad\det<0\Rightarrow\text{indefinite};\qquad\det=0\Rightarrow\text{singular (at best PSD)}
+$$
+:::
+
+:::example Prove $A=\begin{bmatrix}2&1\\1&4\end{bmatrix}\succ0$ three ways
+:::steps
+1 — Complete the square in the quadratic form
+$$
+x^\top Ax=2x_1^2+2x_1x_2+4x_2^2=(x_1+x_2)^2+x_1^2+3x_2^2>0\ \text{ unless }x_1=x_2=0
+$$
+2 — The $2\times2$ test
+$$
+a=2>0,\qquad ac-b^2=8-1=7>0
+$$
+3 — Eigenvalues from $\lambda^2-6\lambda+7=0$
+$$
+\lambda=3\pm\sqrt2\approx4.41,\ 1.59\quad(\text{both}>0)
+$$
+:::
+:::
+
+:::example Classify four more (each one is an MCQ pattern)
+| $A$ | key number | verdict |
+|---|---|---|
+| $\begin{bmatrix}4&2\\2&1\end{bmatrix}$ | $\det=0$, $\lambda=5,0$ | PSD, not PD: $x=(1,-2)$ gives $x^\top Ax=0$ |
+| $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ | $\det=-3$, $\lambda=3,-1$ | indefinite although every entry is positive |
+| $\begin{bmatrix}4&3\\3&2\end{bmatrix}$ | $\det=-1$, $\lambda=3\pm\sqrt{10}$ | indefinite (2025 Quiz 4's Hessian: a saddle) |
+| $\begin{bmatrix}-2&0\\0&-5\end{bmatrix}$ | $\lambda=-2,-5$ | negative definite (an upside-down bowl) |
+:::
+
+:::thm Gram matrices are always PSD (used all term)
+For any $A\in\mathbb R^{m\times n}$:
 $$
 x^\top(A^\top A)x=(Ax)^\top(Ax)=\lVert Ax\rVert^2\ge0
 $$
-So $A^\top A\succeq0$ always, and $A^\top A\succ0$ exactly when $Ax=0$ forces $x=0$ (independent columns). This is why the **singular values are real and non-negative**, and why least squares, ridge and the SVM objective are convex.
+So $A^\top A\succeq0$, and it is $\succ0$ exactly when $Ax=0$ forces $x=0$, i.e. **$A$ has independent columns**. Consequences: the eigenvalues of $A^\top A$ are $\ge0$, so **singular values $\sigma=\sqrt\lambda$ are real**; the least-squares Hessian $2A^\top A$ is PSD, so **least squares is convex**; ridge's $A^\top A+\lambda I\succ0$ is always invertible.
 :::
 
-:::example Classify four matrices
-| $A$ | eigenvalues | verdict |
-|---|---|---|
-| $\begin{bmatrix}2&1\\1&4\end{bmatrix}$ | $3\pm\sqrt2$ (both $>0$) | positive definite |
-| $\begin{bmatrix}4&2\\2&1\end{bmatrix}$ | $5,\ 0$ | PSD, not PD (singular) |
-| $\begin{bmatrix}1&2\\2&1\end{bmatrix}$ | $3,\ -1$ | indefinite |
-| $\begin{bmatrix}4&3\\3&2\end{bmatrix}$ | $3\pm\sqrt{10}$ ($\approx6.16,\ -0.16$) | indefinite (2025 Quiz 4 Hessian: a trap — positive diagonal is not enough) |
+:::warn Traps
+Positive **entries** ≠ positive definite. $\det>0$ alone is not enough ($-I$ has $\det=1$). Definiteness is defined for **symmetric** matrices.
 :::
 
-:::warn Trap
-Positive **entries** do not make a matrix positive definite ($\begin{bmatrix}1&2\\2&1\end{bmatrix}$). Check $\det$ or the eigenvalues.
+:::remember ★ Remember
+PD ⇔ $x^\top Ax>0$ ⇔ all $\lambda>0$ ⇔ (2×2) $a>0$, $\det>0$. $A^\top A$ is always PSD because $x^\top A^\top Ax=\lVert Ax\rVert^2$.
 :::
 
 ---
 
 ## 2. Singular value decomposition (Notes 07)
 
-**Idea.** *Every* matrix (any shape) rotates, stretches along perpendicular axes, and rotates again: a circle becomes an ellipse.
+### The problem
 
-:::figs
-l07-p15|Rotate (Vᵀ), stretch (Σ), rotate (U)
-:::
+Eigen-decomposition $A=Q\Lambda Q^{-1}$ only works for **square** matrices, and not even all of those. Data matrices are rectangular ($n$ samples × $d$ features). We want a decomposition that works for **every** matrix and tells us what it does geometrically, its rank, and how to compress it. That is the SVD, "the fundamental theorem of linear algebra".
 
 :::def SVD of $A\in\mathbb R^{m\times n}$
 $$
 A=U\Sigma V^\top,\qquad U\in\mathbb R^{m\times m},\ \ \Sigma\in\mathbb R^{m\times n},\ \ V\in\mathbb R^{n\times n}
 $$
-$U$, $V$ orthogonal; $\Sigma$ diagonal with $\sigma_1\ge\sigma_2\ge\cdots\ge0$. Column by column:
+- $U$ and $V$ are **orthogonal** ($U^\top U=I$, $V^\top V=I$): columns $u_i$ (left singular vectors) and $v_i$ (right singular vectors) are orthonormal.
+- $\Sigma$ is "diagonal" (zeros off the main diagonal) with the **singular values** $\sigma_1\ge\sigma_2\ge\cdots\ge0$.
+- It always exists. Rank $r$ = number of non-zero $\sigma_i$.
+
+Column by column, and as a sum of rank-1 pieces:
 $$
-Av_i=\sigma_iu_i,\qquad A=\sum_{i=1}^{r}\sigma_iu_iv_i^\top .
+Av_i=\sigma_iu_i,\qquad A^\top u_i=\sigma_iv_i,\qquad A=\sum_{i=1}^{r}\sigma_iu_iv_i^\top
 $$
 :::
 
-:::thm How to compute it
-$$
-A^\top A=V(\Sigma^\top\Sigma)V^\top,\qquad AA^\top=U(\Sigma\Sigma^\top)U^\top
-$$
-So $v_i$ = eigenvectors of $A^\top A$, $\sigma_i=\sqrt{\lambda_i(A^\top A)}$, and $u_i=\dfrac{Av_i}{\sigma_i}$ (this fixes the signs so that $A=U\Sigma V^\top$ really holds).
+:::figs
+l07-p15|Rotate (Vᵀ), stretch (Σ), rotate (U)
+l07-p17|The unit circle becomes an ellipse with semi-axes σ₁, σ₂
 :::
 
-:::example SVD of a 2×2, every step
+**Geometric meaning.** Read $Ax=U\Sigma V^\top x$ right to left: $V^\top$ **rotates** (changes to the basis $v_i$), $\Sigma$ **stretches** axis $i$ by $\sigma_i$ (and drops or adds dimensions), $U$ **rotates** into the output space. So every linear map turns the unit circle (sphere) into an **ellipse** (ellipsoid) whose semi-axes have lengths $\sigma_i$ along the directions $u_i$. The largest stretch of any unit vector is $\sigma_1=\lVert A\rVert_2$.
+
+:::proof how to compute it (and why singular values are non-negative)
+:::steps
+Multiply $A^\top$ by $A$ and use $U^\top U=I$
+$$
+A^\top A=(U\Sigma V^\top)^\top(U\Sigma V^\top)=V\Sigma^\top U^\top U\Sigma V^\top=V\,(\Sigma^\top\Sigma)\,V^\top
+$$
+This is an eigen-decomposition of the symmetric PSD matrix $A^\top A$: its eigenvectors are the $v_i$ and its eigenvalues are $\sigma_i^2$
+$$
+A^\top Av_i=\sigma_i^2v_i\quad\Longrightarrow\quad\sigma_i=\sqrt{\lambda_i(A^\top A)}\ \ge0
+$$
+Similarly $AA^\top=U(\Sigma\Sigma^\top)U^\top$ gives the $u_i$. To keep signs consistent, get $u_i$ from $v_i$
+$$
+u_i=\frac{Av_i}{\sigma_i}\qquad(\sigma_i>0)
+$$
+:::
+Non-negative because $\lambda_i(A^\top A)\ge0$ (Gram matrix, §1).
+:::
+
+:::def The recipe (6 steps)
+1. Form $A^\top A$ ($n\times n$; choose $AA^\top$ instead if it is smaller).
+2. Solve $\det(A^\top A-\lambda I)=0$; sort $\lambda_1\ge\lambda_2\ge\cdots$.
+3. $\sigma_i=\sqrt{\lambda_i}$.
+4. Unit eigenvectors $v_i$ of $A^\top A$.
+5. $u_i=Av_i/\sigma_i$ for each $\sigma_i>0$.
+6. If $U$ must be $m\times m$ and $m>r$, complete $u_{r+1},\dots,u_m$ with any orthonormal vectors (orthogonal to the others).
+:::
+
+:::example SVD of a square matrix, every step
 $$
 A=\begin{bmatrix}3&0\\4&5\end{bmatrix}
 $$
@@ -124,23 +194,26 @@ Step 1 — the Gram matrix
 $$
 A^\top A=\begin{bmatrix}3&4\\0&5\end{bmatrix}\begin{bmatrix}3&0\\4&5\end{bmatrix}=\begin{bmatrix}25&20\\20&25\end{bmatrix}
 $$
-Step 2 — its eigenvalues (characteristic equation)
+Step 2 — characteristic equation
 $$
-(25-\lambda)^2-400=0\quad\Longrightarrow\quad\lambda_1=45,\ \ \lambda_2=5
+(25-\lambda)^2-400=0\ \Longrightarrow\ 25-\lambda=\pm20\ \Longrightarrow\ \lambda_1=45,\ \ \lambda_2=5
 $$
 Step 3 — singular values
 $$
-\sigma_1=\sqrt{45}=3\sqrt5,\qquad\sigma_2=\sqrt5
+\sigma_1=\sqrt{45}=3\sqrt5\approx6.71,\qquad\sigma_2=\sqrt5\approx2.24
 $$
-Step 4 — right singular vectors (unit eigenvectors of $A^\top A$)
+Step 4 — unit eigenvectors: for $\lambda=45$, $\begin{bmatrix}-20&20\\20&-20\end{bmatrix}v=0$ gives $v\propto(1,1)$; for $\lambda=5$, $v\propto(1,-1)$
 $$
 v_1=\frac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix},\qquad v_2=\frac1{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix}
 $$
-Step 5 — left singular vectors from $u_i=Av_i/\sigma_i$
+Step 5 — left singular vectors
 $$
-u_1=\frac{1}{3\sqrt5}\cdot\frac1{\sqrt2}\begin{bmatrix}3\\9\end{bmatrix}=\frac1{\sqrt{10}}\begin{bmatrix}1\\3\end{bmatrix},\qquad u_2=\frac{1}{\sqrt5}\cdot\frac1{\sqrt2}\begin{bmatrix}3\\-1\end{bmatrix}=\frac1{\sqrt{10}}\begin{bmatrix}3\\-1\end{bmatrix}
+u_1=\frac{Av_1}{\sigma_1}=\frac{1}{3\sqrt5}\cdot\frac{1}{\sqrt2}\begin{bmatrix}3\\9\end{bmatrix}=\frac1{\sqrt{10}}\begin{bmatrix}1\\3\end{bmatrix},\qquad u_2=\frac{Av_2}{\sigma_2}=\frac{1}{\sqrt5}\cdot\frac{1}{\sqrt2}\begin{bmatrix}3\\-1\end{bmatrix}=\frac1{\sqrt{10}}\begin{bmatrix}3\\-1\end{bmatrix}
 $$
-Check: $u_1^\top u_2=\tfrac{3-3}{10}=0$ and $U\Sigma V^\top=A$ ✓ (verified in SymPy).
+Check orthogonality and reconstruction
+$$
+u_1^\top u_2=\tfrac{3-3}{10}=0,\qquad U\Sigma V^\top=A\ \checkmark\ (\text{SymPy})
+$$
 :::
 :::result
 $$
@@ -149,71 +222,167 @@ $$
 :::
 :::
 
-:::thm Rank and best low-rank approximation (Eckart–Young)
-$\operatorname{rank}A$ = number of non-zero singular values. Keeping the top $k$ terms,
+:::example A tall matrix: shapes and step 6
 $$
-A_k=\sum_{i=1}^k\sigma_iu_iv_i^\top,\qquad \lVert A-A_k\rVert_2=\sigma_{k+1},\qquad \lVert A-A_k\rVert_F=\sqrt{\sigma_{k+1}^2+\cdots+\sigma_r^2}
+A=\begin{bmatrix}1&1\\0&1\\1&0\end{bmatrix}\in\mathbb R^{3\times2}
 $$
-is the **best** rank-$k$ matrix. In the example, $A_1=\begin{bmatrix}1.5&1.5\\4.5&4.5\end{bmatrix}$ and $\lVert A-A_1\rVert_F=\sigma_2=\sqrt5$ ✓. Storage of $A_k$: $k(m+n+1)$ numbers instead of $mn$.
+:::steps
+Gram matrix and eigenvalues ($a\pm b$ pattern)
+$$
+A^\top A=\begin{bmatrix}2&1\\1&2\end{bmatrix},\qquad\lambda=3,\ 1,\qquad\sigma_1=\sqrt3,\ \sigma_2=1
+$$
+Right and left singular vectors
+$$
+v_1=\tfrac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix},\ v_2=\tfrac1{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix};\qquad u_1=\tfrac1{\sqrt6}\begin{bmatrix}2\\1\\1\end{bmatrix},\ u_2=\tfrac1{\sqrt2}\begin{bmatrix}0\\-1\\1\end{bmatrix}
+$$
+$U$ must be $3\times3$: complete with a unit vector orthogonal to both
+$$
+u_3=\tfrac1{\sqrt3}\begin{bmatrix}1\\-1\\-1\end{bmatrix},\qquad\Sigma=\begin{bmatrix}\sqrt3&0\\0&1\\0&0\end{bmatrix}\ (3\times2)
+$$
+:::
+:::
 
-**Noisy rank estimation:** singular values like $10,\ 2,\ 0.5,\ 0.01,\ 0.003$ → effective rank 2 or 3; look for the gap.
+:::thm Rank, the four subspaces, and the best low-rank approximation
+- $\operatorname{rank}A=r$ = number of non-zero singular values. $u_1,\dots,u_r$ span the **column space**; $v_{r+1},\dots,v_n$ span the **null space**.
+- **Rank estimation with noise:** measured data never has exact zeros. Singular values $10,\ 2,\ 0.5,\ 0.01,\ 0.003$ → effective rank 3 (or 2); look for the big **gap**.
+- **Eckart–Young:** keeping the $k$ largest terms gives the best rank-$k$ approximation in both norms:
+$$
+A_k=\sum_{i=1}^k\sigma_iu_iv_i^\top,\qquad\lVert A-A_k\rVert_2=\sigma_{k+1},\qquad\lVert A-A_k\rVert_F=\sqrt{\sigma_{k+1}^2+\cdots+\sigma_r^2}
+$$
+- Storage of $A_k$: $k(m+n+1)$ numbers instead of $mn$ (image compression, PSet 7).
+- $\lVert A\rVert_F^2=\sum_i\sigma_i^2$, $\lVert A\rVert_2=\sigma_1$.
+:::
+
+:::example Rank-1 approximation of the $2\times2$ example
+:::steps
+Keep the first term
+$$
+A_1=\sigma_1u_1v_1^\top=3\sqrt5\cdot\frac1{\sqrt{10}}\begin{bmatrix}1\\3\end{bmatrix}\cdot\frac1{\sqrt2}\begin{bmatrix}1&1\end{bmatrix}=\frac32\begin{bmatrix}1&1\\3&3\end{bmatrix}=\begin{bmatrix}1.5&1.5\\4.5&4.5\end{bmatrix}
+$$
+Error equals the dropped singular value
+$$
+A-A_1=\begin{bmatrix}1.5&-1.5\\-0.5&0.5\end{bmatrix},\qquad\lVert A-A_1\rVert_F=\sqrt{2.25+2.25+0.25+0.25}=\sqrt5=\sigma_2\ \checkmark
+$$
+:::
+:::
+
+:::thm SVD versus eigen-decomposition
+| | eigen-decomposition | SVD |
+|---|---|---|
+| exists for | some square matrices | **every** matrix |
+| bases | one basis (may be non-orthogonal) | two orthonormal bases |
+| numbers | $\lambda$ (can be negative or complex) | $\sigma\ge0$ |
+For a symmetric PSD matrix the two coincide; for a symmetric matrix $\sigma_i=|\lambda_i|$.
 :::
 
 :::warn Traps
-$\sigma_i$ are **not** the eigenvalues of $A$ (they are $\sqrt{\lambda(A^\top A)}$); they equal $|\lambda_i|$ only for symmetric $A$. SVD exists for **every** matrix; eigen-decomposition does not. Computing $u_i$ and $v_i$ separately from eigenvectors can give the wrong sign: use $u_i=Av_i/\sigma_i$.
+$\sigma_i$ are **not** the eigenvalues of $A$. Computing $u_i$ from $AA^\top$ and $v_i$ from $A^\top A$ separately can give the wrong signs: use $u_i=Av_i/\sigma_i$. Shapes: $U$ is $m\times m$, $V$ is $n\times n$, $\Sigma$ is $m\times n$.
 :::
 
 :::remember ★ Remember
-$v$ from $A^\top A$, $\sigma=\sqrt\lambda$, $u=Av/\sigma$. Rank = number of non-zero $\sigma$. Truncate the sum to compress, error $=\sigma_{k+1}$.
+$A^\top A=V\Sigma^\top\Sigma V^\top$: $v$ from $A^\top A$, $\sigma=\sqrt\lambda$, $u=Av/\sigma$. Rotate–stretch–rotate. Rank = number of non-zero $\sigma$. Truncate to compress; error $=\sigma_{k+1}$.
 :::
 
 ---
 
 ## 3. Curse of dimensionality and PCA (Notes 08)
 
-**Idea.** In high dimension, space is empty and all volume sits near the surface, so we need either huge data or fewer dimensions. PCA rotates the axes to the directions of greatest variance and drops the rest.
+### The problem
 
-:::thm The shell calculation
-The fraction of a unit $d$-cube (or ball) lying in the outer shell of thickness $\varepsilon$:
+kNN, density estimation and many other methods need training points **near** the query. In many dimensions there are no near points: space is huge and empty. We either need exponentially more data, or fewer dimensions. PCA gives fewer dimensions while losing as little information as possible.
+
+:::thm Illustration 1: counting cells
+Split each axis into $k$ bins. In $d$ dimensions there are $k^d$ cells. With $k=10$: $d=1$ needs 10 cells, $d=3$ needs 1,000, $d=10$ needs $10^{10}$. To keep every cell non-empty the data must grow **exponentially** with $d$.
+:::
+
+:::proof Illustration 2: almost all the volume is near the surface
+:::steps
+A unit cube $[0,1]^d$ has volume 1. The inner cube that stays at least $\varepsilon/2$ from each face has side $1-\varepsilon$
+$$
+\text{inner volume}=(1-\varepsilon)^d
+$$
+So the fraction in the outer shell is
 $$
 1-(1-\varepsilon)^d\ \xrightarrow{\ d\to\infty\ }\ 1
 $$
-$\varepsilon=0.1$: $d=1$: $0.1$; $d=10$: $0.65$; $d=50$: $0.995$. $\varepsilon=0.01$: $d=400$: $0.982$; $d=784$: $0.999$ (MNIST). Counting cells: $k$ bins per axis gives $k^d$ cells, so the data needed grows **exponentially** in $d$.
+:::
+| $d$ | 1 | 2 | 10 | 50 | 400 | 784 |
+|---|---|---|---|---|---|---|
+| shell, $\varepsilon=0.1$ | 0.1 | 0.19 | 0.65 | 0.995 | 1.000 | 1.000 |
+| shell, $\varepsilon=0.01$ | 0.01 | 0.02 | 0.096 | 0.395 | 0.982 | 0.999 |
+In 784 dimensions (an MNIST image) a 1% shell holds 99.9% of the volume: random points are all near the boundary and far from each other.
 :::
 
-:::def PCA in five steps (data $x_1,\dots,x_n\in\mathbb R^d$)
+**The saving grace.** Real data is not spread over all of $\mathbb R^d$: it sits near a low-dimensional subspace or **manifold** (an object's orientation in a 1-million-pixel image is effectively one number). And real data is smooth, so interpolation works. Hence **dimensionality reduction**: find a map $z=f(x)$ from $\mathbb R^d$ to $\mathbb R^k$, $k\ll d$, that keeps the information we care about.
+
+- **Feature extraction** builds new features from old ones (a map $f$), linear or non-linear.
+- Objective "**minimum information loss**" → **PCA** (linear, unsupervised). Objective "**maximum class discrimination**" → **LDA** (uses labels).
+- Why linear: simple to compute and analytically tractable.
+
+:::def PCA: what we want
+A linear map $z=W^\top(x-\mu)$ with $W\in\mathbb R^{d\times k}$ (orthonormal columns) such that
+1. the new features are **uncorrelated** (no redundancy left), and
+2. they have **large variance** (they keep the spread, i.e. the information).
+
+Size of $W$: the best plane for 4-D data has $W\in\mathbb R^{4\times2}$; for 100-D data $W\in\mathbb R^{100\times2}$.
+:::
+
+:::note Background you need — Variance and covariance of data
+For centred features $\tilde x_i=x_i-\mu$: the variance of feature $j$ is $\tfrac1n\sum_i\tilde x_{ij}^2$, and the covariance of features $j,k$ is $\tfrac1n\sum_i\tilde x_{ij}\tilde x_{ik}$ (positive: they rise together; zero: no linear relation). Stack them into the **covariance matrix** $S$, $d\times d$: variances on the diagonal, covariances off it. $S=\tfrac1nX_c^\top X_c$ is a Gram matrix, so it is **symmetric PSD** (§1).
+:::
+
+:::proof why the principal directions are eigenvectors of $S$
+:::steps
+Project the centred data onto a unit direction $q$: $z_i=q^\top\tilde x_i$. Its variance is
+$$
+\frac1n\sum_iz_i^2=\frac1n\sum_iq^\top\tilde x_i\tilde x_i^\top q=q^\top Sq
+$$
+Maximise it subject to $q^\top q=1$ with a Lagrange multiplier
+$$
+\mathcal L=q^\top Sq-\lambda(q^\top q-1),\qquad\nabla_q\mathcal L=2Sq-2\lambda q=0\ \Longrightarrow\ Sq=\lambda q
+$$
+At such a $q$ the variance equals the eigenvalue
+$$
+q^\top Sq=\lambda\,q^\top q=\lambda
+$$
+:::
+So the best direction is the eigenvector with the **largest** eigenvalue, the next best (orthogonal to it) the second, and so on. Orthogonal eigenvectors make the new features uncorrelated:
+$$
+\operatorname{cov}(z)=W^\top SW=\operatorname{diag}(\lambda_1,\dots,\lambda_k)
+$$
+:::
+
+:::def PCA in five steps
 :::steps
 1. Sample mean
 $$
 \mu=\frac1n\sum_{i=1}^nx_i
 $$
-2. Centre the data (rows of $X_c$ are $(x_i-\mu)^\top$)
+2. Subtract the mean (rows of $X_c$ are $\tilde x_i^\top$)
 $$
 \tilde x_i=x_i-\mu
 $$
-3. Covariance matrix, $d\times d$, symmetric PSD (the course divides by $n$; $n-1$ gives the same directions)
+3. Covariance matrix (the course divides by $n$; dividing by $n-1$ gives the same directions)
 $$
-S=\frac1n\sum_{i=1}^n\tilde x_i\tilde x_i^\top=\frac1nX_c^\top X_c
+S=\frac1n\sum_{i=1}^n\tilde x_i\tilde x_i^\top=\frac1nX_c^\top X_c\in\mathbb R^{d\times d}
 $$
 4. Eigen-decomposition, eigenvalues sorted
 $$
-S=Q\Lambda Q^\top,\qquad \lambda_1\ge\lambda_2\ge\cdots\ge\lambda_d\ge0
+S=Q\Lambda Q^\top,\qquad\lambda_1\ge\lambda_2\ge\cdots\ge\lambda_d\ge0
 $$
 5. Keep the top $k$ eigenvectors and project
 $$
-W=\begin{bmatrix}q_1&\cdots&q_k\end{bmatrix}\in\mathbb R^{d\times k},\qquad z_i=W^\top(x_i-\mu)\in\mathbb R^k
+W=\begin{bmatrix}q_1&\cdots&q_k\end{bmatrix},\qquad z_i=W^\top(x_i-\mu)\in\mathbb R^k
 $$
 :::
 :::
 
-:::thm Choosing $k$ and why it works
+:::thm Choosing $k$, reconstruction, and the SVD link
 $$
-T(k)=\frac{\lambda_1+\cdots+\lambda_k}{\lambda_1+\cdots+\lambda_d}\quad(\text{fraction of variance kept; }T=0.8\text{ means }80\%)
+T(k)=\frac{\lambda_1+\cdots+\lambda_k}{\lambda_1+\cdots+\lambda_d}\qquad(T=1\text{ when }k=d;\ T=0.8\text{ means }80\%\text{ of the variance kept})
 $$
-- **Large variance:** the variance of the data along a unit $q$ is $q^\top Sq$, maximised by $q_1$ with value $\lambda_1$.
-- **Uncorrelated:** the covariance of $z$ is $W^\top SW=\operatorname{diag}(\lambda_1,\dots,\lambda_k)$ — PCA **decorrelates** the features.
-- **Link to SVD:** if $X_c=U\Sigma V^\top$ then $S=\tfrac1nV\Sigma^\top\Sigma V^\top$: principal directions = $V$, $\lambda_i=\sigma_i^2/n$.
-- **Size of $W$:** best plane for 4-D data: $4\times2$; for 100-D data: $100\times2$.
+- Reconstruction $\hat x=\mu+Wz$; the average squared reconstruction error is the sum of the **dropped** eigenvalues.
+- If $X_c=U\Sigma V^\top$, then $S=\tfrac1nX_c^\top X_c=V\big(\tfrac1n\Sigma^\top\Sigma\big)V^\top$: the principal directions are the **right singular vectors** and $\lambda_i=\sigma_i^2/n$.
 :::
 
 :::figs
@@ -226,11 +395,11 @@ Mean and centred data
 $$
 \mu=\begin{bmatrix}2.5\\2.5\end{bmatrix},\qquad X_c=\begin{bmatrix}-1.5&-0.5\\-0.5&-1.5\\0.5&1.5\\1.5&0.5\end{bmatrix}
 $$
-Covariance (divide by $n=4$)
+Covariance: e.g. $S_{11}=\tfrac14(2.25+0.25+0.25+2.25)=1.25$, $S_{12}=\tfrac14(0.75+0.75+0.75+0.75)=0.75$
 $$
 S=\frac14X_c^\top X_c=\begin{bmatrix}1.25&0.75\\0.75&1.25\end{bmatrix}
 $$
-Eigenvalues and eigenvectors ($\lambda=a\pm b$ for this symmetric pattern)
+Eigen-pairs (a matrix $\begin{bmatrix}a&b\\b&a\end{bmatrix}$ has $\lambda=a\pm b$ with vectors $(1,1)$, $(1,-1)$)
 $$
 \lambda_1=2,\ q_1=\tfrac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix};\qquad\lambda_2=0.5,\ q_2=\tfrac1{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix}
 $$
@@ -238,220 +407,576 @@ Variance kept with $k=1$
 $$
 T(1)=\frac{2}{2+0.5}=0.8
 $$
-New 1-D features $z_i=q_1^\top\tilde x_i$
+New features $z_i=q_1^\top\tilde x_i$, and their variance
 $$
 z=\big(-\sqrt2,\ -\sqrt2,\ \sqrt2,\ \sqrt2\big),\qquad\frac14\sum z_i^2=2=\lambda_1\ \checkmark
 $$
 :::
+Reading: the two features move together (positive covariance), so one combined feature, "feature 1 + feature 2", keeps 80% of the spread.
 :::
 
-:::warn Traps
-Forgetting to **centre** (then you get the direction to the mean, not the spread). Features on different scales: **standardise** first. PCA ignores labels: maximum variance need not separate classes (that is LDA's job). PCA is linear.
+:::warn Practical points and limitations (slide 27)
+- **Normalise first:** subtract each feature's mean and divide by its standard deviation, or a feature measured in large units dominates.
+- PCA **decorrelates** features.
+- PCA ignores labels: the direction of maximum variance may not separate the classes. Fix: **LDA** (directions of best class separation).
+- PCA is linear: a curved manifold needs non-linear methods.
 :::
 
 :::remember ★ Remember
-Mean → centre → $S=\tfrac1nX_c^\top X_c$ → eigenvectors → top $k$. Variance kept $=\sum_{i\le k}\lambda_i/\sum\lambda_i$. Same answer as the SVD of $X_c$.
+Curse: shell $1-(1-\varepsilon)^d\to1$, cells $k^d$. PCA: mean → centre → $S=\tfrac1nX_c^\top X_c$ → eigenvectors → top $k$; variance along $q$ is $q^\top Sq$, maximised by the top eigenvector; kept fraction $\sum_{i\le k}\lambda_i/\sum\lambda_i$; same answer as the SVD of $X_c$.
 :::
 
 ---
 
 ## 4. Vector calculus (Notes 09)
 
-**Idea.** The gradient points uphill (steepest ascent) and is perpendicular to contours; the Hessian measures curvature; Taylor gives a local quadratic map.
+### The problem
 
-:::def The three derivative objects
+Training a model means choosing parameters that make a loss small. A loss is a function of many variables, so we need derivatives in many variables: which direction is downhill (gradient), how the ground curves (Hessian), and what the function looks like near a point (Taylor).
+
+:::def Functions we meet
+A function $f$ maps inputs to outputs. In this course: $f:\mathbb R\to\mathbb R$ (one variable), $f:\mathbb R^n\to\mathbb R$ (a loss of $n$ parameters, a **scalar field**), and $f:\mathbb R^n\to\mathbb R^m$ (a vector of outputs, e.g. a layer of a network). Examples: linear regression $f(x)=\theta^\top x$; a quadratic $x^\top Ax$; the sigmoid $\sigma(z)$.
+:::
+
+### 4.1 The derivative in one variable
+
+:::def Derivative
+The slope of the tangent: the limit of the slope of secants
 $$
-f:\mathbb R^n\to\mathbb R:\ \nabla f=\begin{bmatrix}\partial f/\partial x_1\\\vdots\\\partial f/\partial x_n\end{bmatrix}\in\mathbb R^n,\qquad H=\nabla^2f=\Big[\frac{\partial^2f}{\partial x_i\partial x_j}\Big]\in\mathbb R^{n\times n}\ (\text{symmetric})
+f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}
 $$
+:::
+
+Picture: zoom in on a smooth curve and it looks like a straight line of slope $f'(x)$. So $f(x+h)\approx f(x)+f'(x)h$ for small $h$.
+
+:::thm Rules
 $$
-f:\mathbb R^n\to\mathbb R^m:\ J=\Big[\frac{\partial f_i}{\partial x_j}\Big]\in\mathbb R^{m\times n}\quad(\text{rows = outputs, columns = inputs})
+(f+g)'=f'+g',\qquad(fg)'=f'g+fg',\qquad\Big(\frac fg\Big)'=\frac{f'g-fg'}{g^2},\qquad\big(f(g(x))\big)'=f'(g(x))\,g'(x)
 $$
+Useful derivatives: $(x^n)'=nx^{n-1}$, $(e^x)'=e^x$, $(\ln x)'=1/x$, $(\sin x)'=\cos x$, $(\cos x)'=-\sin x$.
+:::
+
+:::example The sigmoid's derivative (PSet 8 P1)
+:::steps
+Chain rule on $\sigma(x)=(1+e^{-x})^{-1}$
+$$
+\sigma'(x)=-(1+e^{-x})^{-2}\cdot(-e^{-x})=\frac{e^{-x}}{(1+e^{-x})^2}
+$$
+Split into two factors; the second is $1-\sigma$
+$$
+\sigma'(x)=\frac{1}{1+e^{-x}}\cdot\frac{e^{-x}}{1+e^{-x}}=\sigma(x)\big(1-\sigma(x)\big)
+$$
+:::
+:::
+
+### 4.2 Partial derivatives and the gradient
+
+:::def Partial derivative and gradient ($f:\mathbb R^n\to\mathbb R$)
+$\partial f/\partial x_i$: differentiate in $x_i$ treating every other variable as a constant. The **gradient** collects them in a **column** the same size as $x$:
+$$
+\nabla f(x)=\begin{bmatrix}\partial f/\partial x_1\\\vdots\\\partial f/\partial x_n\end{bmatrix}\in\mathbb R^n
+$$
+:::
+
+:::example $f(x,y)=x^2y+3y$ at $(1,2)$
+:::steps
+Partials (hold the other variable fixed)
+$$
+\frac{\partial f}{\partial x}=2xy,\qquad\frac{\partial f}{\partial y}=x^2+3
+$$
+Gradient at the point
+$$
+\nabla f(1,2)=\begin{bmatrix}4\\4\end{bmatrix}
+$$
+Rate of change along a unit direction $u=(0.6,\ 0.8)$ (the directional derivative)
+$$
+\nabla f^\top u=4(0.6)+4(0.8)=5.6\ \le\ \lVert\nabla f\rVert=4\sqrt2\approx5.66
+$$
+:::
+:::
+
+:::proof why the gradient is the direction of steepest ascent
+:::steps
+Near $x$, moving a small step $t$ along a unit vector $u$
+$$
+f(x+tu)\approx f(x)+t\,\nabla f(x)^\top u
+$$
+By Cauchy–Schwarz, the rate $\nabla f^\top u$ is largest when $u$ points along $\nabla f$
+$$
+\nabla f^\top u\le\lVert\nabla f\rVert\,\lVert u\rVert=\lVert\nabla f\rVert,\qquad\text{equality at }u=\frac{\nabla f}{\lVert\nabla f\rVert}
+$$
+:::
+So $\nabla f$ points **uphill fastest**, $-\nabla f$ downhill fastest, and along a contour ($f$ constant) the rate is 0, so **the gradient is perpendicular to the contours**.
+:::
+
+:::proof the identities, component by component
+:::steps
+Linear: $a^\top x=a_1x_1+\cdots+a_nx_n$, so $\partial/\partial x_k=a_k$
+$$
+\nabla_x(a^\top x)=a
+$$
+Quadratic: $x^\top Ax=\sum_i\sum_jA_{ij}x_ix_j$; $x_k$ appears in row $k$ and in column $k$
+$$
+\frac{\partial}{\partial x_k}x^\top Ax=\sum_jA_{kj}x_j+\sum_iA_{ik}x_i=(Ax)_k+(A^\top x)_k\ \Longrightarrow\ \nabla_x(x^\top Ax)=(A+A^\top)x
+$$
+Least squares: expand $\lVert Ax-b\rVert^2=x^\top A^\top Ax-2b^\top Ax+b^\top b$ and use the two rules ($A^\top A$ is symmetric)
+$$
+\nabla_x\lVert Ax-b\rVert^2=2A^\top Ax-2A^\top b=2A^\top(Ax-b)
+$$
+:::
 :::
 
 :::thm The identities you will use in every question
 $$
 \begin{aligned}
-\nabla_x(a^\top x)&=a\\
-\nabla_x(x^\top Ax)&=(A+A^\top)x\ \ =2Ax\ \text{ if }A\text{ symmetric}\\
-\nabla_x\lVert x\rVert^2&=2x\\
-\nabla_x\lVert Ax-b\rVert^2&=2A^\top(Ax-b),\qquad \nabla^2=2A^\top A\\
-\nabla_x\tfrac12x^\top Qx+c^\top x&=Qx+c,\qquad\nabla^2=Q\quad(Q\text{ symmetric})
+\nabla_x(a^\top x)&=a &&\nabla_x\lVert x\rVert^2=2x\\
+\nabla_x(x^\top Ax)&=(A+A^\top)x &&=2Ax\ \text{ if }A=A^\top\\
+\nabla_x\lVert Ax-b\rVert^2&=2A^\top(Ax-b) &&\nabla^2=2A^\top A\\
+\nabla_x\big(\tfrac12x^\top Qx+c^\top x\big)&=Qx+c &&\nabla^2=Q\quad(Q=Q^\top)
 \end{aligned}
 $$
-Chain rule: $\dfrac{d}{dx}f(g(x))=f'(g(x))\,\nabla g$; for several paths, **multiply along each path and add over paths**.
 :::
 
-:::example Fall 2025 final Q1 in four lines: $f(x)=\lVert Ax\rVert_2^2$
+:::thm Chain rule in many variables
+If $f$ depends on $x$ through intermediate variables, **multiply the derivatives along each path from $x$ to $f$ and add over the paths**. For a scalar inside: $\nabla_xf(g(x))=f'(g(x))\,\nabla g(x)$.
+:::
+
+:::example PSet 8 P2 and P3
 :::steps
-Quadratic form
+P2: $f=\log(1+z)$, $z=x^\top x$; outer derivative (scalar) times inner gradient ($\mathbb R^D$)
 $$
-f(x)=(Ax)^\top(Ax)=x^\top A^\top Ax
+\nabla_xf=\frac{1}{1+z}\cdot2x=\frac{2x}{1+x^\top x}\in\mathbb R^D
 $$
-Gradient, using $\nabla x^\top Bx=(B+B^\top)x$ with $B=A^\top A$ symmetric
+P3: $\operatorname{tr}(xx^\top)$ adds the diagonal $x_1^2+\cdots+x_D^2$, and $\operatorname{tr}(\sigma^2I)=D\sigma^2$ is a constant
 $$
-\nabla f(x)=2A^\top Ax
+f=x^\top x+D\sigma^2\ \Longrightarrow\ \nabla f=2x
 $$
-Hessian
+:::
+:::
+
+### 4.3 The Jacobian
+
+:::def Jacobian of $f:\mathbb R^n\to\mathbb R^m$
+All first partials in an $m\times n$ matrix: **row $i$ = gradient of output $i$ (transposed), column $j$ = input $j$**.
 $$
-\nabla^2f(x)=2A^\top A
+J=\begin{bmatrix}\dfrac{\partial f_1}{\partial x_1}&\cdots&\dfrac{\partial f_1}{\partial x_n}\\\vdots&&\vdots\\\dfrac{\partial f_m}{\partial x_1}&\cdots&\dfrac{\partial f_m}{\partial x_n}\end{bmatrix}\in\mathbb R^{m\times n}
 $$
-Convex, because the Hessian is PSD
+It is the best linear approximation: $f(x+\delta)\approx f(x)+J\delta$. For $f(x)=Ax$, $J=A$.
+:::
+
+:::example $f(x_1,x_2)=\begin{bmatrix}x_1x_2\\x_1+x_2^2\end{bmatrix}$
+$$
+J=\begin{bmatrix}x_2&x_1\\1&2x_2\end{bmatrix},\qquad J(1,2)=\begin{bmatrix}2&1\\1&4\end{bmatrix}
+$$
+Not symmetric in general (here it happens to be at this point); not square unless $m=n$.
+:::
+
+### 4.4 The Hessian and critical points
+
+:::def Hessian of $f:\mathbb R^n\to\mathbb R$
+$$
+H=\nabla^2f=\Big[\frac{\partial^2f}{\partial x_i\partial x_j}\Big]\in\mathbb R^{n\times n},\qquad H=H^\top\ \ (\text{mixed partials agree})
+$$
+It is the Jacobian of the gradient. It measures **curvature** in every direction: the second derivative along unit $u$ is $u^\top Hu$.
+:::
+
+:::thm Classifying a critical point ($\nabla f(x^*)=0$)
+$$
+H\succ0\Rightarrow\text{local minimum},\qquad H\prec0\Rightarrow\text{local maximum},\qquad H\text{ indefinite}\Rightarrow\text{saddle},\qquad H\text{ singular}\Rightarrow\text{test inconclusive}
+$$
+Why: near $x^*$ the gradient term vanishes and $f(x^*+\delta)\approx f(x^*)+\tfrac12\delta^\top H\delta$, so the sign of $\delta^\top H\delta$ (§1) decides.
+:::
+
+:::example Three critical points at the origin
+| $f$ | $H$ | verdict |
+|---|---|---|
+| $x^2+y^2$ | $\begin{bmatrix}2&0\\0&2\end{bmatrix}$ | minimum |
+| $x^2-y^2$ | $\begin{bmatrix}2&0\\0&-2\end{bmatrix}$ | saddle |
+| $2x^2+3xy+y^2$ | $\begin{bmatrix}4&3\\3&2\end{bmatrix}$, $\det=-1$ | saddle (2025 Quiz 4) |
+:::
+
+### 4.5 The Taylor series
+
+:::thm Taylor series: a local polynomial map of $f$
+One variable, around $x_0$:
+$$
+f(x)\approx T_n(x)=\sum_{k=0}^n\frac{f^{(k)}(x_0)}{k!}(x-x_0)^k
+$$
+Many variables, through second order:
+$$
+f(x_0+\delta)\approx f(x_0)+\nabla f(x_0)^\top\delta+\tfrac12\,\delta^\top H(x_0)\,\delta
+$$
+Order 1 is the tangent plane (used by gradient descent); order 2 adds the curvature (decides minima and step sizes).
+:::
+
+:::example PSet 8 P4 and P5
+:::steps
+$\sin x+\cos x$ at 0: derivatives cycle $1,1,-1,-1,1,1,\dots$
+$$
+T_5(x)=1+x-\frac{x^2}{2}-\frac{x^3}{6}+\frac{x^4}{24}+\frac{x^5}{120}
+$$
+$f=x^2+2xy+y^3$ at $(1,2)$: value, gradient, Hessian
+$$
+f=13,\qquad\nabla f=\begin{bmatrix}2x+2y\\2x+3y^2\end{bmatrix}=\begin{bmatrix}6\\14\end{bmatrix},\qquad H=\begin{bmatrix}2&2\\2&6y\end{bmatrix}=\begin{bmatrix}2&2\\2&12\end{bmatrix}
+$$
+Quadratic Taylor expansion
+$$
+f(x,y)\approx13+6(x-1)+14(y-2)+(x-1)^2+2(x-1)(y-2)+6(y-2)^2
+$$
+:::
+:::
+
+:::example Fall 2025 final Q1: $f(x)=\lVert Ax\rVert_2^2$
+:::steps
+Quadratic form with the symmetric $B=A^\top A$
+$$
+f(x)=x^\top A^\top Ax
+$$
+Gradient and Hessian
+$$
+\nabla f=2A^\top Ax,\qquad\nabla^2f=2A^\top A
+$$
+Convex: for any $z$
 $$
 z^\top(2A^\top A)z=2\lVert Az\rVert^2\ge0
 $$
 :::
 :::
 
-:::thm Taylor and critical points
-$$
-f(x_0+\delta)\approx f(x_0)+\nabla f(x_0)^\top\delta+\tfrac12\delta^\top H(x_0)\,\delta
-$$
-At a critical point ($\nabla f=0$): $H\succ0$ minimum, $H\prec0$ maximum, indefinite → saddle, singular → test inconclusive. 1-D: $\sin x+\cos x\approx1+x-\tfrac{x^2}2-\tfrac{x^3}6+\tfrac{x^4}{24}+\tfrac{x^5}{120}$.
-:::
-
-:::example $f(x,y)=x^2+2xy+y^3$ at $(1,2)$ (PSet 8 P5)
-:::steps
-Value, gradient and Hessian
-$$
-f(1,2)=13,\qquad\nabla f=\begin{bmatrix}2x+2y\\2x+3y^2\end{bmatrix}=\begin{bmatrix}6\\14\end{bmatrix},\qquad H=\begin{bmatrix}2&2\\2&6y\end{bmatrix}=\begin{bmatrix}2&2\\2&12\end{bmatrix}
-$$
-Second-order Taylor with $\delta=(x-1,\ y-2)$
-$$
-f\approx13+6(x-1)+14(y-2)+(x-1)^2+2(x-1)(y-2)+6(y-2)^2
-$$
-:::
-:::
-
 :::remember ★ Remember
-Gradient is a column the size of $x$; Jacobian is outputs × inputs; Hessian is symmetric. $\nabla\lVert Ax-b\rVert^2=2A^\top(Ax-b)$.
+Gradient: column, size of $x$, steepest ascent, ⟂ contours. Jacobian: outputs × inputs. Hessian: symmetric, curvature; its definiteness classifies critical points. $\nabla x^\top Ax=(A+A^\top)x$, $\nabla\lVert Ax-b\rVert^2=2A^\top(Ax-b)$.
 :::
 
 ---
 
 ## 5. Convexity and gradient descent (Notes 09)
 
-**Idea.** Convex means one valley, so a local minimum is global; gradient descent walks downhill in steps of size $\gamma$.
+### The problem
 
-:::def Convex set, convex function
-Set: the segment between any two points stays inside. Function (on a convex domain), for $\theta\in[0,1]$:
-$$
-f\big(\theta x+(1-\theta)y\big)\le\theta f(x)+(1-\theta)f(y)\qquad(\text{chord above the graph})
-$$
+Gradient descent only finds a point where the ground is flat. If the loss has several valleys, it might stop in a bad one. **Convex** functions have one valley: every local minimum is global. So we want to recognise convexity, and then walk downhill efficiently.
+
+:::def Convex combination, convex set
+A **convex combination** of $x$ and $y$ is $\theta x+(1-\theta)y$ with $\theta\in[0,1]$: a point on the segment between them ($\theta=1$ gives $x$, $\theta=\tfrac12$ the midpoint). An **affine** combination allows any $\theta$: the whole line. A set is **convex** if it contains the segment between any two of its points (a disc, a half-plane, a line; not a ring).
 :::
 
-:::thm Three tests and the closure rules
+:::def Convex function
+On a convex domain, for all $x,y$ and $\theta\in[0,1]$:
 $$
-\text{(1) } f''(x)\ge0\qquad\text{(2) } \nabla^2f(x)\succeq0\ \forall x\qquad\text{(3) } f(y)\ge f(x)+\nabla f(x)^\top(y-x)
+f\big(\theta x+(1-\theta)y\big)\ \le\ \theta f(x)+(1-\theta)f(y)
 $$
-Preserve convexity: non-negative weighted sums, composition with an affine map $f(Ax+b)$, pointwise max. **Not** preserved: difference $f-g$, product $fg$ (e.g. $x\cdot x^2=x^3$). Affine functions are both convex and concave. Jensen: $f(\mathbb E X)\le\mathbb E f(X)$.
+Left: the curve at the mixed point. Right: the chord at the same place. **The chord lies on or above the graph.** Concave: $-f$ is convex.
 :::
 
-:::def Gradient descent and its cousins
-$$
-x_{k+1}=x_k-\gamma\,\nabla f(x_k)
-$$
-- **Batch GD:** the gradient over all $N$ points, cost $O(ND)$ per update.
-- **SGD:** one random point per update, cost $O(D)$; noisy path, cheap steps.
-- **Mini-batch:** $B$ points; the usual compromise. One **epoch** = one pass over the data.
-- **Step size:** too large diverges, too small crawls. For a quadratic with Hessian $Q$: converges iff $0<\gamma<2/\lambda_{\max}(Q)$.
-:::
-
-:::example Two GD questions that keep appearing
-**(a) Quadratic (PSet 8 P6, P9c).** $Q=\begin{bmatrix}2&1\\1&4\end{bmatrix}$, $c=\begin{bmatrix}5\\3\end{bmatrix}$, $f=\tfrac12x^\top Qx+c^\top x$.
+:::example Check the definition with numbers: $f(x)=x^2$, $x=-1$, $y=3$, $\theta=0.25$
 :::steps
-Convex: eigenvalues $3\pm\sqrt2>0$. Minimiser from $\nabla f=Qx+c=0$
+Curve at the mixed point
+$$
+\theta x+(1-\theta)y=2,\qquad f(2)=4
+$$
+Chord at the same place
+$$
+0.25f(-1)+0.75f(3)=0.25+6.75=7\ \ge4\ \checkmark
+$$
+:::
+:::
+
+:::thm Jensen's inequality and why convexity matters
+For convex $f$ and a random variable $X$: $f(\mathbb E[X])\le\mathbb E[f(X)]$ (the definition with probabilities as weights). For convex $f$, **every local minimum is a global minimum**, and the set of minimisers is convex.
+:::
+
+:::proof local ⇒ global for a convex function
+:::steps
+Suppose $x^*$ is a local minimum but some $y$ has $f(y)<f(x^*)$. Points on the segment near $x^*$ satisfy
+$$
+f\big(\theta y+(1-\theta)x^*\big)\le\theta f(y)+(1-\theta)f(x^*)<f(x^*)\quad(0<\theta\le1)
+$$
+:::
+Taking $\theta$ tiny gives points arbitrarily close to $x^*$ with smaller values: a contradiction. So no such $y$ exists.
+:::
+
+:::thm Three tests
+$$
+\text{(1) }f''(x)\ge0\ \forall x\qquad\text{(2) }\nabla^2f(x)\succeq0\ \forall x\qquad\text{(3) }f(y)\ge f(x)+\nabla f(x)^\top(y-x)\ \forall x,y
+$$
+(3) says the graph lies above every tangent plane. Strict versions ($>0$, $\succ0$) give strictly convex (a unique minimiser).
+:::
+
+:::thm Examples and closure rules
+- Convex: affine $a^\top x+b$ (both convex and concave), $x^2$, $e^x$, $-\log x$, $|x|$, every norm, $\lVert Ax-b\rVert^2$ (Hessian $2A^\top A\succeq0$), quadratics with $Q\succeq0$.
+- Kept by: non-negative weighted sums $\sum w_if_i$; composition with an affine map $f(Ax+b)$; pointwise maximum $\max(f,g)$.
+- **Not** kept: $f-g$ ($0-x^2$), $fg$ ($x\cdot x^2=x^3$), composition with a non-affine map in general.
+:::
+
+:::example 2025 Quiz 4 Q3: an affine function is convex
+:::steps
+Substitute and split $b=\theta b+(1-\theta)b$
+$$
+a^\top\big(\theta x+(1-\theta)y\big)+b=\theta(a^\top x+b)+(1-\theta)(a^\top y+b)
+$$
+:::
+Equality, so "$\le$" holds: convex (and by the same equality, concave).
+:::
+
+### 5.1 Gradient descent
+
+:::def The optimisation problem and the algorithm
+$$
+\min_{x\in\mathbb R^n}f(x)\qquad\text{repeat:}\quad x_{k+1}=x_k-\gamma\,\nabla f(x_k)
+$$
+$\gamma>0$ is the **step size** (learning rate). Stop when $\lVert\nabla f\rVert$ is small or after a fixed number of iterations. Update all coordinates **simultaneously**.
+:::
+
+:::proof why a small step along $-\nabla f$ goes down
+:::steps
+First-order Taylor with $\delta=-\gamma\nabla f(x_k)$
+$$
+f(x_k-\gamma\nabla f)\approx f(x_k)-\gamma\,\nabla f^\top\nabla f=f(x_k)-\gamma\lVert\nabla f(x_k)\rVert^2<f(x_k)
+$$
+:::
+Decrease is guaranteed only for small enough $\gamma$ (the approximation must hold).
+:::
+
+:::example Step size on $f(x)=x^2$: where "$\gamma<2/\lambda_{\max}$" comes from
+:::steps
+The update
+$$
+x_{k+1}=x_k-\gamma\cdot2x_k=(1-2\gamma)\,x_k\quad\Longrightarrow\quad x_k=(1-2\gamma)^kx_0
+$$
+Converges iff the factor has size below 1
+$$
+|1-2\gamma|<1\iff0<\gamma<1=\frac{2}{f''}
+$$
+:::
+$\gamma=0.25$: halves each step. $\gamma=0.5$: lands on 0 in one step. $\gamma=1$: bounces $x_0,-x_0,\dots$ forever. $\gamma>1$: diverges. For a quadratic with Hessian $Q$ the same argument along each eigenvector gives $0<\gamma<2/\lambda_{\max}(Q)$.
+:::
+
+:::example PSet 8 P6 and P9(c): $f=\tfrac12x^\top Qx+c^\top x$, $Q=\begin{bmatrix}2&1\\1&4\end{bmatrix}$, $c=\begin{bmatrix}5\\3\end{bmatrix}$
+:::steps
+Convex: $\nabla^2f=Q$ with eigenvalues $3\pm\sqrt2>0$. Minimiser from $Qx+c=0$
 $$
 x^*=-Q^{-1}c=-\frac17\begin{bmatrix}4&-1\\-1&2\end{bmatrix}\begin{bmatrix}5\\3\end{bmatrix}=\begin{bmatrix}-17/7\\-1/7\end{bmatrix}
 $$
-One GD step from $x_0=0$, $\gamma=0.1$
+One GD step from $x_0=0$ with $\gamma=0.1$
 $$
-x_1=x_0-\gamma(Qx_0+c)=-0.1\begin{bmatrix}5\\3\end{bmatrix}=\begin{bmatrix}-0.5\\-0.3\end{bmatrix}
+x_1=x_0-0.1(Qx_0+c)=\begin{bmatrix}-0.5\\-0.3\end{bmatrix}
 $$
 Convergence range
 $$
 0<\gamma<\frac{2}{3+\sqrt2}\approx0.453
 $$
 :::
-**(b) Linear regression, one data point (2025 Quiz 4).** $h=\theta_0+\theta_1x$, $(x,y)=(2,5)$, $\theta_0=\theta_1=1$, $\alpha=0.1$, loss $\tfrac12(h-y)^2$.
+:::
+
+### 5.2 Gradient descent for linear regression
+
+:::def The loss and its gradient
+Model $h_\theta(x)=\theta^\top x$ (with $x_0=1$), data $(x_i,y_i)$, $i=1..n$:
+$$
+L(\theta)=\frac{1}{2n}\sum_{i=1}^n\big(h_\theta(x_i)-y_i\big)^2,\qquad\frac{\partial L}{\partial\theta_j}=\frac1n\sum_{i=1}^n\big(h_\theta(x_i)-y_i\big)x_{ij}
+$$
+Batch update: $\theta_j\leftarrow\theta_j-\alpha\,\frac1n\sum_i(h_\theta(x_i)-y_i)x_{ij}$ for every $j$ at once. In matrix form, $\nabla L=\tfrac1nX^\top(X\theta-y)$.
+:::
+
+**Why not the closed form $(X^\top X)^{-1}X^\top y$?** Inverting a $d\times d$ matrix costs about $d^3$ operations and needs all data in memory; GD needs only matrix–vector products and works for losses with no closed form (logistic regression, SVMs, networks).
+
+:::example One step (2025 Quiz 4 Q2): $(x,y)=(2,5)$, $\theta_0=\theta_1=1$, $\alpha=0.1$
 :::steps
 Error
 $$
-e=\theta_0+\theta_1x-y=1+2-5=-2
+e=\theta_0+\theta_1\cdot2-5=-2
 $$
-Gradients and the simultaneous update
+Gradients ($n=1$) and the simultaneous update
 $$
-\frac{\partial L}{\partial\theta_0}=e=-2,\quad\frac{\partial L}{\partial\theta_1}=e\,x=-4\quad\Longrightarrow\quad\theta_0=1.2,\ \ \theta_1=1.4
+\frac{\partial L}{\partial\theta_0}=e=-2,\quad\frac{\partial L}{\partial\theta_1}=e\cdot2=-4\quad\Longrightarrow\quad\theta_0=1.2,\ \ \theta_1=1.4
+$$
+:::
+:::
+
+:::thm Ridge regression (PSet 8 P8)
+$$
+L(\theta)=\frac1N\lVert y-X\theta\rVert^2+\lambda\lVert\theta\rVert^2,\qquad\nabla L=\frac2NX^\top(X\theta-y)+2\lambda\theta,\qquad\nabla^2L=\frac2NX^\top X+2\lambda I\succ0
+$$
+Setting $\nabla L=0$: $\theta^*=(X^\top X+N\lambda I)^{-1}X^\top y$. Strictly convex for $\lambda>0$.
+:::
+
+### 5.3 Stochastic and mini-batch gradient descent
+
+:::def Three versions (loss $L=\sum_nL_n$, one term per data point)
+| | uses per update | cost per update | path |
+|---|---|---|---|
+| batch GD | all $N$ points | $O(ND)$ | smooth |
+| SGD | 1 random point | $O(D)$ | noisy, cheap |
+| mini-batch | $B$ random points | $O(BD)$ | in between (the usual choice) |
+SGD update: $\theta\leftarrow\theta-\gamma\nabla L_n(\theta)$ with $n$ random (or cycling). One **epoch** = one pass through the data. The noise averages out, and it can even help escape flat regions; it is not guaranteed to converge faster.
+:::
+
+:::example Two SGD steps (Fall 2025 final Q9)
+$L=\frac1N\sum(y_i-x_i^\top w)^2$, $N=4$, $\eta=0.1$, $w^{(0)}=0$, samples $x_4=(2,1),y_4=4$ then $x_2=(0,1),y_2=2$.
+:::steps
+Per-sample gradient, with $2/N=1/2$
+$$
+g_i=\tfrac12x_i\big(x_i^\top w-y_i\big)
+$$
+Sample 4: residual $-4$
+$$
+g_4=\tfrac12\begin{bmatrix}2\\1\end{bmatrix}(-4)=\begin{bmatrix}-4\\-2\end{bmatrix},\qquad w^{(1)}=-0.1\,g_4=\begin{bmatrix}0.4\\0.2\end{bmatrix}
+$$
+Sample 2: residual $0.2-2=-1.8$
+$$
+g_2=\begin{bmatrix}0\\-0.9\end{bmatrix},\qquad w^{(2)}=\begin{bmatrix}0.4\\0.2\end{bmatrix}-0.1\begin{bmatrix}0\\-0.9\end{bmatrix}=\begin{bmatrix}0.4\\0.29\end{bmatrix}
 $$
 :::
 :::
 
 :::warn Traps
-SGD does **not** always converge faster (MCQ 2025 Q19); it is noisier. A positive-diagonal Hessian can still be indefinite. "Convex" needs the Hessian PSD **everywhere**, not at one point.
+SGD does **not** always converge faster (2025 MCQ). Convexity needs $\nabla^2f\succeq0$ **everywhere**, not at one point. $f-g$ and $fg$ of convex functions need not be convex.
+:::
+
+:::remember ★ Remember
+Convex: chord above graph ⇔ $H\succeq0$ ⇔ above tangents; local min = global. GD: $x\leftarrow x-\gamma\nabla f$, works because $f$ drops by $\approx\gamma\lVert\nabla f\rVert^2$; quadratic converges iff $0<\gamma<2/\lambda_{\max}$. Batch $O(ND)$, SGD $O(D)$, mini-batch between.
 :::
 
 ---
 
 ## 6. Convex optimisation (Notes 10)
 
-**Idea.** Minimise a convex objective over a convex feasible set; then every local optimum is global and solvers are reliable.
+### The problem
 
-:::def Standard form
+Many learning problems come with constraints (weights in a box, a classifier that must separate the data). We need a standard language for "minimise this subject to those", and to know when such a problem is easy (convex).
+
+:::def Optimisation problem and standard convex form
 $$
 \begin{aligned}
-\min_{x}\ \ &f_0(x)\\
-\text{s.t.}\ \ &f_i(x)\le0,\quad i=1,\dots,m\qquad(\text{each }f_i\text{ convex})\\
-&h_j(x)=0,\quad j=1,\dots,p\qquad(\text{each }h_j\text{ affine})
+\min_{x}\ \ &f_0(x) &&\text{(objective)}\\
+\text{s.t.}\ \ &f_i(x)\le0,\quad i=1,\dots,m &&(\text{each }f_i\text{ convex})\\
+&h_j(x)=0,\quad j=1,\dots,p &&(\text{each }h_j\text{ affine})
 \end{aligned}
 $$
-$x$ = decision variables; the constraints define the feasible set $\mathcal C$ (an intersection of convex sets, so convex). $x^*$ sits on the lowest contour of $f_0$ that still touches $\mathcal C$.
+$x$ = **decision variables**. The **feasible set** $\mathcal C$ = all $x$ satisfying the constraints. It is convex: each $f_i(x)\le0$ is a convex sublevel set, each $h_j=0$ a flat hyperplane, and an intersection of convex sets is convex.
 :::
 
-:::thm LP and QP
+**Picture.** Draw the contours of $f_0$ and shade $\mathcal C$. If the unconstrained minimum lies inside $\mathcal C$, that is $x^*$. Otherwise $x^*$ is where the **lowest contour just touches $\mathcal C$**. Convex $f_0$ and $\mathcal C$ rule out false valleys.
+
+:::example Unconstrained and constrained (slide 4)
+:::steps
+Unconstrained: $f=(x-2)^2$, set $f'=2(x-2)=0$
 $$
-\text{LP:}\ \min_x c^\top x\ \ \text{s.t.}\ Gx\preceq h,\ Ax=b\qquad\qquad\text{QP:}\ \min_x\tfrac12x^\top Px+q^\top x+r\ \ \text{s.t.}\ Gx\preceq h,\ Ax=b
+x^*=2,\qquad f(x^*)=0
 $$
-LP optimum sits at a **vertex** (check the corners). QP is convex **iff $P\succeq0$**. Least squares $\lVert Ax-b\rVert^2$ is an unconstrained QP with $P=2A^\top A$; box-constrained least squares adds $a\preceq x\preceq b$. **Training an SVM is a convex QP.**
+Constrained: $\min x_1^2+x_2^2$ s.t. $x_1+x_2=1$. Substitute $x_2=1-x_1$
+$$
+g(x_1)=x_1^2+(1-x_1)^2,\qquad g'=4x_1-2=0\ \Rightarrow\ x^*=\big(\tfrac12,\tfrac12\big)
+$$
+:::
+The smallest circle centred at the origin that touches the line $x_1+x_2=1$ touches it at $(\tfrac12,\tfrac12)$.
 :::
 
-:::example LP from the slides
-$\min\ 3x_1+5x_2$ over $2x_1+x_2\le6$, $x_1+3x_2\le9$, $x\succeq0$. Vertices and costs: $(0,0)\to0$, $(3,0)\to9$, $(0,3)\to15$, $(1.8,2.4)\to17.4$. Minimum $x^*=(0,0)$ (and the maximum would be $(1.8,2.4)$).
+:::def Linear program (LP)
+$$
+\min_x\ c^\top x\quad\text{s.t.}\quad Gx\preceq h,\quad Ax=b
+$$
+Shapes: $c^\top$ is $1\times n$, $G$ is $m_{\text{ineq}}\times n$ (one row per inequality), $A$ is $m_{\text{eq}}\times n$; every matrix has $n$ columns, one per entry of $x$. The feasible set is a **polyhedron**. Level sets of $c^\top x$ are parallel lines; slide them in the $-c$ direction: the last point of $\mathcal C$ they touch is a **vertex**. So an LP optimum (if it exists) is at a vertex: check the corners.
 :::
 
 :::figs
 d-cvx-lp|An LP's optimum sits at a vertex
 :::
 
+:::example LP from the slides: $\min\ 3x_1+5x_2$ s.t. $2x_1+x_2\le6$, $x_1+3x_2\le9$, $x\succeq0$
+:::steps
+Corners: axes intercepts and the crossing of the two lines ($2x_1+x_2=6$, $x_1+3x_2=9$ ⇒ $x_2=2.4$, $x_1=1.8$)
+$$
+(0,0),\quad(3,0),\quad(0,3),\quad(1.8,\ 2.4)
+$$
+Costs
+$$
+0,\qquad9,\qquad15,\qquad17.4
+$$
+:::
+Minimum at $x^*=(0,0)$ (produce nothing); the maximum would be $(1.8,2.4)$.
+:::
+
+:::def Quadratic program (QP)
+$$
+\min_x\ \tfrac12x^\top Px+q^\top x+r\quad\text{s.t.}\quad Gx\preceq h,\quad Ax=b,\qquad P\in\mathbb S^n_+\ (P\succeq0)
+$$
+Convex **iff $P\succeq0$**: then the objective is a bowl with elliptical contours; a negative eigenvalue gives a saddle with no minimum. $x^*$ is the centre of the ellipses if feasible, otherwise on the boundary.
+- **Least squares** $\lVert Ax-b\rVert^2$ is an unconstrained QP with $P=2A^\top A$.
+- **Box-constrained least squares** adds $a\preceq x\preceq b$: when the box cuts off the unconstrained minimum, $x^*$ moves to the edge of the box where a contour just touches it.
+- **Training an SVM is a convex QP** (next section).
+:::
+
+:::warn Traps
+In $\min f_0(x)$ s.t. $x\in\mathcal C$: $f_0$ is the objective, **not** the feasible set; $\mathcal C$ encodes the constraints and is usually infinite. A QP's convexity depends only on $P$ (not on $q$, $r$, or $P$ being diagonal).
+:::
+
+:::remember ★ Remember
+Convex problem = convex objective + convex inequality constraints + affine equality constraints. LP: linear objective, polyhedron, answer at a vertex. QP: quadratic objective with $P\succeq0$; least squares and the SVM are QPs.
+:::
+
 ---
 
 ## 7. Support vector machines (Notes 11)
 
-**Idea.** Of all separating lines, take the one with the widest empty "street" between the classes; only the points on the edge of the street (support vectors) matter.
+### The problem
 
-:::thm Geometry of a hyperplane $w^\top x+b=0$
-$w$ is the normal. Distance from a point to the plane, and the margin:
+Two classes can be separated by a line in infinitely many ways (kNN, naive Bayes, logistic regression, the perceptron all give some line). Which is best? The one that stays **as far as possible from both classes**: a new point slightly off the training data is still classified correctly. That is the **maximum-margin classifier**: choose the **fattest** separating street.
+
+:::figs
+d-svm-street|The widest street between the classes; support vectors on its edges
+:::
+
+:::def Linear separability and a linear classifier
+Data $(x_i,y_i)$ with labels $y_i\in\{-1,+1\}$ is **linearly separable** if some hyperplane $w^\top x+b=0$ has all $+1$ points on one side and all $-1$ points on the other. Classify by the sign of the score:
 $$
-\operatorname{dist}(x_0)=\frac{|w^\top x_0+b|}{\lVert w\rVert},\qquad\text{margin width}=\frac{2}{\lVert w\rVert}\quad(\text{scaling so that }y_i(w^\top x_i+b)=1\text{ on the support vectors})
+\hat y=\operatorname{sign}\big(w^\top x+b\big)
 $$
 :::
 
-:::def Hard and soft SVM primal problems
-$$
-\text{Hard:}\quad\min_{w,b}\ \tfrac12\lVert w\rVert^2\quad\text{s.t.}\quad y_i(w^\top x_i+b)\ge1\ \ \forall i
-$$
-$$
-\text{Soft:}\quad\min_{w,b,\xi}\ \tfrac12\lVert w\rVert^2+C\sum_i\xi_i\quad\text{s.t.}\quad y_i(w^\top x_i+b)\ge1-\xi_i,\ \ \xi_i\ge0
-$$
-Equivalent unconstrained form (hinge loss + L2 regulariser):
-$$
-\min_{w,b}\ \tfrac12\lVert w\rVert^2+C\sum_i\max\big(0,\ 1-y_i(w^\top x_i+b)\big)
-$$
+:::note Background you need — The hyperplane $w^\top x+b=0$
+$w$ is **normal** (perpendicular) to it: for two points on it, $w^\top(x_A-x_B)=0$. Moving along $w$ increases the score $w^\top x+b$; the plane splits space into the half-spaces $w^\top x+b>0$ and $<0$. Scaling $(w,b)$ by any $c>0$ gives the same plane.
 :::
 
-:::thm Reading slacks and $C$
-- $\xi_i=0$: on or outside the correct margin. $0<\xi_i\le1$: inside the street, still correct. $\xi_i>1$: misclassified.
-- Minimal slack for given $(w,b)$: $\xi_i=\max\big(0,1-y_i(w^\top x_i+b)\big)$.
-- **Large $C$** → hate violations → narrow margin, risk of overfitting (→ hard SVM as $C\to\infty$). **Small $C$** → wide margin, more violations.
-- Hard SVM fails when the data are not separable (infeasible) or one outlier drags the boundary.
+:::proof the distance from a point to the hyperplane
+:::steps
+Let $x_p$ be the foot of the perpendicular from $x_0$; then $x_0=x_p+t\,\tfrac{w}{\lVert w\rVert}$ for a signed distance $t$
+$$
+w^\top x_0+b=\underbrace{w^\top x_p+b}_{0}+t\,\frac{w^\top w}{\lVert w\rVert}=t\,\lVert w\rVert
+$$
+So
+$$
+\operatorname{dist}(x_0)=\frac{|w^\top x_0+b|}{\lVert w\rVert}
+$$
+:::
+:::
+
+:::proof the margin is $2/\lVert w\rVert$
+:::steps
+Fix the scale so the closest points (the **support vectors**) have score exactly $\pm1$
+$$
+w^\top x_++b=+1,\qquad w^\top x_-+b=-1\qquad(\text{the two margin planes})
+$$
+Subtract, then measure the gap along the unit normal $w/\lVert w\rVert$
+$$
+w^\top(x_+-x_-)=2\quad\Longrightarrow\quad\text{width}=\frac{w^\top(x_+-x_-)}{\lVert w\rVert}=\frac{2}{\lVert w\rVert}
+$$
+:::
+Each side of the boundary gets $1/\lVert w\rVert$. Maximising $2/\lVert w\rVert$ is the same as minimising $\lVert w\rVert$, or (smooth, a QP) $\tfrac12\lVert w\rVert^2$.
+:::
+
+:::def Hard-margin SVM
+$$
+\min_{w,b}\ \tfrac12\lVert w\rVert^2\qquad\text{s.t.}\qquad y_i\big(w^\top x_i+b\big)\ge1,\quad i=1,\dots,n
+$$
+One constraint per point: "on the correct side, outside the street" ($y_i=+1$ needs score $\ge1$, $y_i=-1$ needs $\le-1$). Zero training error, hence **hard**. It is a convex QP.
+:::
+
+:::thm Support vectors and the dual (why kernels will work)
+At the optimum, $w=\sum_i\alpha_iy_ix_i$ with $\alpha_i\ge0$ and $\sum_i\alpha_iy_i=0$, and $\alpha_i>0$ **only for support vectors** (points on the margin). So only the support vectors determine the boundary; deleting any other point changes nothing. The classifier becomes
+$$
+w^\top x+b=\sum_i\alpha_iy_i\,x_i^\top x+b
+$$
+— it uses the data **only through inner products** $x_i^\top x$ (and the dual problem likewise only needs $x_i^\top x_j$).
 :::
 
 :::figs
@@ -459,17 +984,17 @@ d-f25-svm|Last year's exam: the street between (2,4) and (4,6)
 :::
 
 :::example Hard SVM by hand (Fall 2025 final, Part II Q7)
-Class −1: $(1,1),(2,2),(2,4),(1,3)$; class +1: $(4,6),(6,7),(7,6)$; boundary $w^\top x-\theta=0$.
+Class −1: $(1,1),(2,2),(2,4),(1,3)$; class +1: $(4,6),(6,7),(7,6)$; boundary written $w^\top x-\theta=0$.
 :::steps
-Closest cross-class pair = support vectors
+Plot; the closest cross-class pair are the support vectors
 $$
 x_-=(2,4),\qquad x_+=(4,6),\qquad x_+-x_-=(2,2)
 $$
-The normal points along that gap, and the support vectors sit on the margins
+With two support vectors, $w$ is parallel to their difference, and both sit on the margins
 $$
 w=\alpha\begin{bmatrix}2\\2\end{bmatrix},\qquad w^\top x_+-\theta=1,\qquad w^\top x_--\theta=-1
 $$
-Subtract the two margin equations
+Subtract the margin equations
 $$
 w^\top(x_+-x_-)=2\ \Longrightarrow\ 8\alpha=2\ \Longrightarrow\ \alpha=\tfrac14,\quad w=\begin{bmatrix}1/2\\1/2\end{bmatrix}
 $$
@@ -477,7 +1002,7 @@ Bias from $x_+$
 $$
 \tfrac12(4)+\tfrac12(6)-\theta=1\ \Longrightarrow\ \theta=4
 $$
-Check every point: class −1 scores $-3,-2,-1,-2\le-1$ ✓; class +1 scores $1,\ 2.5,\ 2.5\ge1$ ✓.
+Check all points: class −1 scores $-3,-2,-1,-2$ (all $\le-1$), class +1 scores $1,\ 2.5,\ 2.5$ (all $\ge1$) ✓
 :::
 :::result
 $$
@@ -486,54 +1011,183 @@ $$
 :::
 :::
 
-:::def Kernels
-A kernel computes an inner product in a feature space without building the features:
+:::warn When the hard SVM breaks (slide 15)
+One mislabelled or noisy point can make the data **non-separable**: the constraints have no solution (infeasible). Even if still separable, one outlier near the boundary can tilt it and shrink the margin: the hard SVM **overfits**.
+:::
+
+:::def Soft-margin SVM
+First idea (candidate 1): minimise $\tfrac12\lVert w\rVert^2+C\cdot\#\text{errors}$. Rejected: the error count is not a QP and ignores **how far** a point is on the wrong side. Candidate 2: give each point a **slack** $\xi_i\ge0$ that measures its violation:
+$$
+\min_{w,b,\xi}\ \tfrac12\lVert w\rVert^2+C\sum_{i=1}^n\xi_i\qquad\text{s.t.}\qquad y_i\big(w^\top x_i+b\big)\ge1-\xi_i,\quad\xi_i\ge0
+$$
+:::
+
+:::figs
+d-svm-slack|Slack: zero outside the street, between 0 and 1 inside it, above 1 when misclassified
+:::
+
+:::thm Reading slacks and $C$
+- Smallest allowed slack: $\xi_i=\max\big(0,\ 1-y_i(w^\top x_i+b)\big)$.
+- $\xi_i=0$: on or outside its margin. $0<\xi_i\le1$: inside the street, still correct. $\xi_i>1$: misclassified.
+- **Large $C$:** violations are expensive → narrow margin, few violations, approaches the hard SVM, may overfit. **Small $C$:** wide margin, tolerates violations, smoother. Choose $C$ by cross-validation.
+:::
+
+:::proof the hinge-loss form
+:::steps
+For fixed $(w,b)$ the best slack is the smallest allowed one
+$$
+\xi_i=\max\big(0,\ 1-y_i(w^\top x_i+b)\big)
+$$
+Substitute it into the objective: an unconstrained problem
+$$
+\min_{w,b}\ \underbrace{\tfrac12\lVert w\rVert^2}_{\text{L2 regulariser}}+C\sum_i\underbrace{\max\big(0,\ 1-y_i(w^\top x_i+b)\big)}_{\text{hinge loss}}
+$$
+:::
+The **hinge loss** is 0 for points safely on the right side and grows linearly with the violation; it is a convex upper bound of the 0/1 loss and also charges correct points that are inside the street. The $\tfrac12\lVert w\rVert^2$ term is exactly ridge's L2 penalty.
+:::
+
+:::example Slacks and cost (2025 Quiz 5 Q1)
+$x_1=(0,0)$ with $y=+1$, $x_2=(2,0)$ with $y=-1$; classifier $w=(1,0)$, $b=-0.5$, $C=10$.
+:::steps
+Margins $y_i(w^\top x_i+b)$
+$$
+1\cdot(0-0.5)=-0.5,\qquad-1\cdot(2-0.5)=-1.5
+$$
+Slacks
+$$
+\xi_1=1-(-0.5)=1.5,\qquad\xi_2=1-(-1.5)=2.5\quad(\text{both}>1:\text{ both misclassified})
+$$
+Cost
+$$
+\tfrac12\lVert w\rVert^2+C(\xi_1+\xi_2)=0.5+10(4)=40.5
+$$
+:::
+(The quiz's part (a) claims no separator with margin 1 exists; that is false, since $w=(-1,0)$, $b=1$ works. See the past-paper page.)
+:::
+
+### 7.1 The kernel trick
+
+:::figs
+d-svm-lift|Lift 1-D data with x ↦ (x, x²): a line now separates it
+:::
+
+**The idea.** Data that no line separates can become separable after mapping to more features, e.g. $x\mapsto(x,x^2)$ in 1-D, or adding $x_1x_2$ for an XOR pattern. A linear boundary in the feature space is a **curved** boundary in the original space. The cost: high-dimensional features are expensive (or infinite).
+
+:::def Kernel
+A kernel computes the feature-space inner product directly from the original vectors:
 $$
 K(x,z)=\phi(x)^\top\phi(z)
 $$
-The dual and the decision rule need only inner products, so we swap $x_i^\top x_j$ for $K(x_i,x_j)$: a **linear** boundary in feature space is a **curved** one in the original space.
-- Polynomial: $K=(x^\top z+1)^p$; in $\mathbb R^2$ the feature dimension is $\binom{2+p}{p}$ (6 for $p=2$).
-- Gaussian/RBF: $K=\exp(-\gamma\lVert x-z\rVert^2)$, a similarity in $(0,1]$; infinite-dimensional features; large $\gamma$ → wiggly boundary.
+Because the SVM needs only inner products (dual + decision rule), replace every $x_i^\top x_j$ with $K(x_i,x_j)$:
+$$
+\hat y=\operatorname{sign}\Big(\sum_{i\in\text{SV}}\alpha_iy_iK(x_i,x)+b\Big)
+$$
+We never build $\phi$; we store only the support vectors and their weights.
 :::
 
-:::example Feature map of $(x^\top z+1)^2$ in $\mathbb R^2$
+:::thm Common kernels
+- Linear: $K=x^\top z$.
+- Polynomial: $K=(x^\top z+1)^p$ — an explicit finite feature map of all monomials of degree $\le p$: in $\mathbb R^2$ the dimension is $\binom{2+p}{p}=\frac{(p+1)(p+2)}{2}$ (6 for $p=2$); in $\mathbb R^d$, $\binom{d+p}{p}$. Computing $K$ costs $O(d)$, building $\phi$ costs $O(d^p)$.
+- Gaussian/RBF: $K=\exp(-\gamma\lVert x-z\rVert^2)\in(0,1]$, equal to 1 when $x=z$: a **similarity**. Infinite-dimensional features. Large $\gamma$ → very local, wiggly boundary (overfit); small $\gamma$ → smooth.
+:::
+
+:::example Feature map of $(x^\top z+1)^2$ in $\mathbb R^2$ (Fall 2025 Q8, 2025 Quiz 5 Q2)
 :::steps
 Expand
 $$
 (x_1z_1+x_2z_2+1)^2=x_1^2z_1^2+x_2^2z_2^2+2x_1x_2z_1z_2+2x_1z_1+2x_2z_2+1
 $$
-Read off one factor per term
+Write each term as (a function of $x$) × (the same function of $z$)
 $$
 \phi(x)=\begin{bmatrix}x_1^2&\sqrt2\,x_1x_2&x_2^2&\sqrt2\,x_1&\sqrt2\,x_2&1\end{bmatrix}^\top\in\mathbb R^6
 $$
-Check with $x=(1,2)$, $z=(2,1)$: $x^\top z=4$, so $K=25$; and $\phi(x)^\top\phi(z)=4+8+4+4+4+1=25$ ✓.
+Check with $x=(1,2)$, $z=(2,1)$: directly $x^\top z=4$, $K=25$; through the features
+$$
+\phi(x)^\top\phi(z)=1\cdot4+(2\sqrt2)(2\sqrt2)+4\cdot1+(\sqrt2)(2\sqrt2)+(2\sqrt2)(\sqrt2)+1=4+8+4+4+4+1=25\ \checkmark
+$$
 :::
 :::
 
+:::warn Traps
+Maximising the margin = minimising $\lVert w\rVert$ **and** $\lVert w\rVert^2$. Support vectors are the **closest** points. $C$ controls the margin/violation trade-off and the violation penalty, not the number of support vectors "directly". A kernel is an inner product, not a distance or a probability. Polynomial = finite expansion; RBF = infinite.
+:::
+
 :::remember ★ Remember
-Margin $2/\lVert w\rVert$ ⇒ maximise margin = minimise $\tfrac12\lVert w\rVert^2$. Soft SVM = hinge loss + L2. $C$ trades margin against violations. Kernel = inner product in a bigger space.
+Distance $|w^\top x+b|/\lVert w\rVert$; margin $2/\lVert w\rVert$. Hard: $\min\tfrac12\lVert w\rVert^2$ s.t. $y_i(w^\top x_i+b)\ge1$. Soft: add $C\sum\xi_i$, constraints $\ge1-\xi_i$ ⇔ hinge loss + L2. Only support vectors matter; only inner products are needed ⇒ kernels.
 :::
 
 ---
 
 ## 8. Probability (Notes 12)
 
-**Idea.** Every formula counts the right part of a crowd: conditioning shrinks the crowd, total probability splits it, Bayes turns the conditioning around.
+### Why probability for AI
 
-:::thm Rules
-$$
-\begin{aligned}
-P(A\mid B)&=\frac{P(A\cap B)}{P(B)} &&\text{(conditioning)}\\
-P(B)&=\sum_iP(B\mid A_i)P(A_i) &&\text{(total probability, }A_i\text{ a partition)}\\
-P(A\mid B)&=\frac{P(B\mid A)P(A)}{P(B)} &&\text{(Bayes: posterior = likelihood × prior / evidence)}\\
-P(A\cap B)&=P(A)P(B) &&\text{(independence)}
-\end{aligned}
-$$
-**Mutual** independence of $A,B,C$ needs every pair **and** the triple product. Neither condition implies the other (PSet 10 P4).
+A model is never certain. **Aleatoric** uncertainty is randomness in the data itself (measurement noise): irreducible. **Epistemic** uncertainty is our lack of knowledge about the model (its parameters and structure): it shrinks with more data. Probability is the language for both, and for training (losses are expectations; classifiers output probabilities).
+
+### 8.1 Experiments, sample spaces and events
+
+:::def The vocabulary
+- **Relative frequency:** toss a coin $n$ times; the fraction of heads settles near a fixed number (statistical regularity). Probability formalises that limit.
+- **Sample space** $\Omega$: the set of all outcomes. Two dice: $\Omega=\{(i,j):i,j=1..6\}$, 36 outcomes.
+- **Event:** a subset of $\Omega$. "Sum is 7" $=\{(1,6),(2,5),\dots,(6,1)\}$.
+- Set language: complement $A^c$ (not $A$), union $A\cup B$ (A or B), intersection $A\cap B$ (A and B), difference $A\setminus B$; disjoint (mutually exclusive) if $A\cap B=\varnothing$.
+- **De Morgan:** $(A\cup B)^c=A^c\cap B^c$ and $(A\cap B)^c=A^c\cup B^c$.
+- Sample spaces can be finite (a die), countably infinite (tosses until the first head: $1,2,3,\dots$) or uncountable (a waiting time in $[0,\infty)$).
 :::
 
-:::example Bayes in a table (PSet 10 P2, radar)
-$P(A)=0.05$ aircraft, $P(B\mid A)=0.99$ detection, $P(B\mid A^c)=0.10$ false alarm.
+:::def Kolmogorov's axioms
+$$
+P(A)\ge0,\qquad P(\Omega)=1,\qquad A\cap B=\varnothing\ \Rightarrow\ P(A\cup B)=P(A)+P(B)\ \ (\text{and for countably many})
+$$
+Equally likely outcomes: $P(A)=\dfrac{|A|}{|\Omega|}$ (count).
+:::
+
+:::proof the properties from the axioms
+:::steps
+Complement: $A$ and $A^c$ are disjoint and fill $\Omega$
+$$
+P(A)+P(A^c)=P(\Omega)=1\ \Longrightarrow\ P(A^c)=1-P(A)
+$$
+Inclusion–exclusion: split $A\cup B$ into the disjoint pieces $A$ and $B\setminus A$, and $B$ into $B\setminus A$ and $A\cap B$
+$$
+P(A\cup B)=P(A)+P(B)-P(A\cap B)
+$$
+:::
+Also: $A\subseteq B\Rightarrow P(A)\le P(B)$ (monotonicity), and the **union bound** $P(A\cup B)\le P(A)+P(B)$.
+:::
+
+### 8.2 Conditional probability, total probability, Bayes
+
+:::def Conditional probability
+Knowing $B$ happened shrinks the sample space to $B$; keep only the part of $A$ inside it and rescale:
+$$
+P(A\mid B)=\frac{P(A\cap B)}{P(B)}\qquad(P(B)>0)
+$$
+With equally likely outcomes: $P(A\mid B)=|A\cap B|/|B|$. Two dice: $P(\text{sum}=8\mid\text{first}=3)=\tfrac16$ (only $(3,5)$ out of 6 outcomes).
+:::
+
+:::thm Product rule, chain rule, total probability
+$$
+P(A\cap B)=P(A\mid B)P(B)=P(B\mid A)P(A),\qquad P(A\cap B\cap C)=P(A)P(B\mid A)P(C\mid A\cap B)
+$$
+If $A_1,\dots,A_k$ **partition** $\Omega$ (disjoint, cover everything), split $B$ along them:
+$$
+P(B)=\sum_{i=1}^kP(B\cap A_i)=\sum_{i=1}^kP(B\mid A_i)P(A_i)
+$$
+:::
+
+:::proof Bayes' rule
+:::steps
+Write $P(A\cap B)$ both ways with the product rule and divide by $P(B)$
+$$
+P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}=\frac{P(B\mid A)P(A)}{\sum_iP(B\mid A_i)P(A_i)}
+$$
+:::
+Names: **prior** $P(A)$ (belief before the data), **likelihood** $P(B\mid A)$ (how well $A$ explains the data), **evidence** $P(B)$ (normaliser), **posterior** $P(A\mid B)$. In ML: $P(\theta\mid D)=P(D\mid\theta)P(\theta)/P(D)$.
+:::
+
+:::example Radar (PSet 10 P2)
+Aircraft present $P(A)=0.05$; detection $P(B\mid A)=0.99$; false alarm $P(B\mid A^c)=0.10$.
 :::steps
 Evidence by total probability
 $$
@@ -544,17 +1198,120 @@ $$
 P(A\mid B)=\frac{0.0495}{0.1445}\approx0.343
 $$
 :::
-Two thirds of alarms are false, because aircraft are rare (base-rate effect).
+Two thirds of alarms are false: aircraft are rare (the **base rate** dominates).
 :::
 
-:::def Random variables: pmf, pdf, CDF (the tutorial's first 45 minutes)
+:::example Prior × likelihood table (PSet 10 P3: coins A, B, C)
+| type | prior | likelihood $P(H\mid\cdot)$ | product | posterior |
+|---|---|---|---|---|
+| A | 0.4 | 0.5 | 0.20 | 0.323 |
+| B | 0.4 | 0.6 | 0.24 | 0.387 |
+| C | 0.2 | 0.9 | 0.18 | 0.290 |
+| sum | 1 | | **0.62** = evidence | 1 |
+:::
+
+### 8.3 Independence
+
+:::def Independence
 $$
-\text{pmf: }p_X(x)=P(X=x),\ \ \sum_xp_X(x)=1\qquad\text{pdf: }f(x)\ge0,\ \ \int_{-\infty}^{\infty}f(x)\,dx=1,\ \ P(a\le X\le b)=\int_a^bf(x)\,dx
+P(A\cap B)=P(A)\,P(B)\quad\Longleftrightarrow\quad P(A\mid B)=P(A)
 $$
+Knowing $B$ tells nothing about $A$. **Independent ≠ mutually exclusive:** disjoint events with positive probabilities are strongly dependent (if $A$ happens, $B$ cannot).
+
+Three events are **mutually independent** if every pair multiplies **and** $P(A\cap B\cap C)=P(A)P(B)P(C)$. Neither condition implies the other (PSet 10 P4: sum 7 / die 1 is 3 / die 2 is 4 are pairwise independent but not mutually).
+
+**Conditional independence** given $C$: $P(A\cap B\mid C)=P(A\mid C)P(B\mid C)$. It does not imply independence: tosses of a randomly chosen biased coin are independent given the coin, yet $P(H_1\cap H_2)=0.41\neq0.25=P(H_1)P(H_2)$ (PSet 10 P5).
+:::
+
+### 8.4 Counting and binomial probabilities
+
+:::thm Counting rules (choose $k$ from $n$)
 $$
-\text{CDF: }F(x)=P(X\le x),\qquad F(x)=\int_{-\infty}^xf(t)\,dt,\qquad f=F',\qquad P(a<X\le b)=F(b)-F(a)
+\text{ordered, with replacement: }n^k\qquad\text{ordered, without: }\frac{n!}{(n-k)!}\qquad\text{unordered, without: }\binom nk=\frac{n!}{k!\,(n-k)!}
 $$
-For a continuous RV $P(X=x)=0$; $f(x)$ is probability **per unit length** and can exceed 1 (uniform on $[0,0.5]$ has $f=2$). The CDF is non-decreasing from 0 to 1; for a discrete RV it is a staircase with jumps equal to the masses.
+Birthday problem: $P(\text{a shared birthday among }n)=1-\frac{365\cdot364\cdots(365-n+1)}{365^n}$, which first exceeds $\tfrac12$ at $n=23$. Full house $13\binom43\cdot12\binom42=3744$ of $\binom{52}5$ hands.
+:::
+
+:::proof the binomial probability
+:::steps
+$n$ independent trials, each a success with probability $p$. One particular sequence with $k$ successes (e.g. SS…SFF…F) has probability
+$$
+p^k(1-p)^{n-k}
+$$
+There are $\binom nk$ such sequences (choose which $k$ positions succeed), all disjoint
+$$
+P(k\text{ successes})=\binom nkp^k(1-p)^{n-k}
+$$
+:::
+Example: 3 heads in 5 fair tosses: $\binom53\big(\tfrac12\big)^5=\tfrac{10}{32}$.
+:::
+
+### 8.5 Random variables and pmfs
+
+:::def Random variable and pmf
+A **random variable** $X$ is a function from outcomes to numbers ($X$ = number of heads in 3 tosses). Statements about $X$ are events. A **discrete** RV has a **pmf**
+$$
+p_X(x)=P(X=x),\qquad p_X(x)\ge0,\qquad\sum_xp_X(x)=1,\qquad P(X\in B)=\sum_{x\in B}p_X(x)
+$$
+Three coins: $p_X=(\tfrac18,\tfrac38,\tfrac38,\tfrac18)$ for $x=0,1,2,3$.
+:::
+
+| name | pmf | use |
+|---|---|---|
+| Bernoulli$(p)$ | $p^x(1-p)^{1-x}$, $x\in\{0,1\}$ | one yes/no trial |
+| Binomial$(n,p)$ | $\binom nkp^k(1-p)^{n-k}$ | successes in $n$ trials |
+| Uniform | $1/n$ on $n$ values | fair die |
+| Categorical | $\pi_k$, $\sum\pi_k=1$ | one of $K$ classes (softmax output) |
+| Poisson$(\lambda)$ | $e^{-\lambda}\lambda^k/k!$, $k=0,1,\dots$ | counts per interval; Binomial with $n$ large, $p$ small, $\lambda=np$ |
+
+:::def Several random variables
+**Joint pmf** $p_{XY}(x,y)=P(X=x,Y=y)$ (a table). **Marginal**: sum over the other variable, $p_X(x)=\sum_yp_{XY}(x,y)$ (row/column sums). **Conditional**: $p_{Y\mid X}(y\mid x)=p_{XY}(x,y)/p_X(x)$ (a row divided by its sum). **Independent** iff $p_{XY}(x,y)=p_X(x)p_Y(y)$ for **every** cell — one failing cell proves dependence.
+:::
+
+### 8.6 Continuous random variables: pdf and CDF
+
+:::def pdf
+A continuous RV takes values in an interval; every single value has probability 0 ($P(Y=y)\le P(y-\varepsilon<Y<y+\varepsilon)\to0$), so probability lives on **intervals**. The **pdf** $f$ is a curve whose **area** gives probability:
+$$
+P(a\le X\le b)=\int_a^bf(x)\,dx,\qquad f(x)\ge0,\qquad\int_{-\infty}^{\infty}f(x)\,dx=1,\qquad P(x<X\le x+\Delta x)\approx f(x)\Delta x
+$$
+$f(x)$ is probability **per unit length**, so it can exceed 1 (uniform on $[0,0.5]$ has $f=2$). Endpoints do not matter.
+:::
+
+:::def CDF (any random variable)
+$$
+F(x)=P(X\le x),\qquad P(a<X\le b)=F(b)-F(a)
+$$
+Non-decreasing, from $0$ (at $-\infty$) to $1$ (at $+\infty$). Discrete: a **staircase** with jumps equal to the masses. Continuous: $F(x)=\int_{-\infty}^xf(t)\,dt$ and $f=F'$.
+:::
+
+:::example Exponential CDF from its pdf, $f(x)=\lambda e^{-\lambda x}$ for $x\ge0$
+:::steps
+Integrate the pdf up to $x$
+$$
+F(x)=\int_0^x\lambda e^{-\lambda t}\,dt=\Big[-e^{-\lambda t}\Big]_0^x=1-e^{-\lambda x}
+$$
+Tail probability
+$$
+P(X>t)=1-F(t)=e^{-\lambda t}
+$$
+:::
+:::
+
+| name | pdf | notes |
+|---|---|---|
+| Uniform$[a,b]$ | $\dfrac{1}{b-a}$ on $[a,b]$ | probability = length / total length |
+| Exponential$(\lambda)$ | $\lambda e^{-\lambda x}$, $x\ge0$ | waiting times, lifetimes |
+| Laplace$(\lambda)$ | $\tfrac\lambda2e^{-\lambda\lvert x\rvert}$ | sharp peak; Laplace prior ↔ L1 (lasso) |
+| Cauchy$(\lambda)$ | $\dfrac{\lambda/\pi}{\lambda^2+x^2}$ | heavy $1/x^2$ tails: no mean |
+| Gaussian $N(m,\sigma^2)$ | $\dfrac{1}{\sqrt{2\pi}\,\sigma}e^{-(x-m)^2/2\sigma^2}$ | peak at $m$, spread $\sigma$ |
+
+:::thm Standardising a Gaussian
+If $X\sim N(m,\sigma^2)$ then $Z=\dfrac{X-m}{\sigma}\sim N(0,1)$ with CDF $\Phi$, and $\Phi(-z)=1-\Phi(z)$:
+$$
+P(a<X\le b)=\Phi\Big(\frac{b-m}{\sigma}\Big)-\Phi\Big(\frac{a-m}{\sigma}\Big)
+$$
+About 68%, 95%, 99.7% of the mass lies within 1, 2, 3 standard deviations. PSet 10 P10, $X\sim N(3,9)$ so $\sigma=3$: $P(2<X<5)=\Phi(\tfrac23)-\Phi(-\tfrac13)\approx0.378$, $P(X>0)=\Phi(1)\approx0.841$, $P(|X-3|>6)=2(1-\Phi(2))\approx0.0456$.
 :::
 
 :::figs
@@ -563,7 +1320,7 @@ d-pdf-cdf|PSet 10 P9: the pdf (area = probability) and its CDF
 
 :::example The standard pdf question (PSet 10 P9): $f(x)=C(4x-2x^2)$ on $(0,2)$
 :::steps
-Normalise
+Normalise (total area 1)
 $$
 \int_0^2(4x-2x^2)\,dx=\Big[2x^2-\tfrac23x^3\Big]_0^2=8-\tfrac{16}3=\tfrac83\ \Longrightarrow\ C=\tfrac38
 $$
@@ -575,7 +1332,7 @@ CDF on $(0,2)$ (0 before, 1 after)
 $$
 F(x)=\tfrac38\Big(2x^2-\tfrac23x^3\Big)=\tfrac34x^2-\tfrac14x^3
 $$
-Mean (symmetric about 1) and second moment by LOTUS
+Mean (the curve $2x(2-x)$ is symmetric about 1) and second moment by LOTUS
 $$
 \mathbb E[X]=1,\qquad\mathbb E[X^2]=\tfrac38\int_0^2(4x^3-2x^4)\,dx=\tfrac38\cdot\tfrac{16}5=\tfrac65
 $$
@@ -584,102 +1341,193 @@ $$
 \operatorname{var}(X)=\tfrac65-1^2=\tfrac15
 $$
 :::
+Checks: $F(2)=1$, $F(1)=\tfrac12$ matches $P(X>1)=\tfrac12$, and $F'=f$.
 :::
 
-:::thm Expectation toolkit
+### 8.7 Expectation (tested in proportion)
+
+:::def Expectation: the long-run average
+Roll a die many times: the average of the results tends to $\sum_xx\,P(X=x)$, because relative frequencies become probabilities. So
 $$
-\mathbb E[X]=\sum_xx\,p_X(x)\ \ \text{or}\ \int xf(x)\,dx,\qquad\mathbb E[g(X)]=\sum_xg(x)p_X(x)\ \ \text{or}\ \int g(x)f(x)\,dx\ \ (\text{LOTUS})
+\mathbb E[X]=\sum_xx\,p_X(x)\qquad\text{or}\qquad\mathbb E[X]=\int_{-\infty}^{\infty}x\,f(x)\,dx
 $$
-$$
-\mathbb E[aX+bY+c]=a\,\mathbb E[X]+b\,\mathbb E[Y]+c\ \ (\text{always}),\qquad\operatorname{var}(X)=\mathbb E[X^2]-(\mathbb E[X])^2,\qquad\operatorname{var}(aX+b)=a^2\operatorname{var}(X)
-$$
-$$
-\operatorname{cov}(X,Y)=\mathbb E[XY]-\mathbb E[X]\mathbb E[Y],\qquad\operatorname{var}(X+Y)=\operatorname{var}X+\operatorname{var}Y+2\operatorname{cov}(X,Y),\qquad\mathbb E[Y]=\mathbb E\big[\mathbb E[Y\mid X]\big]
-$$
-Independent ⇒ uncorrelated, **not** the converse ($X$ uniform on $\{-1,0,1\}$, $Y=X^2$). $\mathbb E[g(X)]\neq g(\mathbb E[X])$ in general (Jensen: $\le$ for convex $g$). "Expectation **with respect to which distribution?**" — same $X$, different $p$, different mean (PSet 10 P13: $1.93$ vs $2$).
+the **balance point** of the pmf/pdf. Three coins: $\mathbb E[X]=0\cdot\tfrac18+1\cdot\tfrac38+2\cdot\tfrac38+3\cdot\tfrac18=1.5$. It depends only on the distribution: write $\mathbb E_{X\sim p}[X]$ and always ask **"with respect to which distribution?"** (same die values with different weights give different means; PSet 10 P13: $1.93$ under softmax vs $2$ under uniform). It exists only if $\mathbb E|X|<\infty$ (the Cauchy has no mean).
 :::
 
-| distribution | pmf / pdf | mean | variance |
-|---|---|---|---|
-| Bernoulli$(p)$ | $p^x(1-p)^{1-x}$ | $p$ | $p(1-p)$ |
-| Binomial$(n,p)$ | $\binom nkp^k(1-p)^{n-k}$ | $np$ | $np(1-p)$ |
-| Poisson$(\lambda)$ | $e^{-\lambda}\lambda^k/k!$ | $\lambda$ | $\lambda$ |
-| Uniform$[a,b]$ | $1/(b-a)$ | $(a+b)/2$ | $(b-a)^2/12$ |
-| Exponential$(\lambda)$ | $\lambda e^{-\lambda x}$, $x\ge0$ | $1/\lambda$ | $1/\lambda^2$ |
-| Laplace$(\lambda)$ | $\tfrac\lambda2e^{-\lambda\lvert x\rvert}$ | $0$ | $2/\lambda^2$ |
-| Gaussian $N(m,\sigma^2)$ | $\frac{1}{\sqrt{2\pi}\sigma}e^{-(x-m)^2/2\sigma^2}$ | $m$ | $\sigma^2$ |
-| Cauchy | $\frac{\lambda/\pi}{\lambda^2+x^2}$ | none | none |
+:::thm LOTUS and linearity
+$$
+\mathbb E[g(X)]=\sum_xg(x)\,p_X(x)\quad\text{or}\quad\int g(x)f(x)\,dx\qquad(\text{no need to find the distribution of }g(X))
+$$
+$$
+\mathbb E[aX+b]=a\,\mathbb E[X]+b,\qquad\mathbb E[X+Y]=\mathbb E[X]+\mathbb E[Y]\quad(\text{always, independent or not})
+$$
+Uniform$[0,1]$: $\mathbb E[X]=\tfrac12$, $\mathbb E[X^2]=\tfrac13$, $\mathbb E[e^X]=e-1$. Note $\mathbb E[X^2]=\tfrac13\neq(\mathbb EX)^2=\tfrac14$: in general $\mathbb E[g(X)]\neq g(\mathbb E X)$. Binomial mean: $X=X_1+\cdots+X_n$ with $\mathbb E X_i=p$ gives $np$.
+:::
 
-:::example Gaussian by standardising (PSet 10 P10), $X\sim N(3,9)$, so $\sigma=3$
+:::def Variance and moments
+$$
+\operatorname{var}(X)=\mathbb E\big[(X-m)^2\big],\qquad m=\mathbb E[X],\qquad\sigma=\sqrt{\operatorname{var}X}
+$$
+The average squared distance from the mean: the **spread**. $n$-th moment $\mathbb E[X^n]$; $n$-th central moment $\mathbb E[(X-m)^n]$; variance is the **second central moment**. Skewness is 0 for symmetric distributions; the Gaussian's kurtosis is 3.
+:::
+
+:::proof $\operatorname{var}X=\mathbb E[X^2]-(\mathbb E X)^2$ and $\operatorname{var}(aX+b)=a^2\operatorname{var}X$
 :::steps
-Standardise
+Expand the square; $m$ is a constant, so use linearity
 $$
-Z=\frac{X-3}{3}\sim N(0,1),\qquad\Phi(-z)=1-\Phi(z)
+\mathbb E[(X-m)^2]=\mathbb E[X^2]-2m\,\mathbb E[X]+m^2=\mathbb E[X^2]-m^2
 $$
-Three answers
+Shift and scale: $aX+b-\mathbb E[aX+b]=a(X-m)$
 $$
-P(2<X<5)=\Phi(\tfrac23)-\Phi(-\tfrac13)=0.7486+0.6293-1\approx0.378,\qquad P(X>0)=\Phi(1)\approx0.841,\qquad P(|X-3|>6)=2\big(1-\Phi(2)\big)\approx0.0456
+\operatorname{var}(aX+b)=\mathbb E[a^2(X-m)^2]=a^2\operatorname{var}X
 $$
 :::
 :::
 
-:::def Information (in scope through PSet 10)
+:::proof the uniform$[a,b]$ mean and variance
+:::steps
+Mean
 $$
-H(p)=-\sum_xp(x)\log p(x),\qquad H(p,q)=-\sum_xp(x)\log q(x),\qquad\mathrm{KL}(p\Vert q)=\sum_xp(x)\log\frac{p(x)}{q(x)}=H(p,q)-H(p)\ge0
+\mathbb E[X]=\int_a^b\frac{x}{b-a}\,dx=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}{2}
 $$
-KL is **not symmetric**. Softmax $q_k=e^{z_k}/\sum_je^{z_j}$ gives a categorical pmf; with a one-hot label the cross-entropy is $-\ln q_{\text{true}}$.
+Second moment and variance
+$$
+\mathbb E[X^2]=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}{3},\qquad\operatorname{var}X=\frac{a^2+ab+b^2}{3}-\frac{(a+b)^2}{4}=\frac{(b-a)^2}{12}
+$$
+:::
+:::
+
+| distribution | mean | variance |
+|---|---|---|
+| Bernoulli$(p)$ | $p$ | $p(1-p)$ |
+| Binomial$(n,p)$ | $np$ | $np(1-p)$ |
+| Poisson$(\lambda)$ | $\lambda$ | $\lambda$ |
+| Uniform$[a,b]$ | $(a+b)/2$ | $(b-a)^2/12$ |
+| Exponential$(\lambda)$ | $1/\lambda$ | $1/\lambda^2$ |
+| Laplace$(\lambda)$ | $0$ | $2/\lambda^2$ |
+| Gaussian $N(m,\sigma^2)$ | $m$ | $\sigma^2$ |
+| Cauchy | none | none |
+
+:::thm Two variables: covariance, correlation, conditional expectation
+$$
+\operatorname{cov}(X,Y)=\mathbb E\big[(X-m_X)(Y-m_Y)\big]=\mathbb E[XY]-\mathbb E[X]\,\mathbb E[Y],\qquad\rho=\frac{\operatorname{cov}(X,Y)}{\sigma_X\sigma_Y}\in[-1,1]
+$$
+$$
+\operatorname{var}(X+Y)=\operatorname{var}X+\operatorname{var}Y+2\operatorname{cov}(X,Y),\qquad\mathbb E[Y]=\sum_x\mathbb E[Y\mid X=x]\,p_X(x)\quad(\text{total expectation})
+$$
+Independent ⇒ $\mathbb E[XY]=\mathbb E X\,\mathbb E Y$ ⇒ $\operatorname{cov}=0$. The converse is false: $X$ uniform on $\{-1,0,1\}$ and $Y=X^2$ are uncorrelated but dependent. Covariance measures only **linear** relationship.
+:::
+
+:::example The trapped miner (PSet 10 P8): total expectation
+Door 1: safe after 3 h; door 2: back after 5 h; door 3: back after 7 h; each door equally likely each time.
+:::steps
+Condition on the first door; after doors 2 or 3 the problem restarts
+$$
+\mathbb E[X]=\tfrac13\cdot3+\tfrac13\big(5+\mathbb E[X]\big)+\tfrac13\big(7+\mathbb E[X]\big)
+$$
+Solve
+$$
+3\,\mathbb E[X]=15+2\,\mathbb E[X]\ \Longrightarrow\ \mathbb E[X]=15\text{ hours}
+$$
+:::
+:::
+
+:::thm Jensen, Monte Carlo, entropy, cross-entropy, KL
+- **Jensen:** convex $g$ ⇒ $g(\mathbb E X)\le\mathbb E g(X)$ (so $(\mathbb EX)^2\le\mathbb E X^2$, i.e. $\operatorname{var}\ge0$); concave (e.g. $\log$) reverses it.
+- **Monte Carlo:** $\mathbb E[g(X)]\approx\tfrac1N\sum_ig(x_i)$ with samples $x_i\sim p$; unbiased; error shrinks like $1/\sqrt N$.
+- **Entropy** $H(p)=-\sum_xp(x)\log p(x)$: expected surprise. Fair coin 1 bit; flips until the first head: 2 bits.
+- **Cross-entropy** $H(p,q)=-\sum_xp(x)\log q(x)$; with a one-hot label it is $-\log q(\text{true class})$. Softmax $q_k=e^{z_k}/\sum_je^{z_j}$ turns scores into a categorical pmf: $[1,3,0]\to(0.114,0.844,0.042)$.
+- **KL divergence** $\mathrm{KL}(p\Vert q)=\sum_xp(x)\log\frac{p(x)}{q(x)}=H(p,q)-H(p)\ge0$, $=0$ iff $p=q$, **not symmetric** ($0.2075$ vs $0.1887$ bits in PSet 10 P12).
+:::
+
+:::proof KL ≥ 0 using Jensen
+:::steps
+$\log$ is concave, so Jensen reverses
+$$
+-\mathrm{KL}(p\Vert q)=\mathbb E_p\Big[\log\frac{q(X)}{p(X)}\Big]\le\log\mathbb E_p\Big[\frac{q(X)}{p(X)}\Big]=\log\sum_xq(x)=\log1=0
+$$
+:::
+:::
+
+:::warn Traps
+$P(A\mid B)\neq P(B\mid A)$. Independent ≠ disjoint. Pairwise ≠ mutual independence. A pdf can exceed 1; a probability cannot. $\operatorname{var}(X+Y)$ needs the covariance unless uncorrelated. Uncorrelated ≠ independent. For $N(m,\sigma^2)$ divide by $\sigma$, not $\sigma^2$.
 :::
 
 :::remember ★ Remember
-pdf → integrate to 1 → area = probability → CDF is the running area → mean by $\int xf$ → variance by $\mathbb E X^2-(\mathbb EX)^2$. Bayes: prior × likelihood, then divide by the evidence.
+Conditioning shrinks the space; total probability splits it; Bayes = prior × likelihood / evidence. pdf: integrate to 1, area = probability; CDF = running area, $F'=f$. $\mathbb E$ = balance point, linear, LOTUS for functions; $\operatorname{var}=\mathbb EX^2-(\mathbb EX)^2$; cov $=\mathbb E[XY]-\mathbb EX\,\mathbb EY$.
 :::
 
 ---
 
 ## 9. Logistic regression, up to the decision boundary (Notes 13)
 
-**Idea.** Compute a linear score $z=\theta^\top x$ (with $x_0=1$ for the bias), then squash it into a probability with the sigmoid.
+### The problem
+
+Classify a tumour as benign ($y=0$) or malignant ($y=1$) from its size. Linear regression outputs any real number, which is not a probability. We keep the linear score and **squash** it into $(0,1)$.
 
 :::figs
 d-lr-sigmoid|The sigmoid and its three exam facts
-d-lr-boundary|Linear and circular decision boundaries
 :::
 
 :::def Model
+Put $x_0=1$ in front of the features so the bias is $\theta_0$:
 $$
-h_\theta(x)=\sigma(\theta^\top x)=\frac{1}{1+e^{-\theta^\top x}}=P(y=1\mid x),\qquad\theta^\top x=\theta_0+\theta_1x^{(1)}+\cdots+\theta_dx^{(d)}
+z=\theta^\top x=\theta_0+\theta_1x^{(1)}+\cdots+\theta_dx^{(d)},\qquad h_\theta(x)=\sigma(z)=\frac{1}{1+e^{-\theta^\top x}}=P(y=1\mid x)
 $$
-$$
-\hat y=\begin{cases}1,&\sigma(\theta^\top x)>0.5\\0,&\text{otherwise}\end{cases}\qquad\Longleftrightarrow\qquad\hat y=\begin{cases}1,&\theta^\top x>0\\0,&\text{otherwise}\end{cases}
-$$
+$P(y=0\mid x)=1-h_\theta(x)$. "Regression" because the inside is a linear regression (of the log-odds).
 :::
 
-:::thm Sigmoid facts (each is a past MCQ)
-$$
-\sigma(z)\in(0,1),\qquad\sigma(0)=\tfrac12,\qquad\sigma(-z)=1-\sigma(z),\qquad\sigma'(z)=\sigma(z)\big(1-\sigma(z)\big),\qquad\ln\frac{\sigma(z)}{1-\sigma(z)}=z
-$$
-Differentiable everywhere, monotone increasing, **not** linear, **not** even ($\sigma(z)\neq\sigma(-z)$). The last identity says the score is the **log-odds**.
-:::
-
-:::thm The decision boundary
-$\theta^\top x=0$ is a **hyperplane** in $\mathbb R^d$ (a point for $d=1$, a line for $d=2$); $(\theta_1,\dots,\theta_d)$ is its normal; it splits space into the half-spaces $\theta^\top x>0$ (class 1) and $\theta^\top x<0$ (class 0). Points far from the boundary get $\sigma$ close to 0 or 1; points on it get exactly $0.5$. Changing the threshold from $0.5$ to $t$ moves the boundary to $\theta^\top x=\ln\frac{t}{1-t}$ (a parallel shift).
-:::
-
-:::example The admissions example (slide 13): $\theta=(-92,\ 92/95,\ 1)$
+:::proof the sigmoid's properties (each is a past MCQ)
 :::steps
-Boundary
+Range: $e^{-z}>0$
 $$
--92+\tfrac{92}{95}x^{(1)}+x^{(2)}=0\quad\Longleftrightarrow\quad x^{(2)}=92-\tfrac{92}{95}x^{(1)}
+0<\sigma(z)<1,\qquad\sigma(0)=\tfrac12,\qquad\sigma(z)\to1\ (z\to\infty),\quad\to0\ (z\to-\infty)
 $$
-A student with exam scores $(60,40)$
+Symmetry: multiply top and bottom by $e^{-z}$
 $$
-\theta^\top x=-92+\tfrac{92}{95}(60)+40=\tfrac{116}{19}\approx6.11>0\ \Longrightarrow\ \text{admitted},\ \ \sigma(6.11)\approx0.998
+\sigma(-z)=\frac{1}{1+e^{z}}=\frac{e^{-z}}{e^{-z}+1}=1-\sigma(z)
+$$
+Slope (§4.1) and inverse
+$$
+\sigma'(z)=\sigma(z)\big(1-\sigma(z)\big)\le\tfrac14,\qquad z=\ln\frac{p}{1-p}\ \ (\text{the log-odds})
+$$
+:::
+Smooth, increasing, not linear, not even. Values: $\sigma(\pm1)=0.731/0.269$, $\sigma(\pm2)=0.881/0.119$.
+:::
+
+:::proof the decision rule needs no exponentials
+:::steps
+Predict class 1 when the probability exceeds one half; $\sigma$ is increasing and $\sigma(0)=\tfrac12$
+$$
+\sigma(\theta^\top x)>0.5=\sigma(0)\iff\theta^\top x>0
+$$
+:::
+Tumour example: $h_\theta(x)=0.65$ ⇒ malignant, because it is $P(y=1\mid x)>0.5$. Another threshold $t$ gives $\theta^\top x>\ln\frac{t}{1-t}$ (for $t=0.9$: $\ln9\approx2.2$), a parallel shift.
+:::
+
+:::thm The decision boundary is a hyperplane
+$\{x:\theta^\top x=0\}$. With $w=(\theta_1,\dots,\theta_d)$ and $b=\theta_0$ it is $w^\top x+b=0$: two points on it satisfy $w^\top(x_A-x_B)=0$, so it is flat and $w$ is its **normal**. $d=1$: a point $x=-\theta_0/\theta_1$; $d=2$: a line; general: a hyperplane splitting space into the half-spaces $\theta^\top x>0$ (class 1) and $<0$ (class 0). The further from the boundary, the closer $\sigma$ is to 0 or 1.
+:::
+
+:::figs
+d-lr-boundary|Linear and circular decision boundaries
+:::
+
+:::example Admissions (slide 13): $\theta=(-92,\ 92/95,\ 1)$
+:::steps
+Boundary line
+$$
+x^{(2)}=92-\tfrac{92}{95}x^{(1)}\qquad(\text{through }(0,92)\text{ and }(95,0))
+$$
+Applicant with scores $(60,40)$
+$$
+\theta^\top x=-92+\tfrac{92}{95}(60)+40=\tfrac{116}{19}\approx6.11>0\ \Longrightarrow\ \text{admit},\quad\sigma\approx0.998
 $$
 :::
 :::
 
-:::example Non-linear boundary (slides 14–15)
-Add squared features, $h_\theta(x)=\sigma\big(\theta_0+\theta_1x^{(1)}+\theta_2x^{(2)}+\theta_3(x^{(1)})^2+\theta_4(x^{(2)})^2\big)$, with $\theta=(-2.25,0,0,1,1)$:
+:::example Non-linear boundary (slides 14–15; Fall 2025 Q4)
+Add squared features: $h_\theta(x)=\sigma\big(\theta_0+\theta_1x^{(1)}+\theta_2x^{(2)}+\theta_3(x^{(1)})^2+\theta_4(x^{(2)})^2\big)$, with $\theta=(-2.25,0,0,1,1)$:
 :::steps
 Boundary
 $$
@@ -687,25 +1535,25 @@ $$
 $$
 Test points
 $$
-(1,1):\ -2.25+2=-0.25<0\ \Rightarrow\ \text{class }0\ (\text{inside}),\qquad(1,2):\ -2.25+5=2.75>0\ \Rightarrow\ \text{class }1
+(1,1):\ -2.25+2=-0.25<0\Rightarrow\text{class }0;\qquad(1,2):\ -2.25+5=2.75>0\Rightarrow\text{class }1
 $$
 :::
-Same trick as polynomial regression and as a kernel feature map: the model is still **linear in $\theta$**. (Fall 2025 final Q4 asked exactly this with general radius $r$: $\theta=(-r^2,0,0,1,1)$.)
+For a circle of radius $r$: $\theta=(-r^2,0,0,1,1)$. The model stays linear in $\theta$: the same trick as polynomial regression and kernel feature maps.
 :::
 
 :::remember ★ Remember
-Score $\theta^\top x$ → sigmoid → probability. Threshold 0.5 ⇔ score 0. Boundary $\theta^\top x=0$ is a hyperplane; add squared features for a circle.
+Score $\theta^\top x$ (with $x_0=1$) → sigmoid → $P(y=1\mid x)$. $\sigma\in(0,1)$, $\sigma(0)=\tfrac12$, $\sigma(-z)=1-\sigma(z)$, $\sigma'=\sigma(1-\sigma)$, score = log-odds. Threshold 0.5 ⇔ $\theta^\top x>0$. Boundary $\theta^\top x=0$: a hyperplane with normal $(\theta_1..\theta_d)$; squared features give circles.
 :::
 
 ---
 
 ## 10. Twenty MCQ traps from past papers
 
-1. $\lVert w\rVert$ small ⇔ margin large. Maximising the margin = **minimising** $\lVert w\rVert$ or $\lVert w\rVert^2$ (both true).
+1. Maximising the margin = **minimising** $\lVert w\rVert$ and $\lVert w\rVert^2$ (both true).
 2. Support vectors lie **closest** to the hyperplane and **determine** it; the others can be removed without change.
 3. Large $C$: fewer violations, narrower margin. $C$ does not set the number of support vectors "directly".
 4. A kernel is an inner product in feature space, $\phi(x_i)^\top\phi(x_j)$; not a distance, not a probability.
-5. Polynomial kernel = explicit (finite) polynomial feature expansion with higher-degree interactions; RBF = infinite-dimensional.
+5. Polynomial kernel = explicit (finite) polynomial expansion with higher-degree interactions; RBF = infinite-dimensional.
 6. Jacobian of $f:\mathbb R^n\to\mathbb R^m$ is $m\times n$, not symmetric in general, not the Hessian.
 7. Hessian tells curvature and convexity, not the gradient direction or the step size.
 8. $\nabla\tfrac12\lVert X\theta-y\rVert^2=X^\top(X\theta-y)$, linear in $\theta$.
@@ -717,7 +1565,7 @@ Score $\theta^\top x$ → sigmoid → probability. Threshold 0.5 ⇔ score 0. Bo
 14. Uncorrelated does not mean independent.
 15. A pdf value can exceed 1; a probability cannot.
 16. $\sigma(z)\in(0,1)$, differentiable, $\sigma(-z)=1-\sigma(z)$; not linear.
-17. Softmax outputs a distribution over classes by normalising exponentials; sigmoid is its $M=2$ case.
+17. Softmax outputs a distribution over classes by normalising exponentials; sigmoid is its two-class case.
 18. Singular values are non-negative and are not the eigenvalues of $A$ (unless $A$ is symmetric PSD).
 19. PCA needs centring; it is unsupervised and can discard the direction that separates the classes.
 20. SGD uses one sample, adds randomness and noise; it does not always converge faster.
@@ -726,28 +1574,38 @@ Score $\theta^\top x$ → sigmoid → probability. Threshold 0.5 ⇔ score 0. Bo
 
 ## 11. Drill (mark yourself like a viva)
 
-:::check Ten questions, one line each
+:::check Fifteen questions, one line each
 1. Is $\begin{bmatrix}3&2\\2&1\end{bmatrix}$ positive definite? Reason?
-2. Singular values of $\begin{bmatrix}0&2\\0&0\end{bmatrix}$?
+2. Singular values of $\begin{bmatrix}0&2\\0&0\end{bmatrix}$? Its rank?
 3. You keep $k=2$ of eigenvalues $6,3,1$. Variance kept?
 4. $\nabla_x(x^\top Ax+b^\top x)$ for a non-symmetric $A$?
-5. One GD step on $f=x^2$ from $x_0=3$ with $\gamma=0.25$?
-6. Distance of $(1,1)$ from $3x_1+4x_2-2=0$?
-7. Minimal slack of a point with $y=+1$ and $w^\top x+b=0.4$?
-8. $X\sim$ Uniform$[0,4]$: $\mathbb E[X^2]$?
-9. $P(A)=0.3$, $P(B)=0.5$, independent: $P(A\cup B)$?
-10. $\theta=(1,-2,1)$: which class is $x=(1,1)$, and what is $P(y=1\mid x)$?
+5. One GD step on $f=x^2$ from $x_0=3$ with $\gamma=0.25$? For which $\gamma$ does GD converge?
+6. Classify the critical point of $f=x^2+4xy+y^2$ at the origin.
+7. Distance of $(1,1)$ from $3x_1+4x_2-2=0$?
+8. Minimal slack of a point with $y=+1$ and $w^\top x+b=0.4$? Is it misclassified?
+9. Dimension of the feature space of $(x^\top z+1)^3$ in $\mathbb R^2$?
+10. $X\sim$ Uniform$[0,4]$: $\mathbb E[X^2]$ and $\operatorname{var}X$?
+11. $P(A)=0.3$, $P(B)=0.5$, independent: $P(A\cup B)$?
+12. $f(x)=cx$ on $[0,2]$. Find $c$ and $F(1)$.
+13. Exponential$(\lambda=2)$: $P(X>1)$?
+14. $\theta=(1,-2,1)$: class of $x=(1,1)$ and $P(y=1\mid x)$?
+15. Why does a kernel SVM never need $\phi(x)$ explicitly?
 :::
 
 :::solution Answers and marking
 1. No: $\det=3-4=-1<0$, so one eigenvalue is negative (indefinite). *The reason earns the mark.*
-2. $A^\top A=\begin{bmatrix}0&0\\0&4\end{bmatrix}$, so $\sigma_1=2$, $\sigma_2=0$ (rank 1).
+2. $A^\top A=\begin{bmatrix}0&0\\0&4\end{bmatrix}$, so $\sigma_1=2$, $\sigma_2=0$; rank 1.
 3. $(6+3)/10=90\%$.
 4. $(A+A^\top)x+b$. Writing $2Ax+b$ loses the mark.
-5. $x_1=3-0.25(2\cdot3)=1.5$.
-6. $|3+4-2|/\sqrt{9+16}=5/5=1$.
-7. $\xi=\max(0,1-0.4)=0.6$: inside the street, still correctly classified.
-8. $\int_0^4x^2\cdot\tfrac14\,dx=\tfrac{16}3$ (then $\operatorname{var}=\tfrac{16}3-4=\tfrac43=\tfrac{(4-0)^2}{12}$ ✓).
-9. $0.3+0.5-0.15=0.65$.
-10. $\theta^\top x=1-2+1=0$: exactly on the boundary, $P=\sigma(0)=0.5$, predicted class 0 under the rule "$>0.5$".
+5. $x_1=3-0.25(2\cdot3)=1.5$; converges for $0<\gamma<1$ ($=2/f''$).
+6. $H=\begin{bmatrix}2&4\\4&2\end{bmatrix}$, $\det=4-16<0$: saddle.
+7. $|3+4-2|/\sqrt{9+16}=5/5=1$.
+8. $\xi=\max(0,1-0.4)=0.6$: inside the street but correctly classified (misclassified needs $\xi>1$).
+9. $\binom{2+3}{3}=10$.
+10. $\int_0^4x^2\cdot\tfrac14\,dx=\tfrac{16}3$; $\operatorname{var}=\tfrac{16}3-4=\tfrac43=\tfrac{(4-0)^2}{12}$ ✓.
+11. $0.3+0.5-0.3(0.5)=0.65$.
+12. $\int_0^2cx\,dx=2c=1\Rightarrow c=\tfrac12$; $F(1)=\int_0^1\tfrac x2dx=\tfrac14$.
+13. $e^{-2}\approx0.135$.
+14. $\theta^\top x=1-2+1=0$: on the boundary, $P=\sigma(0)=0.5$, class 0 under the rule "$>0.5$".
+15. The dual problem and the decision rule use the data only through inner products $x_i^\top x_j$, which the kernel supplies as $K(x_i,x_j)=\phi(x_i)^\top\phi(x_j)$.
 :::
