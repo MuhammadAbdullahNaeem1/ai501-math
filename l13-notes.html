@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>L13 · Logistic Regression (to the boundary) — Notes · AI 501</title>
+<title>L13 · Logistic Regression (not on the final) — Notes · AI 501</title>
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#16161a" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 </head><body>
 <header class="topbar">
   <button class="iconbtn" id="menuBtn" aria-label="Open contents" aria-expanded="false"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M3 6h18M3 12h18M3 18h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-  <a class="topbrand" href="index.html">AI 501<span>L13 · Logistic Regression (to the boundary)</span></a>
+  <a class="topbrand" href="index.html">AI 501<span>L13 · Logistic Regression (not on the final)</span></a>
   <button class="iconbtn themebtn" aria-label="Toggle dark mode"><svg class="i-moon" viewBox="0 0 24 24" width="19" height="19"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 24 24" width="19" height="19"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg></button>
 </header>
 <div class="scrim" id="scrim"></div>
@@ -24,9 +24,9 @@
   </div>
   <nav><a href="index.html">Home</a>
 <a href="start-here.html">Start here (how to use)</a>
-<div class="nav-section">★ Final exam (Notes 07–13 · PSets 07–10)</div>
+<div class="nav-section">★ Final exam · Sunday 8–11 am, SDSB B3</div>
 <a href="final-review.html">★ One-page final review (start here)</a>
-<a href="final-formulas.html">★ Formula sheet + 6 cheat-sheet sides</a>
+<a href="final-formulas.html">★ Formula sheet + 8 cheat-sheet sides</a>
 <a href="final-past-paper.html">Fall 2025 final + 2025 quizzes, solved</a>
 <a href="final-mock.html">Mock final (official format)</a>
 <a href="pset08-explained.html">PSet 8 explained (P1–P5)</a>
@@ -45,7 +45,7 @@
 <details class="grp"><summary>L10 · Convex Optimization</summary><a href="l10-notes.html">Notes</a></details>
 <details class="grp"><summary>L11 · Support Vector Machines</summary><a href="l11-notes.html">Notes</a></details>
 <details class="grp"><summary>L12 · Probability Theory</summary><a href="l12-notes.html">Notes</a></details>
-<details class="grp" open><summary>L13 · Logistic Regression (to the boundary)</summary><a href="l13-notes.html" class="on" aria-current="page">Notes</a></details>
+<details class="grp" open><summary>L13 · Logistic Regression (not on the final)</summary><a href="l13-notes.html" class="on" aria-current="page">Notes</a></details>
 <div class="nav-section">Quizzes 8 & 9 (Sunday · SVM · probability)</div>
 <a href="quiz8-prep.html">★ Quiz 8 prep: SVM (PSet 9, HW3, mocks)</a>
 <a href="quiz9-prep.html">★ Quiz 9 prep: probability (formula sheet, mocks)</a>
@@ -67,13 +67,14 @@
   <div class="toc"><div class="toc-title">On this page</div><a href="#1-the-problem-a-probability-not-a-number" class="">1. The problem: a probability, not a number</a><a href="#2-the-model" class="">2. The model</a><a href="#3-the-sigmoid-and-its-properties" class="">3. The sigmoid and its properties</a><a href="#4-classification-with-a-threshold" class="">4. Classification with a threshold</a><a href="#5-the-decision-boundary-is-a-hyperplane" class="">5. The decision boundary is a hyperplane</a><a href="#6-non-linear-decision-boundaries" class="">6. Non-linear decision boundaries</a><a href="#7-summary" class="">7. Summary</a><a href="#practice" class="">Practice</a><a href="#source-material" class="">Source material</a></div>
 </aside>
 <main>
-  <div class="crumb">L13 · Logistic Regression (to the boundary)</div>
+  <div class="crumb">L13 · Logistic Regression (not on the final)</div>
   
-  <h1>L13 · Logistic Regression (up to the decision boundary)</h1>
-<p><strong>Exam scope:</strong> slides 1–15 of Notes 13 — the model, the sigmoid, classification with a threshold, the decision boundary as a hyperplane, and non-linear boundaries. The loss function, gradient descent for logistic regression and softmax regression (slides 16–33) are <strong>not</strong> on the final.</p>
+  <h1>L13 · Logistic Regression (not on the final)</h1>
+
+<div class="callout warn"><div class="callout-title">Common trap: Not on the final</div><p>Dr. Zubair excluded the logistic regression notes from the final exam: all of Notes 13, including the decision boundary. Skip this page until after the exam. One related fact is still in scope through Notes 09 and PSet 8 P1: for <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mfrac><mn>1</mn><mrow><mn>1</mn><mo>+</mo><msup><mi>e</mi><mrow><mo>−</mo><mi>x</mi></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">f(x)=\frac1{1+e^{-x}}</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1.2484em;vertical-align:-0.4033em;"></span><span class="mord"><span class="mopen nulldelimiter"></span><span class="mfrac"><span class="vlist-t vlist-t2"><span class="vlist-r"><span class="vlist" style="height:0.8451em;"><span style="top:-2.655em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span><span class="mbin mtight">+</span><span class="mord mtight"><span class="mord mathnormal mtight">e</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7027em;"><span style="top:-2.786em;margin-right:0.0714em;"><span class="pstrut" style="height:2.5em;"></span><span class="sizing reset-size3 size1 mtight"><span class="mord mtight"><span class="mord mtight">−</span><span class="mord mathnormal mtight">x</span></span></span></span></span></span></span></span></span></span></span></span><span style="top:-3.23em;"><span class="pstrut" style="height:3em;"></span><span class="frac-line" style="border-bottom-width:0.04em;"></span></span><span style="top:-3.394em;"><span class="pstrut" style="height:3em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">1</span></span></span></span></span><span class="vlist-s">​</span></span><span class="vlist-r"><span class="vlist" style="height:0.4033em;"><span></span></span></span></span></span><span class="mclose nulldelimiter"></span></span></span></span></span>, <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>f</mi><mo mathvariant="normal" lspace="0em" rspace="0em">′</mo></msup><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo>=</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">(</mo><mn>1</mn><mo>−</mo><mi>f</mi><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo><mo stretchy="false">)</mo></mrow><annotation encoding="application/x-tex">f&#x27;(x)=f(x)(1-f(x))</annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:1.0019em;vertical-align:-0.25em;"></span><span class="mord"><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="msupsub"><span class="vlist-t"><span class="vlist-r"><span class="vlist" style="height:0.7519em;"><span style="top:-3.063em;margin-right:0.05em;"><span class="pstrut" style="height:2.7em;"></span><span class="sizing reset-size6 size3 mtight"><span class="mord mtight"><span class="mord mtight">′</span></span></span></span></span></span></span></span></span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mspace" style="margin-right:0.2778em;"></span><span class="mrel">=</span><span class="mspace" style="margin-right:0.2778em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">)</span><span class="mopen">(</span><span class="mord">1</span><span class="mspace" style="margin-right:0.2222em;"></span><span class="mbin">−</span><span class="mspace" style="margin-right:0.2222em;"></span></span><span class="base"><span class="strut" style="height:1em;vertical-align:-0.25em;"></span><span class="mord mathnormal" style="margin-right:0.10764em;">f</span><span class="mopen">(</span><span class="mord mathnormal">x</span><span class="mclose">))</span></span></span></span>.</p>
+</div>
 <div class="pdf-links">
 <a href="pdfs/lectures/L13-Logistic-Regression.pdf">Notes 13 slides (PDF)</a>
-<a href="final-review.html#9-logistic-regression-up-to-the-decision-boundary">Final review §9</a>
 <a href="final-past-paper.html">Fall 2025 final (Q5 MCQ, Part II Q4)</a>
 <a class="jump" href="#source-material">Read them all on this page ↓</a>
 </div>
