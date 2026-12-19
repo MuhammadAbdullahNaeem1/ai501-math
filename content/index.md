@@ -7,13 +7,17 @@ Fall 2026 · LUMS · Dr. Zubair Khalid · study notes, mock quizzes and mock mid
 <a href="resources.html">All PDFs</a>
 </div>
 
-## 🎯 Up next: the final exam (Notes 07–13 · PSets 07–10)
+## 🎯 Up next: the final exam (Notes 07–12)
 
-**[★ One-page final review](final-review.html)** — the whole post-mid syllabus on one page: definite matrices, SVD, PCA, vector calculus, convexity and gradient descent, convex optimisation, SVM, probability (pdf, CDF, expectation) and logistic regression up to the decision boundary. Each topic has the formulas, one fully worked example, the MCQ trap, and a ★ Remember line; a 10-question viva drill closes it.
+:::exam Final exam: Sunday, 8:00 am to 11:00 am, SDSB B3
+**Bring** four A4 sheets of hand-written notes (both sides) and a calculator; otherwise closed book. **Part I** is MCQs, **Part II** is problems. **Covers** slides Notes 07 onwards. **Not included:** Notes 12 slides 116–120 and 131–136, and the logistic regression notes (Notes 13).
+:::
 
-**[★ Formula sheet + 6 cheat-sheet sides](final-formulas.html)** — every formula as text, then six A4 sides (three sheets, both sides) to copy onto your hand-written sheets.
+**[★ One-page final review](final-review.html)** — everything that is included, on one page: definite matrices, SVD, PCA, vector calculus, convexity and gradient descent, convex optimisation, SVM and probability. Each section teaches the topic and then solves **every past-paper question on it**, exact question first: the Fall 2025 final, the 2024 and 2025 mids (SVD and PCA), 2025 Quizzes 4–6, 2025 HW2–HW3 and the problem sets.
 
-**Practice:** [Fall 2025 final and 2025 Quizzes 4–5, solved](final-past-paper.html) · [Mock final (official format)](final-mock.html) · [PSet 8 P1–P5](pset08-explained.html) · [PSet 10, all 13 problems](pset10-explained.html) · new [L13 logistic regression notes](l13-notes.html).
+**[★ Formula sheet + 8 cheat-sheet sides](final-formulas.html)** — every formula as text, then eight A4 sides (four sheets, both sides) to copy onto your hand-written sheets.
+
+**Practice:** [Fall 2025 final and 2025 Quizzes 4–5, solved](final-past-paper.html) · [Mock final (announced scope)](final-mock.html) · [PSet 8 P1–P5](pset08-explained.html) · [PSet 10](pset10-explained.html)
 
 Earlier problem-set walkthroughs: [PSet 7](pset07-explained.html) · [PSet 8 P6–P9 (Quiz 7 prep)](quiz7-prep.html) · [PSet 9 (Quiz 8 prep)](quiz8-prep.html) · [Quiz 9 prep (probability)](quiz9-prep.html)
 
@@ -38,7 +42,7 @@ Earlier problem-set walkthroughs: [PSet 7](pset07-explained.html) · [PSet 8 P6�
 | L10 | Convex optimisation: standard form, LP, QP | [notes](l10-notes.html) | — | [PDF](pdfs/lectures/L10-Convex-Optimization.pdf) |
 | L11 | Support vector machines: hard and soft margin, hinge loss, kernels | [notes](l11-notes.html) | [Quiz 8 prep](quiz8-prep.html) | [PDF](pdfs/lectures/L11-SVM.pdf) |
 | L12 | Probability: Bayes, independence, random variables, expectation, entropy | [notes](l12-notes.html) | [Quiz 9 prep](quiz9-prep.html) | [PDF](pdfs/lectures/L12-Probability.pdf) |
-| L13 | Logistic regression: sigmoid, decision boundary (final scope) | [notes](l13-notes.html) | [final review §9](final-review.html) | [PDF](pdfs/lectures/L13-Logistic-Regression.pdf) |
+| L13 | Logistic regression (**not on the final**) | [notes](l13-notes.html) | — | [PDF](pdfs/lectures/L13-Logistic-Regression.pdf) |
 
 Every notes page starts with the lecture PDF, follows the slides in order, adds the revision-note examples and the problem-set and past-paper questions on that topic, and ends each section with a **★ Remember** line.
 

@@ -79,7 +79,7 @@ $$f(x_0+\delta)\approx f(x_0)+\nabla f(x_0)^\top\delta+\tfrac12\delta^\top H(x_0
 - Tests: $f''\ge0$; $\nabla^2f\succeq0\ \forall x$; $f(y)\ge f(x)+\nabla f(x)^\top(y-x)$ (tangent below).
 - Convex: affine (also concave), $x^2$, $e^x$, $-\log x$, norms, $\lVert Ax-b\rVert^2$, $\max$ of convex. Not: $x^3$, $\sin x$.
 - Kept by: $\sum w_if_i$ ($w_i\ge0$), $f(Ax+b)$, $\max(f,g)$. NOT kept: $f-g$, $fg$ ($x\cdot x^2$).
-- Jensen: $f(\mathbb EX)\le\mathbb Ef(X)$ ($X\in\{1,3\}$, $x^2$: $4\le5$). Convex ⇒ local min = global min.
+- Convex ⇒ every local min is a global min.
 - Affine is convex (Quiz 4): $a^\top(\theta x+(1-\theta)y)+b=\theta f(x)+(1-\theta)f(y)$ — equality.
 
 ## Gradient descent
@@ -161,13 +161,13 @@ $$P(A|B)=\frac{P(A\cap B)}{P(B)},\quad P(B)=\sum_iP(B|A_i)P(A_i),\quad P(A|B)=\f
 - Full house $13\binom43\cdot12\binom42=3744$; two pair $\binom{13}2\binom42^2\cdot44=123552$; total $\binom{52}5=2598960$.
 
 ## Discrete RVs (pmf: sum to 1)
-- Bernoulli $p^x(1-p)^{1-x}$; Binomial $\binom nkp^k(1-p)^{n-k}$; Poisson $e^{-\lambda}\lambda^k/k!$ ($n$ big, $p$ small, $\lambda=np$); Uniform $1/n$; Categorical $\pi_k$ (softmax output).
+- Bernoulli $p^x(1-p)^{1-x}$; Binomial $\binom nkp^k(1-p)^{n-k}$; Poisson $e^{-\lambda}\lambda^k/k!$ ($n$ big, $p$ small, $\lambda=np$); Uniform $1/n$; Categorical $\pi_k$.
 - Joint pmf table: marginals = row/column sums; conditional = row ÷ row sum; independent ⇔ every cell = product of marginals (one failure kills it).
 
 ## Continuous RVs: pdf and CDF
 $$f\ge0,\ \int_{-\infty}^\infty f=1,\ P(a\le X\le b)=\int_a^bf,\ P(X=a)=0;\quad F(x)=P(X\le x)=\int_{-\infty}^xf,\ f=F'$$
 - $f$ = probability per unit length (can be $>1$: U$[0,0.5]$ has $f=2$). $F$ non-decreasing, $0\to1$; $P(a<X\le b)=F(b)-F(a)$. Discrete CDF = staircase.
-- Uniform$[a,b]$: $\tfrac1{b-a}$. Exp$(\lambda)$: $\lambda e^{-\lambda x}$, $F=1-e^{-\lambda x}$. Laplace: $\tfrac\lambda2e^{-\lambda|x|}$, $P(|X|>t)=e^{-\lambda t}$. Cauchy: $\frac{\lambda/\pi}{\lambda^2+x^2}$ (no mean). Gaussian $\frac1{\sqrt{2\pi}\sigma}e^{-(x-m)^2/2\sigma^2}$.
+- Uniform$[a,b]$: $\tfrac1{b-a}$. Exp$(\lambda)$: $\lambda e^{-\lambda x}$, $F=1-e^{-\lambda x}$. Laplace: $\tfrac\lambda2e^{-\lambda|x|}$, $P(|X|>t)=e^{-\lambda t}$. Cauchy: $\frac{\lambda/\pi}{\lambda^2+x^2}$. Gaussian $\frac1{\sqrt{2\pi}\sigma}e^{-(x-m)^2/2\sigma^2}$.
 - Standardise: $Z=\frac{X-m}\sigma\sim N(0,1)$, $\Phi(-z)=1-\Phi(z)$; 68/95/99.7 rule.
 - $N(3,9)$ ($\sigma=3$!): $P(2<X<5)=\Phi(\tfrac23)+\Phi(\tfrac13)-1=.378$; $P(X>0)=\Phi(1)=.841$; $P(|X-3|>6)=2(1-\Phi(2))=.0456$.
 
@@ -175,47 +175,134 @@ $$f\ge0,\ \int_{-\infty}^\infty f=1,\ P(a\le X\le b)=\int_a^bf,\ P(X=a)=0;\quad 
 $$f=C(4x-2x^2)\text{ on }(0,2):\ \int_0^2=\tfrac83\Rightarrow C=\tfrac38;\ P(X>1)=\tfrac12;\ F(x)=\tfrac34x^2-\tfrac14x^3;\ \mathbb EX=1,\ \mathbb EX^2=\tfrac65,\ \operatorname{var}=\tfrac15$$
 $$f=\tfrac19x^2\text{ on }[0,3]:\ F=\tfrac{x^3}{27},\ P(1<X\le2)=\tfrac7{27},\ \mathbb EX=\tfrac94,\ \mathbb EX^2=\tfrac{27}5,\ \operatorname{var}=\tfrac{27}{80}$$
 
-=== SIDE 6 | Sheet 3 back · Expectation, information, logistic regression, MCQ traps (Notes 12–13)
+=== SIDE 6 | Sheet 3 back · Expectation, variance, moments, MCQ traps (Notes 12)
 
-## Expectation
-$$\mathbb E[X]=\sum x\,p(x)=\int xf(x)dx;\quad\mathbb E[g(X)]=\sum g(x)p(x)=\int g(x)f(x)dx$$
-LOTUS (law of the unconscious statistician): no need for the pmf of $g(X)$.
+## Expectation (slides 111–115, 121)
+$$\mathbb E[X]=\sum x\,p(x)\quad\text{or}\quad\int xf(x)dx;\qquad\mathbb E[X^2]=\sum x^2p(x)\quad\text{or}\quad\int x^2f(x)dx$$
+- Long-run average = balance point of the pmf/pdf. Depends only on the distribution: ask "with respect to which one?"
+- Three coins: $0\cdot\tfrac18+1\cdot\tfrac38+2\cdot\tfrac38+3\cdot\tfrac18=1.5$. Fair die: $3.5$.
+- **Linear, always** (independent or not): $\mathbb E[aX+bY+c]=a\,\mathbb EX+b\,\mathbb EY+c$.
 
-$$\mathbb E[aX+bY+c]=a\mathbb EX+b\mathbb EY+c\ (\text{always}),\quad\operatorname{var}X=\mathbb E[(X-m)^2]=\mathbb EX^2-(\mathbb EX)^2,\quad\operatorname{var}(aX+b)=a^2\operatorname{var}X$$
-$$\operatorname{cov}(X,Y)=\mathbb E[XY]-\mathbb EX\,\mathbb EY,\quad\rho=\frac{\operatorname{cov}}{\sigma_X\sigma_Y}\in[-1,1],\quad\operatorname{var}(X+Y)=\operatorname{var}X+\operatorname{var}Y+2\operatorname{cov}$$
-- Law of total expectation $\mathbb E[Y]=\sum_x\mathbb E[Y|X=x]p_X(x)$. Miner: $E=\tfrac13 3+\tfrac13(5+E)+\tfrac13(7+E)$ ⇒ $E=15$.
-- Independent ⇒ $\operatorname{cov}=0$; converse false ($X\in\{-1,0,1\}$, $Y=X^2$). $\mathbb E[g(X)]\ne g(\mathbb EX)$: U$[0,1]$: $\mathbb EX^2=\tfrac13>\tfrac14$.
-- Moments: $n$-th $\mathbb E[X^n]$; central $\mathbb E[(X-m)^n]$; var = 2nd central. Skew 0 if symmetric; Gaussian kurtosis 3. Mean exists iff $\mathbb E|X|<\infty$.
-- "With respect to which distribution?" $\mathbb E_{X\sim p}$. Indicator: $\mathbb E[\mathbf 1_A]=P(A)$. Binomial mean $np$ by linearity.
-- Monte Carlo: $\tfrac1N\sum g(x_i)$, unbiased, error $\sim1/\sqrt N$.
+## Variance and moments (slides 122–126)
+$$\operatorname{var}X=\mathbb E[(X-m)^2]=\mathbb E[X^2]-(\mathbb EX)^2,\qquad\operatorname{var}(aX+b)=a^2\operatorname{var}X,\qquad\sigma=\sqrt{\operatorname{var}X}$$
+- **Proof:** $\mathbb E[X^2-2mX+m^2]=\mathbb E[X^2]-2m\cdot m+m^2$.
+- $\operatorname{var}\ge0$; $=0$ only for a constant. Shift: no change. Scale by $a$: $\times a^2$.
+- $n$-th moment $\mathbb E[X^n]$ (mean = 1st). $n$-th central $\mathbb E[(X-m)^n]$ (variance = 2nd central).
+- Skewness $\mathbb E[(X-m)^3]/\sigma^3$: 0 if symmetric. Kurtosis $\mathbb E[(X-m)^4]/\sigma^4$: Gaussian 3.
 
-| dist | mean | var |
-|---|---|---|
-| Bern$(p)$ | $p$ | $p(1-p)$ |
-| Bin$(n,p)$ | $np$ | $np(1-p)$ |
-| Pois$(\lambda)$ | $\lambda$ | $\lambda$ |
-| U$[a,b]$ | $\frac{a+b}2$ | $\frac{(b-a)^2}{12}$ |
-| Exp$(\lambda)$ | $\frac1\lambda$ | $\frac1{\lambda^2}$ |
-| Lap$(\lambda)$ | $0$ | $\frac2{\lambda^2}$ |
-| $N(m,\sigma^2)$ | $m$ | $\sigma^2$ |
+## Derivations to know (slides 127–130)
+- **Uniform$[a,b]$:** $\mathbb EX=\frac{b^2-a^2}{2(b-a)}=\frac{a+b}2$; $\mathbb EX^2=\frac{b^3-a^3}{3(b-a)}=\frac{a^2+ab+b^2}3$; $\operatorname{var}=\frac{(b-a)^2}{12}$.
+- **Bernoulli$(p)$:** $X^2=X$ ⇒ $\mathbb EX=\mathbb EX^2=p$; $\operatorname{var}=p-p^2=p(1-p)$.
+- **Exp$(\lambda)$:** use $\int_0^\infty x^ne^{-\lambda x}dx=\frac{n!}{\lambda^{n+1}}$: $\mathbb EX=\frac1\lambda$, $\mathbb EX^2=\frac2{\lambda^2}$, $\operatorname{var}=\frac1{\lambda^2}$.
+- **Laplace (PSet 10 P11):** symmetric ⇒ $\mathbb EX=0$; $\mathbb EX^2=2\cdot\frac\lambda2\cdot\frac{2}{\lambda^3}=\frac2{\lambda^2}=\operatorname{var}$; $P(|X|>t)=e^{-\lambda t}$.
 
-- $\int_0^\infty x^ne^{-\lambda x}dx=\frac{n!}{\lambda^{n+1}}$. Joint table (PSet 10 P7): $\mathbb EX=3$, $\mathbb EY=\tfrac73$, $\mathbb E[XY]=\tfrac{61}9$, cov $-\tfrac29$.
+## Worked: quantisation noise (Quiz 6 ’25 Q2)
+$Y=x_0+U$, $U\sim$ U$[-\frac\Delta2,\frac\Delta2]$:
+$$\mathbb E[Y]=x_0+0=x_0,\qquad\operatorname{var}Y=\operatorname{var}U=\frac{\Delta^2}{12},\qquad f_Y=\frac1\Delta\text{ for }|y-x_0|\le\frac\Delta2$$
 
-## Information
-$$H(p)=-\sum p\log p,\quad H(p,q)=-\sum p\log q,\quad\mathrm{KL}(p\|q)=\sum p\log\tfrac pq=H(p,q)-H(p)\ge0$$
-- KL $=0$ iff $p=q$; NOT symmetric ($p=(\tfrac12,\tfrac12)$, $q=(\tfrac34,\tfrac14)$: .2075 vs .1887 bits). Proof of $\ge0$: Jensen on concave log.
-- Fair coin 1 bit; geometric (flips to first head) 2 bits. Softmax $q_k=e^{z_k}/\sum e^{z_j}$; $[1,3,0]\to(.114,.844,.042)$; CE $=-\ln q_{true}$.
+## Worked: joint pmf (PSet 10 P7)
+$p=c(x^2+y^2)$, $x\in\{1,2,4\}$, $y\in\{1,3\}$: cells $2,10\,|\,5,13\,|\,17,25$ ⇒ $c=\frac1{72}$.
+- $P(Y<X)=\frac{47}{72}$, $P(Y>X)=\frac{23}{72}$, $P(Y=X)=\frac2{72}$.
+- $p_X=\frac{1}{72}(12,18,42)$, $p_Y=\frac1{72}(24,48)$. Dependent: $\frac2{72}\ne\frac{12}{72}\cdot\frac{24}{72}$.
+- $p_{Y|X}(\cdot|4)=(\frac{17}{42},\frac{25}{42})$. $\mathbb EX=3$, $\mathbb EY=\frac73$.
 
-## Logistic regression (to the boundary)
-$$h_\theta(x)=\sigma(\theta^\top x)=\frac1{1+e^{-\theta^\top x}}=P(y=1|x),\quad x=(1,x^{(1)},\dots,x^{(d)})$$
-- $\sigma\in(0,1)$, $\sigma(0)=\tfrac12$, $\sigma(-z)=1-\sigma(z)$, $\sigma'=\sigma(1-\sigma)\le\tfrac14$, $\theta^\top x=\ln\frac{p}{1-p}$ (log-odds). Not linear.
-- $\sigma(\pm1)=.731/.269$, $\sigma(\pm2)=.881/.119$, $\sigma(3)=.953$.
-- $\hat y=1$ ⇔ $\sigma>0.5$ ⇔ $\theta^\top x>0$. Boundary $\theta^\top x=0$: hyperplane, normal $(\theta_1..\theta_d)$; point ($d=1$), line ($d=2$). Threshold $t$ ⇒ $\theta^\top x=\ln\frac t{1-t}$ (parallel shift).
-- Admissions: $\theta=(-92,\tfrac{92}{95},1)$, $(60,40)$: $\tfrac{116}{19}>0$ admit. Circle: $\theta=(-2.25,0,0,1,1)$ ⇒ $x_1^2+x_2^2=2.25$ (r = 1.5); general $(-r^2,0,0,1,1)$.
+## Recipe for any pdf question
+- $\int f=1$ ⇒ constant. Probability = area.
+- $F(x)=\int_{-\infty}^xf$: write all three pieces (0 before, 1 after).
+- $\mathbb EX=\int xf$, then $\mathbb EX^2=\int x^2f$, then $\operatorname{var}=\mathbb EX^2-(\mathbb EX)^2$.
+- Check: $F(\text{end})=1$, $F'=f$, $\operatorname{var}\ge0$.
 
 ## MCQ traps
 - Max margin = min $\lVert w\rVert$ & min $\lVert w\rVert^2$. SVs closest, determine boundary. $C$: trade-off & violation penalty.
 - Kernel = $\phi^\top\phi$ (inner product). Poly = finite expansion; RBF = infinite.
 - Jacobian $m\times n$, not symmetric. Hessian → curvature & convexity. $\nabla\tfrac12\lVert X\theta-y\rVert^2=X^\top(X\theta-y)$, linear in θ.
 - QP convex iff $P\succeq0$. $\mathcal C$ = constraints, $x$ = decision vars. SGD noisy, not always faster.
-- var = 2nd central moment = $\mathbb EX^2-(\mathbb EX)^2$. pdf can be > 1. Uncorrelated ⇏ independent.
+- var = 2nd central moment. pdf can be > 1. Disjoint ≠ independent. Divide by $\sigma$, not $\sigma^2$.
+- $\sigma_i\ge0$, not eigenvalues of $A$. PCA: centre first, ignores labels.
+
+=== SIDE 7 | Sheet 4 front · Worked past papers: SVD, PCA, calculus
+
+## SVD: 2025 HW2 P4
+$X=\begin{bmatrix}2&0\\0&2\\1&1\end{bmatrix}$: $X^\top X=\begin{bmatrix}5&1\\1&5\end{bmatrix}$, $\lambda=6,4$, $\sigma=\sqrt6,\,2$.
+$$V=\tfrac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\qquad u_1=\tfrac1{\sqrt3}\begin{bmatrix}1\\1\\1\end{bmatrix},\quad u_2=\tfrac1{\sqrt2}\begin{bmatrix}1\\-1\\0\end{bmatrix},\quad u_3=\tfrac1{\sqrt6}\begin{bmatrix}1\\1\\-2\end{bmatrix}$$
+$X_1$ = all ones $(3\times2)$; $\lVert X-X_1\rVert_F=2=\sigma_2$.
+
+## SVD from clues: 2024 Mid P10
+$A^\top A$: $\lambda=25,9$; $v_1=\frac1{\sqrt{10}}(3,1)$; $u_1=\frac1{\sqrt2}(1,1,0)$; $Av_2=(0,0,3)$.
+- $A$ is $3\times2$; $\sigma=5,3$; $u_2=Av_2/3=(0,0,1)$; $u_3=\frac1{\sqrt2}(1,-1,0)$; $v_2=\frac1{\sqrt{10}}(-1,3)$.
+
+## Short SVD questions
+- 2025 Mid P10: $\Sigma=\operatorname{diag}(5,2)$, $V=I$, $u_1=\frac1{\sqrt2}(1,1,0)$: eigenvalues of $B^\top B$ are $25,4$; $B_1=5u_1v_1^\top$.
+- $\det(A^\top A)=\prod\sigma_i^2$: $6,3,2$ ⇒ $1296$; $5,3,1$ ⇒ $225$.
+- Storage $k(m+n+1)$: $2048\times1536$, $k=80$: $286{,}800$ of $3{,}145{,}728$, saves $90.88\%$. $1920\times1080$, $k=120$: $360{,}120$, saves $82.6\%$.
+- Geometry: $V^\top$ rotate, $\Sigma$ scale, $U$ rotate. Ellipse semi-axes $\sigma_iu_i$; $Cv_i=\sigma_iu_i$.
+
+## PCA: PSet 7 P5–P6
+Points $(2,1),(0,-1),(1,2),(-1,0)$: $\mu=(\frac12,\frac12)$, $C=\frac14X_c^\top X_c=\begin{bmatrix}5/4&3/4\\3/4&5/4\end{bmatrix}$.
+- $\lambda=2,\frac12$; $q_1=\frac1{\sqrt2}(1,1)$; scores $\sqrt2(1,-1,1,-1)$; kept $80\%$.
+- Reconstruct $\hat x=\mu+zq_1$: $(1.5,1.5)$ and $(-0.5,-0.5)$.
+
+## PCA: 2025 HW2 P5
+Rows $(2,0),(0,2),(1,1),(-1,-1),(-2,0)$: $X^\top X=\begin{bmatrix}10&2\\2&6\end{bmatrix}$, $\div4$: $\lambda=2\pm\frac{\sqrt2}2=2.707,\,1.293$; $q_1=(.924,.383)$; kept $67.7\%$.
+
+## PCA = SVD (PSet 7 P8)
+$$C=\tfrac1nX_c^\top X_c=V\Big(\tfrac1n\Sigma^\top\Sigma\Big)V^\top$$
+- Directions = columns of $V$; $\lambda_i=\sigma_i^2/n$.
+
+## Calculus: 2025 final, quizzes, HW3
+- F25 Q1: $f=\lVert Ax\rVert^2$: $\nabla=2A^\top Ax$, $H=2A^\top A$; $z^\top Hz=2\lVert Az\rVert^2\ge0$ ⇒ convex.
+- Quiz 4 Q1: $2x^2+3xy+y^2$: $\nabla=(4x+3y,\ 3x+2y)$, $H=\begin{bmatrix}4&3\\3&2\end{bmatrix}$, $\det=-1$: saddle.
+- $f=\sin(\log t^\top t)$: $\nabla=\frac{2\cos(\log t^\top t)}{t^\top t}t$. $\nabla_X\operatorname{tr}(AXB)=A^\top B^\top$.
+- $f=\log(1+x^\top x)$: $\nabla=\frac{2x}{1+x^\top x}$. $\sin(Ax+b)$: $J=\operatorname{diag}(\cos(Ax+b))A$, $E\times D$.
+- $e^{-\frac12(x-\mu)^\top S^{-1}(x-\mu)}$, $S$ symmetric: $\nabla=-f\cdot S^{-1}(x-\mu)$.
+- $J$ of $\sin x_1\cos x_2$: $[\cos x_1\cos x_2,\ -\sin x_1\sin x_2]$ $(1\times2)$. $J$ of $x^\top y$: $[y^\top\ x^\top]$.
+- $x^3+6x^2-3x-5$: $x=-2\pm\sqrt5$; $f''=6x+12=\pm6\sqrt5$: min at $-2+\sqrt5$, max at $-2-\sqrt5$.
+
+## Convex sets and operations
+- $A\cap B$ convex (segment in both). $A\cup B$ not ($[0,1]\cup[2,3]$, midpoint 1.5). $A\setminus B$ not (ring).
+- $f+g$, $\max(f,g)$ convex. $f-g$ ($0-x^2$) and $fg$ ($x\cdot x^2$) not.
+
+=== SIDE 8 | Sheet 4 back · Worked past papers: SVM and probability
+
+## Hard SVM: spam (PSet 9 P1)
+Spam $(2,2),(2,3),(3,2)$; legit $(0,0),(1,0),(0,1)$. Symmetric ⇒ $w=(a,a)$, $s=x_1+x_2$.
+- $4a-\theta\ge1$ and $\theta-a\ge1$ ⇒ $3a\ge2$ ⇒ $a=\frac23$, $\theta=\frac53$.
+- Boundary $x_1+x_2=2.5$; margin $\frac{3}{\sqrt2}\approx2.12$. SVs: $(2,2),(1,0),(0,1)$.
+
+## Hard SVM in 1-D, and an outlier (PSet 9 P2)
+$x=-3,-1$ (−), $2,4$ (+), $f=wx-\theta$: $w=\frac23$, $\theta=\frac13$, boundary $\frac12$, $\rho=\frac2w=3$.
+- Add $x=0$ (+): $w=2$, $\theta=-1$, boundary $-\frac12$, $\rho=1$.
+- Soft, $w^2+C\sum\xi$: $J_A=\frac49+\frac43C$, $J_B=4$ ⇒ A preferred for $C<\frac83$.
+- Labels $-,-,+,-,+$ in 1-D: not separable ⇒ hard SVM infeasible; soft always feasible.
+
+## Reading slacks (PSet 9 P3)
+$w=(1,1)$, $\theta=2$; $yf$: $2,1,.5,-.5,2,1,.3,-.3$ ⇒ $\xi$: $0,0,.5,1.5,0,0,.7,1.3$.
+- Misclassified ($\xi>1$): 2 points. $\sum\xi=4\ge$ #errors always. SVs: $yf\le1$.
+
+## Hinge gradient descent (PSet 9 P4)
+$J=\lVert w\rVert^2+C\sum\max(0,1-y_i(w^\top x_i-\theta))$; active set $y_if<1$:
+$$\nabla_wJ=2w-C\sum_{act}y_ix_i,\qquad\partial_\theta J=C\sum_{act}y_i$$
+$(1,2)+$, $(2,0)-$, $\eta=.1$: $w=(-.1,.2)$, $J=1.55$; then $(-.18,.36)$, $J=1.262$.
+
+## XOR kernel (PSet 9 P5)
+$K=(1+x^\top z)^2$, $\alpha_i=\frac18$, $\theta=0$: Gram 9 on the diagonal, 1 elsewhere; $f(x_j)=\pm1$; $f(x)=x_1x_2$: boundary = the axes.
+
+## Kernels: numbers
+- RBF $\gamma=1$: distance 1 ⇒ $e^{-1}=.368$, distance 3 ⇒ $e^{-9}$. $\gamma$ small: all alike, underfit. $\gamma$ large: all unrelated, overfit.
+- $28\times28$ cubic kernel: 81 million features vs about 800 multiplications. Double $n$ ⇒ $4\times$ kernel values.
+- Pick $C,\gamma$ by **validation** accuracy, never training accuracy.
+
+## HW3 ’25 P9
+$+$: $(0,0),(2,0)$; $-$: $(1,3),(x,y)$. Separable iff convex hulls do not meet.
+- $(1,1)$: $w=(0,-2)$, $w_0=1$, $x_2=\frac12$, margin 1. $(1,4)$: $w=(0,-\frac23)$, $w_0=1$, $x_2=\frac32$, margin 3.
+
+## State the primals (F25 Q6)
+- Hard fails: not separable (infeasible); an outlier shrinks the margin. $\xi_i$ = size of violation; $C$ = its price.
+
+## Probability: past papers
+- Quiz 6 ’25: shares $.80,.15,.05$, defects $.04,.06,.09$: $P(D)=.0455$, $P(A|D)=.703$.
+- Radar (PSet 10 P2): false alarm $.095$, missed $.0005$, $P(B)=.1445$, $P(A|B)=.343$.
+- Dice (P4): sum 7, die 1 = 3, die 2 = 4: pairwise independent, triple $\frac1{36}\ne\frac1{216}$.
+- Hidden coin (P5): $P(H_1)=.5$, $P(H_1H_2)=.41$, $P(H_{11}|\text{10 heads})\approx.9$.
+- Modems (P6): Bin$(1000,.01)$ ≈ Pois$(10)$; at $k=10$: $.1257$ vs $.1251$.
+- 6 binary features ⇒ $2^6=64$ joint values per class (F25 MCQ14).

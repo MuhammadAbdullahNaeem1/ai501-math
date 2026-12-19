@@ -8,6 +8,10 @@
 <a href="pdfs/past/Quiz-2025-6.pdf">2025 Quiz 6 (probability) with solutions</a>
 </div>
 
+:::warn Using this page for the final
+Not on the final: LOTUS (slides 116–120), covariance, $\operatorname{var}(X+Y)$, correlation, Jensen and the mean/variance summary table (slides 131–136). Total expectation, entropy, cross-entropy and KL are not in the current slides either. Skip those rows and questions below. The [one-page final review](final-review.html) has only what is included.
+:::
+
 ## One-page formula sheet
 
 | topic | formula |
@@ -205,7 +209,7 @@ Standardise: $P(-1<Z\le2)=P(-1<Z\le0)+P(0<Z\le2)\approx\tfrac{68\%}2+\tfrac{95\%
 True or false, with a reason. (a) If $\operatorname{cov}(X,Y)=0$, then $X$ and $Y$ are independent. (b) A pdf can never exceed 1. (c) $\mathrm{KL}(p\|q)=\mathrm{KL}(q\|p)$.
 
 :::solution
-(a) **False** — $X$ uniform on $\{-1,0,1\}$ and $Y=X^2$ are uncorrelated but dependent. (b) **False** — a pdf is probability per unit length; uniform on $[0,0.5]$ has $f=2$. (c) **False** — KL is not symmetric (the expectation is with respect to different distributions; e.g. $0.44$ vs $1.31$ on slide 146).
+(a) **False** — $X$ uniform on $\{-1,0,1\}$ and $Y=X^2$ are uncorrelated but dependent. (b) **False** — a pdf is probability per unit length; uniform on $[0,0.5]$ has $f=2$. (c) **False** — KL is not symmetric (the expectation is with respect to different distributions; e.g. $0.44$ vs $1.31$).
 :::
 :::
 

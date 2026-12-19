@@ -1,12 +1,16 @@
 # Problem Set 10 explained — probability, all 13 problems
 
-Problem Set 10 is the probability set for the final: counting, Bayes, independence, binomial and Poisson, joint pmfs, **expectation**, **pdf and CDF**, the Gaussian, entropy, KL and softmax. Each problem shows the original question first, then the method in one line, then every step. All numbers were re-computed in SymPy and agree with the official solutions.
+Problem Set 10 is the probability set: counting, Bayes, independence, binomial and Poisson, joint pmfs, expectation, pdf and CDF, the Gaussian, entropy, KL and softmax. Each problem shows the original question first, then the method in one line, then every step. All numbers were re-computed in SymPy and agree with the official solutions.
 
 <div class="pdf-links">
 <a href="pdfs/psets/PSet-10-with-Solutions.pdf">PSet 10 with official solutions (PDF)</a>
 <a href="l12-notes.html">L12 probability notes</a>
 <a href="quiz9-prep.html">Quiz 9 prep (method for each problem type)</a>
 </div>
+
+:::exam What to practise for the final
+**Do:** P1–P6, P7(a)–(c) with the two means, P9, P10, P11. **Excluded:** the covariance in P7(f) (slides 133–134). **Not in the current slides, so last priority:** conditional expectation in P7(d)–(e), P8, P12, P13.
+:::
 
 | Problem | Topic | Method |
 |---|---|---|

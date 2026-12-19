@@ -55,6 +55,6 @@ Deisenroth, Faisal & Ong, *Mathematics for Machine Learning* (free at mml-book.g
 
 ## Final exam material
 
-- Notes 13 slides: [L13 Logistic Regression](pdfs/lectures/L13-Logistic-Regression.pdf)
+- Notes 13 slides: [L13 Logistic Regression](pdfs/lectures/L13-Logistic-Regression.pdf) (not on the final)
 - [Problem Set 10 with solutions](pdfs/psets/PSet-10-with-Solutions.pdf)
 - Fall 2025 final: [Part I (MCQs)](pdfs/past/Final-2025-Part1.pdf) · [Part II (with solutions)](pdfs/past/Final-2025-Part2.pdf)

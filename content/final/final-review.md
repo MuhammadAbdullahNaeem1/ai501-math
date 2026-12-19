@@ -1,35 +1,47 @@
 # Final review — the whole syllabus, taught from scratch, on one page
 
-**Scope (official):** Notes 07–13 and Problem Sets 07–10. Notes 13 (logistic regression) only **up to and including the decision boundary**. Expectation is tested **in proportion** to how briefly it was covered. Pre-mid ideas (rank, eigenvectors, least squares, norms) appear only as tools inside questions. Coding is not examinable.
+:::exam The exam (Dr. Zubair's announcement)
+**When and where:** Sunday, 8:00 am to 11:00 am, **SDSB B3**. Reach the venue on time.
+**Bring:** **four A4 sheets of hand-written notes, both sides** (8 sides), and a **calculator**. Otherwise closed book and closed notes.
+**Format:** Part I is multiple-choice questions, Part II is problems.
+**Covers:** the material after the mid, slides **Notes 07 onwards**.
+**Not included:** Notes 12 **slides 116–120** and **131–136**, and the **logistic regression notes** (Notes 13).
+:::
 
-**Format:** like the mid. Part I MCQs (last year: 25 questions, *select all correct*, −1 per wrong tick, floor 0). Part II written problems (last year: 9 problems, 30 marks). Closed book, **three hand-written two-sided A4 sheets** and a calculator.
+:::warn What "not included" means, topic by topic
+- **Slides 116–120:** why the distribution matters in ML, and LOTUS (the expectation of a general $g(X)$, with the $\mathbb E[e^X]$ example).
+- **Slides 131–136:** the mean/variance summary table, the Cauchy's missing mean, covariance and correlation, covariance and independence, Jensen's inequality for expectations, Monte Carlo.
+- **Notes 13:** all of it, including the decision boundary (Fall 2025 final MCQ 5–7 and Part II Q4 are out).
+- **Still included:** expectation (111–115), linearity (121), variance and moments (122–126), and the uniform, Bernoulli and exponential examples (127–130). Those examples compute $\mathbb E[X^2]$, so **keep the rule $\mathbb E[X^2]=\int x^2f(x)\,dx$**: you need it for every variance.
+
+Slide numbers refer to the current 136-slide Notes 12, linked below. None of the excluded topics is taught on this page.
+:::
 
 <div class="pdf-links">
-<a href="final-formulas.html">Formula sheet + 6 cheat-sheet pages</a>
+<a href="final-formulas.html">Formula sheet + 8 cheat-sheet sides</a>
 <a href="final-past-paper.html">Fall 2025 final, solved</a>
 <a href="final-mock.html">Mock final</a>
 <a href="pset08-explained.html">PSet 8 P1–P5</a>
 <a href="pset10-explained.html">PSet 10 solved</a>
-<a href="l13-notes.html">L13 logistic regression</a>
+<a href="pdfs/lectures/L12-Probability.pdf">Notes 12, current version (136 slides)</a>
 </div>
 
 :::exam Every question type that has appeared, and where it is taught here
 | Question type | Where it appeared | Section |
 |---|---|---|
-| Test PD/PSD; is a Hessian PSD? | F25 Q1(b), F25 MCQ21, 2025 Quiz 4 Q1, PSet 8 P6 | §1 |
-| SVD by hand, rank, rank-$k$ error, storage | PSet 7 P1–P4, P8–P9, P11 | §2 |
-| PCA by hand: mean, covariance, eigen, scores, reconstruction, variance kept | PSet 7 P5–P7, P10 | §3 |
-| Gradient / Hessian / Jacobian / chain rule / Taylor | F25 Q1, F25 MCQ16–18, 2025 Quiz 4 Q1, PSet 8 P1–P5 | §4 |
-| Convexity proofs; GD and SGD steps; step size | F25 Q9, F25 MCQ19, 2025 Quiz 4 Q2–Q3, PSet 8 P6–P9 | §5 |
+| Test PD/PSD; is a Hessian PSD? | F25 Q1(b), F25 MCQ21, 2024 Mid MCQ22, 2025 Quiz 4 Q1, PSet 8 P6 | §1 |
+| SVD by hand, rank, rank-$k$ error, storage | 2025 Mid MCQ9, 22 and II P1, P9, P10; 2024 Mid MCQ24 and II P1, P10; 2025 HW2 P4; PSet 7 P1–P4, P9 | §2 |
+| PCA by hand: mean, covariance, eigen, scores, reconstruction, variance kept | 2025 Mid MCQ23, 2025 HW2 P5, PSet 7 P5–P8, P10 | §3 |
+| Gradient / Hessian / Jacobian / chain rule / Taylor | F25 Q1, F25 MCQ16–18, 2025 Quiz 4 Q1, 2025 HW3 P1–P6, PSet 8 P1–P5 | §4 |
+| Convexity proofs; GD and SGD steps; step size | F25 Q9, F25 MCQ19, 2025 Quiz 4 Q2–Q3, 2025 HW3 P7, PSet 8 P6–P9 | §5 |
 | Standard form, LP, QP convexity | F25 MCQ20–21, Notes 10 examples | §6 |
-| Hard SVM by hand; state primals; slacks and cost; hinge GD; kernels and feature maps; XOR | F25 Q6–Q8, F25 MCQ1–2, 22–25, 2025 Quiz 5, 2025 HW3 P8–P10, PSet 9 P1–P8 | §7 |
-| Bayes / total probability; independence; counting; pmf/pdf/CDF; Gaussian; expectation and variance; entropy, KL, softmax | F25 Q5, F25 MCQ3–4, 7–8, 14, 2025 Quiz 6, PSet 10 P1–P13 | §8 |
-| Sigmoid facts; decision boundary; circular boundary | F25 Q4, F25 MCQ5 | §9 |
-"F25" = Fall 2025 final ([solved here](final-past-paper.html)). Each section below opens with its own **Seen in** box.
+| Hard SVM by hand; state primals; slacks and cost; hinge GD; kernels and feature maps; XOR | F25 Q6–Q8, F25 MCQ1–2, 22–25, 2025 Quiz 5, 2025 HW3 P9–P10, PSet 9 P1–P8 | §7 |
+| Bayes / total probability; independence; counting; pmf/pdf/CDF; Gaussian; expectation and variance | F25 Q5, F25 MCQ3–4, 8, 14, 2025 Quiz 6, PSet 10 P1–P7, P9–P11 | §8 |
+"F25" = Fall 2025 final ([solved here](final-past-paper.html)). Each section opens with a **Seen in** box and closes with **Past papers on this section**: the exact question, then the solution. Questions from the 2024 and 2025 **mids** are here too, because SVD and PCA were mid topics in those years and are final topics for you.
 :::
 
 :::note This page teaches, it does not just list
-Every topic on the syllabus is here, built up in the order you need it: **the problem** that makes the idea necessary, the **precise definition**, the **derivation** (so you can say it out loud in a viva), the **picture**, a **worked example** with every step, the **trap** MCQs use, and a **★ Remember** line. Pre-mid tools are recalled in a "Background you need" box the first time they appear. Read it top to bottom; the deep notes linked in each section have more examples if a topic feels thin.
+Every topic on the syllabus is here, built up in the order you need it: **the problem** that makes the idea necessary, the **precise definition**, the **derivation** (so you can say it out loud in a viva), the **picture**, a **worked example** with every step, the **trap** MCQs use, and a **★ Remember** line. Pre-mid tools (rank, eigenvectors, least squares, norms) are recalled in a "Background you need" box the first time they appear. Read it top to bottom; the deep notes linked in each section have more examples if a topic feels thin.
 :::
 
 ## The course in one table
@@ -41,11 +53,10 @@ Every topic on the syllabus is here, built up in the order you need it: **the pr
 | 09 | Derivatives, gradient, Jacobian, Hessian, Taylor, convexity, GD | gradients of $a^\top x$, $x^\top Ax$, $\lVert Ax-b\rVert^2$; classify critical points; GD / SGD steps | [L09](l09-notes.html) |
 | 10 | Convex optimisation | standard form; LP at a vertex; QP needs $P\succeq0$ | [L10](l10-notes.html) |
 | 11 | SVM | margin $2/\lVert w\rVert$; hard and soft primal; slacks; hinge loss; kernels and feature maps | [L11](l11-notes.html) |
-| 12 | Probability | sets and axioms; Bayes; independence; counting; pmf, **pdf, CDF**; **expectation**, LOTUS, variance, covariance; entropy, KL | [L12](l12-notes.html) |
-| 13 | Logistic regression (to the boundary) | sigmoid facts; $P(y=1\mid x)$; boundary $\theta^\top x=0$; non-linear boundary from features | [L13](l13-notes.html) |
+| 12 | Probability | sets and axioms; Bayes; independence; counting; pmf, **pdf, CDF**; **expectation**, linearity, variance, moments | [L12](l12-notes.html) |
 
 :::remember The links examiners love (the course derives central results twice)
-**PCA = the SVD of the centred data** (eigenvectors of $S$ = right singular vectors of $X_c$, $\lambda_i=\sigma_i^2/n$). **Least squares is convex** three ways: its Hessian $2A^\top A\succeq0$, it is a QP, and gradient descent solves it. **SVM and logistic regression both draw a hyperplane** $w^\top x+b=0$: the SVM picks the widest-margin one, logistic regression turns the signed score into a probability. **Kernels, polynomial regression and non-linear logistic boundaries are the same trick**: add features, stay linear in the parameters.
+**PCA = the SVD of the centred data** (eigenvectors of $S$ = right singular vectors of $X_c$, $\lambda_i=\sigma_i^2/n$). **Least squares is convex** three ways: its Hessian $2A^\top A\succeq0$, it is a QP, and gradient descent solves it. **Training an SVM is a QP too**, so it has one global minimum. **Kernels and polynomial regression are the same trick**: add features, stay linear in the parameters.
 :::
 
 ---
@@ -57,7 +68,7 @@ Every topic on the syllabus is here, built up in the order you need it: **the pr
 In optimisation we meet expressions like $f(x)=x^\top Ax$ (the curvature term of a Taylor expansion, the loss of least squares). We need to know: is this a **bowl** (one lowest point), an **upside-down bowl**, or a **saddle**? The answer depends only on the matrix $A$.
 
 :::exam Seen in
-**F25 Part II Q1(b)** (prove $2A^\top A\succeq0$ ⇒ convex) · **F25 MCQ21** (QP convex iff $P\succeq0$) · **2025 Quiz 4 Q1** (Hessian $\begin{bmatrix}4&3\\3&2\end{bmatrix}$) · **PSet 8 P6(a)** (eigenvalues of the Hessian ⇒ convex). In the final it is a *tool*: you will use it to decide convexity and to explain why singular values are real.
+**F25 Part II Q1(b)** (prove $2A^\top A\succeq0$ ⇒ convex) · **F25 MCQ21** (QP convex iff $P\succeq0$) · **2024 Mid MCQ22** (conditions for PSD) · **2025 Quiz 4 Q1** (Hessian $\begin{bmatrix}4&3\\3&2\end{bmatrix}$) · **PSet 8 P6(a)** (eigenvalues of the Hessian ⇒ convex). In the final it is a *tool*: you will use it to decide convexity and to explain why singular values are real.
 :::
 
 :::note Background you need — Quadratic forms and symmetric matrices
@@ -148,6 +159,15 @@ Positive **entries** ≠ positive definite. $\det>0$ alone is not enough ($-I$ h
 PD ⇔ $x^\top Ax>0$ ⇔ all $\lambda>0$ ⇔ (2×2) $a>0$, $\det>0$. $A^\top A$ is always PSD because $x^\top A^\top Ax=\lVert Ax\rVert^2$.
 :::
 
+### Past papers on this section: definite matrices
+
+:::example Which conditions guarantee PSD? (2024 Mid, MCQ 22)
+:::orig [2024 Mid, Part I · MCQ 22 ↗](pdfs/past/Mid-2024-Part1.pdf#page=4)
+Consider a symmetric matrix $A$. Which of the following conditions guarantee that $A$ is positive semi-definite (PSD)? (a) All eigenvalues of $A$ are non-negative. (b) $x^\top Ax\ge0$ for all $x\in\mathbb{R}^n$. (c) $A=B^\top B$ for some matrix $B$. (d) $\det(A)>0$.
+:::
+**Answer: (a), (b), (c).** (b) is the definition, (a) is the eigenvalue test, and (c) is the Gram argument $x^\top B^\top Bx=\lVert Bx\rVert^2\ge0$. (d) fails: $-I$ in 2-D has $\det=1$ but is negative definite.
+:::
+
 ---
 
 ## 2. Singular value decomposition (Notes 07)
@@ -157,7 +177,7 @@ PD ⇔ $x^\top Ax>0$ ⇔ all $\lambda>0$ ⇔ (2×2) $a>0$, $\det>0$. $A^\top A$ 
 Eigen-decomposition $A=Q\Lambda Q^{-1}$ only works for **square** matrices, and not even all of those. Data matrices are rectangular ($n$ samples × $d$ features). We want a decomposition that works for **every** matrix and tells us what it does geometrically, its rank, and how to compress it. That is the SVD, "the fundamental theorem of linear algebra".
 
 :::exam Seen in
-**PSet 7 P1–P3** (SVD of $2\times2$ matrices, $\lVert Ax\rVert$, geometry) · **PSet 7 P4** (rank, discarded Frobenius norm, energy kept) · **PSet 7 P8** (SVD ↔ PCA) · **PSet 7 P9** (image storage $k(m+n+1)$) · **PSet 7 P11–P12** (compression and recommender design). The 2025 final had no SVD question, but your Notes 07 are on the 2026 syllabus, so expect one computation.
+**PSet 7 P1–P3** (SVD of $2\times2$ matrices, $\lVert Ax\rVert$, geometry) · **PSet 7 P4** (rank, discarded Frobenius norm, energy kept) · **PSet 7 P8** (SVD ↔ PCA) · **PSet 7 P9** (image storage $k(m+n+1)$) · **PSet 7 P11–P12** (compression and recommender design). **2025 Mid** MCQ9, MCQ22, II P1, P9, P10 · **2024 Mid** MCQ24, II P1, P10 · **2025 HW2 P4**. The 2025 final had no SVD question because SVD was a mid topic that year. For you it is a final topic, so expect one computation.
 :::
 
 :::def SVD of $A\in\mathbb R^{m\times n}$
@@ -367,6 +387,225 @@ $\sigma_i$ are **not** the eigenvalues of $A$. Computing $u_i$ from $AA^\top$ an
 $A^\top A=V\Sigma^\top\Sigma V^\top$: $v$ from $A^\top A$, $\sigma=\sqrt\lambda$, $u=Av/\sigma$. Rotate–stretch–rotate. Rank = number of non-zero $\sigma$. Truncate to compress; error $=\sigma_{k+1}$.
 :::
 
+### Past papers on this section: SVD
+
+:::example Determinant from singular values (2025 Mid MCQ 9 and 2024 Mid MCQ 24)
+:::orig [2025 Mid, Part I · MCQ 9 ↗](pdfs/past/Mid-2025-Part1.pdf#page=2)
+Let $A$ be a $3\times3$ matrix with singular values $\sigma_1=6$, $\sigma_2=3$, and $\sigma_3=2$. What is the determinant of $A^\top A$? (a) 36 (b) 72 (c) 1296 (d) 216
+:::
+**Answer: (c).** The eigenvalues of $A^\top A$ are $\sigma_i^2$ and a determinant is the product of the eigenvalues:
+$$
+\det(A^\top A)=\sigma_1^2\sigma_2^2\sigma_3^2=36\cdot9\cdot4=1296
+$$
+:::orig [2024 Mid, Part I · MCQ 24 ↗](pdfs/past/Mid-2024-Part1.pdf#page=5)
+Let $A$ be a $3\times3$ matrix with singular values $\sigma_1=5$, $\sigma_2=3$, and $\sigma_3=1$. What is the determinant of $A^\top A$? (a) 45 (b) 75 (c) 225 (d) 27
+:::
+**Answer: (c).** $25\cdot9\cdot1=225$.
+:::
+
+:::example Eckart–Young (2025 Mid, MCQ 22)
+:::orig [2025 Mid, Part I · MCQ 22 ↗](pdfs/past/Mid-2025-Part1.pdf#page=4)
+Best rank-$k$ approximation of matrix $A$ is given by (Eckart–Young): (a) $A_k=\sum_{i=1}^k\sigma_iu_iv_i^\top$ minimizes $\|A-A_k\|_F$ (b) $\|A-A_k\|_F^2=\sum_{i>k}\sigma_i^2$ (c) Using smaller singular directions preserves of the matrix information in the approximation (d) Keeping more components always increases reconstruction error
+:::
+**Answer: (a), (b).** The information sits in the **largest** singular directions, so (c) is false. Each extra component removes a term $\sigma_i^2$ from the error, so (d) is false.
+:::
+
+:::example Storage of a low-rank image (2025 Mid Part II P1, 3 marks)
+:::orig [2025 Mid, Part II · Problem 1 ↗](pdfs/past/Mid-2025-Part2.pdf#page=1)
+Consider a medical image from an MRI scan represented as a matrix $X$ of size $2048\times1536$ (rows × columns). Assume that the matrix $X$ has only 80 non-zero singular values. Using a low-rank approximation with rank $k=80$, determine the storage savings achieved in terms of the number of pixels (or matrix entries) that need to be stored.
+(a) What is the total number of entries in the original matrix $X$?
+(b) How many entries need to be stored for the low-rank approximation of rank $k=80$?
+(c) Calculate the percentage reduction in storage enabled by this low-rank approximation.
+:::
+:::steps
+(a) Every entry
+$$
+2048\times1536=3{,}145{,}728
+$$
+(b) $U_k$, the $k$ singular values, and $V_k$
+$$
+k(m+n+1)=80(2048+1536+1)=286{,}800
+$$
+(c) Reduction
+$$
+1-\frac{286{,}800}{3{,}145{,}728}\approx90.88\%
+$$
+:::
+:::
+
+:::example The same question a year earlier (2024 Mid Part II P1, 6 marks)
+:::orig [2024 Mid, Part II · Problem 1 ↗](pdfs/past/Mid-2024-Part2.pdf#page=1)
+Consider a full HD image represented as a matrix $Z$ of size $1920\times1080$ (rows × columns). Assume that the matrix $Z$ has only 120 non-zero singular values. Using a low-rank approximation with rank $k=120$, determine the storage savings achieved in terms of the number of pixels (or matrix entries) that need to be stored.
+1\. What is the total number of entries in the original matrix $Z$?
+2\. How many entries need to be stored for the low-rank approximation of rank $k=120$?
+3\. Calculate the percentage reduction in storage enabled by this low-rank approximation.
+:::
+:::steps
+Original, then compressed
+$$
+1920\times1080=2{,}073{,}600,\qquad120(1920+1080+1)=360{,}120
+$$
+Reduction, from the unrounded ratio $0.17367$
+$$
+1-\frac{360{,}120}{2{,}073{,}600}\approx82.63\%\quad(\text{the official solution prints }82.64\%)
+$$
+:::
+:::
+
+:::example The SVD as geometry (2025 Mid Part II P9, 3 marks)
+:::orig [2025 Mid, Part II · Problem 9 ↗](pdfs/past/Mid-2025-Part2.pdf#page=7)
+The SVD provides a powerful geometric interpretation of a linear transformation.
+(a) Describe the three-step geometric transformation (rotation/reflection, scaling, rotation/reflection) represented by the SVD of a matrix $A$.
+(b) A $2\times2$ matrix $C$ transforms the unit circle into an ellipse. How are the left singular vectors $U$, the right singular vectors $V$, and the singular values $\Sigma$ related to the orientation and axes lengths of this ellipse?
+:::
+**(a)** Read $Ax=U\Sigma V^\top x$ from right to left. $V^\top$ rotates or reflects the input into the coordinates of the right singular vectors. $\Sigma$ stretches axis $i$ by $\sigma_i$, and adds or drops dimensions if $m\ne n$. $U$ rotates or reflects the result into the output space.
+**(b)** The ellipse has semi-axes $\sigma_1u_1$ and $\sigma_2u_2$: the columns of $U$ give their **directions**, the singular values their **lengths**. The columns of $V$ are the input directions that land on those axes, because $Cv_i=\sigma_iu_i$.
+:::
+
+:::example Reading a given SVD (2025 Mid Part II P10, 2 marks)
+:::orig [2025 Mid, Part II · Problem 10 ↗](pdfs/past/Mid-2025-Part2.pdf#page=7)
+Suppose the SVD of a matrix $B\in\mathbb R^{3\times2}$ is given by:
+$$U=\begin{bmatrix}1/\sqrt2&1/\sqrt2&0\\1/\sqrt2&-1/\sqrt2&0\\0&0&1\end{bmatrix},\quad\Sigma=\begin{bmatrix}5&0\\0&2\\0&0\end{bmatrix},\quad V=\begin{bmatrix}1&0\\0&1\end{bmatrix}.$$
+(a) What are the eigenvalues of $B^\top B$?
+(b) Compute the best rank-1 approximation $B_1$ of the matrix $B$.
+:::
+:::steps
+(a) $B^\top B=V\Sigma^\top\Sigma V^\top$, so the eigenvalues are the squared singular values
+$$
+\lambda_1=25,\qquad\lambda_2=4
+$$
+(b) Keep only the first term
+$$
+B_1=\sigma_1u_1v_1^\top=5\begin{bmatrix}1/\sqrt2\\1/\sqrt2\\0\end{bmatrix}\begin{bmatrix}1&0\end{bmatrix}=\begin{bmatrix}5/\sqrt2&0\\5/\sqrt2&0\\0&0\end{bmatrix}
+$$
+:::
+:::
+
+:::example Build the SVD from clues (2024 Mid Part II P10, 16 marks)
+:::orig [2024 Mid, Part II · Problem 10 ↗](pdfs/past/Mid-2024-Part2.pdf#page=12)
+You have been invited on an extraordinary journey into the heart of a hidden melody encoded within a mysterious matrix. Your task is to decode the secret patterns that bring harmony to the Symphony of Sound. Solving these challenges will reveal the composition and unlock the grand finale of the symphony — the elusive Resonant Note!
+You are given an $m\times n$ matrix $A$, containing information about musical notes. Below are five musical clues that will guide your way:
+1\. Harmonic Balance: The inner matrix $A^\top A$ has two special eigenvalues, 25 and 9, representing two dominant frequencies in the composition.
+2\. Chord Vector: One of the eigenvectors of $A^\top A$ is $w_1=\frac1{\sqrt{10}}[3\ \ 1]^\top$, which serves as a key interval in the harmonic structure.
+3\. Note Patterns: The left singular matrix $U$ holds the essential patterns of the melody. One crucial part of the melody is encoded in the first column, $u_1=\frac1{\sqrt2}[1\ \ 1\ \ 0]^\top$.
+4\. The Melody's Journey: Two musical phrases, $p_1$ and $p_2$, play important roles. They create the following transformations when played through the matrix $A$: $Ap_1=\frac5{\sqrt2}[1\ \ 1\ \ 0]^\top$, $Ap_2=[0\ \ 0\ \ 3]^\top$. These phrases correspond to the first two columns of the right singular matrix $V$.
+5\. Resonant Note: At the heart of this composition lies the singular value matrix $\Sigma$. The note that concludes the symphony corresponds to the value of $\Sigma_{22}$.
+Decode the clues and unlock the final note of the symphony as follows:
+(a) (2 marks) Reveal the Composition: Determine the dimensions of the musical matrix $A$.
+(b) (5 marks) Uncover the Patterns: Compute the left singular matrix, $U$, to reveal the underlying melody.
+(c) (5 marks) Chart the Musical Phrases: Find the right singular matrix, $V$, to understand the structure of the musical phrases.
+(d) (3 marks) Discover the Resonance: Calculate the singular values in $\Sigma$ to understand the harmonic structure.
+(e) (1 mark) Find the Final Note: Determine the value of $\Sigma_{22}$, the Resonant Note of the symphony.
+:::
+:::steps
+(a) $u_1$ has 3 entries (output space) and $w_1$ has 2 (input space)
+$$
+A\in\mathbb R^{3\times2}
+$$
+(d) Singular values are square roots of the eigenvalues of $A^\top A$
+$$
+\sigma_1=\sqrt{25}=5,\quad\sigma_2=\sqrt9=3,\qquad\Sigma=\begin{bmatrix}5&0\\0&3\\0&0\end{bmatrix}
+$$
+(b) $u_2=Ap_2/\sigma_2$, then complete with a unit vector orthogonal to both
+$$
+u_2=\frac13\begin{bmatrix}0\\0\\3\end{bmatrix}=\begin{bmatrix}0\\0\\1\end{bmatrix},\qquad U=\begin{bmatrix}1/\sqrt2&0&1/\sqrt2\\1/\sqrt2&0&-1/\sqrt2\\0&1&0\end{bmatrix}
+$$
+(c) $v_1=w_1$, and $v_2$ is the unit vector orthogonal to it
+$$
+V=\frac1{\sqrt{10}}\begin{bmatrix}3&-1\\1&3\end{bmatrix}
+$$
+(e) The final note
+$$
+\Sigma_{22}=3
+$$
+:::
+:::
+
+:::example SVD of a data matrix (2025 HW2 P4, 20 marks)
+:::orig [2025 HW2 · Problem 4 ↗](pdfs/past/HW2-2025.pdf#page=5)
+Given a zero-mean data matrix $X=\begin{bmatrix}2&0\\0&2\\1&1\end{bmatrix}$
+(a) Compute the SVD of $X=U\Sigma V^\top$ explicitly.
+(b) Verify that $U$ and $V$ are orthonormal.
+(c) Construct a rank-1 approximation $X_1=U_1\Sigma_1V_1^\top$ and compute the reconstruction error $\|X-X_1\|_F$.
+(d) Interpret geometrically what the rank-1 approximation represents in the data space.
+:::
+:::steps
+(a) Gram matrix, eigenvalues ($a\pm b$ pattern), singular values
+$$
+X^\top X=\begin{bmatrix}5&1\\1&5\end{bmatrix},\qquad\lambda=6,\ 4,\qquad\sigma_1=\sqrt6,\ \sigma_2=2
+$$
+Right singular vectors, then $u_i=Xv_i/\sigma_i$, then complete $U$
+$$
+V=\frac1{\sqrt2}\begin{bmatrix}1&1\\1&-1\end{bmatrix},\quad u_1=\frac1{\sqrt3}\begin{bmatrix}1\\1\\1\end{bmatrix},\ u_2=\frac1{\sqrt2}\begin{bmatrix}1\\-1\\0\end{bmatrix},\ u_3=\frac1{\sqrt6}\begin{bmatrix}1\\1\\-2\end{bmatrix}
+$$
+(b) Every column has length 1 and all dot products are 0
+$$
+U^\top U=I_3,\qquad V^\top V=I_2
+$$
+(c) Keep the first term; the error is the dropped singular value
+$$
+X_1=\sqrt6\,u_1v_1^\top=\begin{bmatrix}1&1\\1&1\\1&1\end{bmatrix},\qquad\lVert X-X_1\rVert_F=\sqrt{1+1+1+1+0+0}=2=\sigma_2\ \checkmark
+$$
+:::
+**(d)** Each row (a data point) is projected onto the line through the origin along $v_1=(1,1)/\sqrt2$. All three points land on $(1,1)$: the best one-dimensional subspace for this data. (The homework calls $X$ "zero-mean", but its column means are 1. The SVD arithmetic does not depend on that.)
+:::
+
+:::example The SVD of a diagonal matrix (PSet 7 P1)
+:::orig [PSet 7 · Problem 1 ↗](pdfs/psets/PSet-07.pdf#page=1)
+Consider $A=\begin{pmatrix}3&0\\0&1\end{pmatrix}$.
+(a) Give matrices $U$, $\Sigma$ and $V$ such that $A=U\Sigma V^\top$.
+(b) What are the singular values of $A$? Which input direction is stretched more by the transformation $x\mapsto Ax$?
+:::
+
+**What it is really asking.** The SVD describes any matrix as *rotate → stretch → rotate*. A diagonal matrix with non-negative entries does **only** the stretch: it multiplies the $x$-coordinate by 3 and the $y$-coordinate by 1. So the two rotations should be "do nothing" — the identity.
+
+**See it first.** Feed in the two axis vectors:
+
+:::steps
+The $x$-axis direction is stretched by 3
+$$
+A\begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}3&0\\0&1\end{bmatrix}\begin{bmatrix}1\\0\end{bmatrix}=\begin{bmatrix}3\\0\end{bmatrix}=3\begin{bmatrix}1\\0\end{bmatrix}
+$$
+The $y$-axis direction is stretched by 1 (left as it is)
+$$
+A\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}0\\1\end{bmatrix}=1\begin{bmatrix}0\\1\end{bmatrix}
+$$
+:::
+
+**Now confirm with the recipe** (so you can do it for any matrix):
+
+:::steps
+Step 1 · form $A^\top A$ ($A$ is symmetric, so $A^\top=A$)
+$$
+A^\top A=\begin{bmatrix}3&0\\0&1\end{bmatrix}\begin{bmatrix}3&0\\0&1\end{bmatrix}=\begin{bmatrix}9&0\\0&1\end{bmatrix}
+$$
+Step 2 · a diagonal matrix has its eigenvalues on the diagonal; take square roots
+$$
+\lambda_1=9,\quad\lambda_2=1\qquad\Longrightarrow\qquad \sigma_1=3,\quad\sigma_2=1
+$$
+Step 3 · the eigenvectors of a diagonal matrix are the axis vectors
+$$
+v_1=\begin{bmatrix}1\\0\end{bmatrix}\qquad v_2=\begin{bmatrix}0\\1\end{bmatrix}
+$$
+Step 4 · $u_i=Av_i/\sigma_i$
+$$
+u_1=\frac13\begin{bmatrix}3\\0\end{bmatrix}=\begin{bmatrix}1\\0\end{bmatrix}\qquad u_2=\frac11\begin{bmatrix}0\\1\end{bmatrix}=\begin{bmatrix}0\\1\end{bmatrix}
+$$
+:::
+
+:::result Answer
+$$
+A=\underbrace{\begin{bmatrix}1&0\\0&1\end{bmatrix}}_{U=I}\ \underbrace{\begin{bmatrix}3&0\\0&1\end{bmatrix}}_{\Sigma=A}\ \underbrace{\begin{bmatrix}1&0\\0&1\end{bmatrix}}_{V^\top=I}\qquad\qquad \sigma_1=3,\ \ \sigma_2=1
+$$
+:::
+
+**(b)** The direction stretched more is $(1,0)$ — the $x$-axis — by a factor of 3. Picture: the unit circle becomes an ellipse 3 wide and 1 tall.
+
+:::warn Why this only works because the entries are non-negative
+Singular values are never negative. For $\operatorname{diag}(3,-1)$ the singular values are $3$ and $1$, and the minus sign has to go into $U$ (a flip): $U=\operatorname{diag}(1,-1)$, $\Sigma=\operatorname{diag}(3,1)$, $V=I$.
+:::
+:::
+
 ---
 
 ## 3. Curse of dimensionality and PCA (Notes 08)
@@ -376,7 +615,7 @@ $A^\top A=V\Sigma^\top\Sigma V^\top$: $v$ from $A^\top A$, $\sigma=\sqrt\lambda$
 kNN, density estimation and many other methods need training points **near** the query. In many dimensions there are no near points: space is huge and empty. We either need exponentially more data, or fewer dimensions. PCA gives fewer dimensions while losing as little information as possible.
 
 :::exam Seen in
-**PSet 7 P5** (mean, $X_c$, covariance, eigenvectors) · **PSet 7 P6** (scores and reconstruction) · **PSet 7 P7** (variance kept; keep 1 or 2 components?) · **PSet 7 P8** (PCA via SVD) · **PSet 7 P10** (pipeline: centre, standardise units, choose $k$). The curse appears as MCQ-style reasoning (why kNN fails in high $d$).
+**PSet 7 P5** (mean, $X_c$, covariance, eigenvectors) · **PSet 7 P6** (scores and reconstruction) · **PSet 7 P7** (variance kept; keep 1 or 2 components?) · **PSet 7 P8** (PCA via SVD) · **PSet 7 P10** (pipeline: centre, standardise units, choose $k$). **2025 Mid MCQ23** · **2025 HW2 P5** (PCA on five points). The curse appears as MCQ-style reasoning (why kNN fails in high $d$).
 :::
 
 :::thm Illustration 1: counting cells
@@ -543,6 +782,108 @@ The same skill as P5: $X_c$ with rows $(2,0),(0,1),(-2,0),(0,-1)$ gives $C=\oper
 Curse: shell $1-(1-\varepsilon)^d\to1$, cells $k^d$. PCA: mean → centre → $S=\tfrac1nX_c^\top X_c$ → eigenvectors → top $k$; variance along $q$ is $q^\top Sq$, maximised by the top eigenvector; kept fraction $\sum_{i\le k}\lambda_i/\sum\lambda_i$; same answer as the SVD of $X_c$.
 :::
 
+### Past papers on this section: PCA
+
+:::example What PCA keeps (2025 Mid, MCQ 23)
+:::orig [2025 Mid, Part I · MCQ 23 ↗](pdfs/past/Mid-2025-Part1.pdf#page=4)
+We can reduce dimensionality of the Data using PCA by: (a) Retaining the first $k$ principal components with largest eigenvalues (b) Discarding small components reduces noise and redundancy (c) Retaining all components changes variance distribution (d) Projection onto top $k$ PCs minimizes reconstruction error in $\ell_2$ sense
+:::
+**Answer: (a), (b), (d).** Keeping all components is only a rotation of the axes, so nothing is lost and no dimension is removed: (c) is false.
+:::
+
+:::example PCA on five points (2025 HW2 P5, 20 marks)
+:::orig [2025 HW2 · Problem 5 ↗](pdfs/past/HW2-2025.pdf#page=6)
+Given the following centered dataset: $X=\begin{bmatrix}2&0\\0&2\\1&1\\-1&-1\\-2&0\end{bmatrix}$
+(a) Compute the covariance matrix of $X$.
+(b) Find the principal components and eigenvalues.
+(c) Project $X$ onto the first principal component (1D).
+(d) Compute how much of the total variance is retained by the first principal component.
+(e) Present a visualization of given $X$ as a projection on the first principal component.
+:::
+:::steps
+(a) The 2025 solution divides by $n-1=4$ (your slides divide by $n=5$: every eigenvalue is then multiplied by $\tfrac45$, directions and percentages do not change)
+$$
+X^\top X=\begin{bmatrix}10&2\\2&6\end{bmatrix},\qquad C=\tfrac14X^\top X=\begin{bmatrix}2.5&0.5\\0.5&1.5\end{bmatrix}
+$$
+(b) Characteristic equation $\lambda^2-4\lambda+3.5=0$
+$$
+\lambda=2\pm\tfrac{\sqrt2}2\approx2.707,\ 1.293;\qquad q_1\approx\begin{bmatrix}0.924\\0.383\end{bmatrix},\quad q_2\approx\begin{bmatrix}-0.383\\0.924\end{bmatrix}
+$$
+(c) Scores $z=Xq_1$
+$$
+z\approx(1.848,\ 0.765,\ 1.307,\ -1.307,\ -1.848)
+$$
+(d) Variance kept
+$$
+\frac{2.707}{2.707+1.293}\approx67.7\%
+$$
+:::
+**(e)** Draw the line through the origin along $q_1$ (slope $0.383/0.924\approx0.41$) and drop a perpendicular from each point; the feet are $z_iq_1$. (Strictly, the columns sum to 0 and 2, so the second is not exactly centred. The solution above follows the question, which says it is.)
+:::
+
+:::example Why PCA directions are singular vectors (PSet 7 P8)
+:::orig [PSet 7 · Problem 8 ↗](pdfs/psets/PSet-07.pdf#page=3)
+A centered data matrix has SVD $X_c=U\Sigma V^\top$. Explain the relationship between the PCA directions and the columns of $V$ by showing how $C=\tfrac1nX_c^\top X_c$ can be written using $V$ and $\Sigma$. If the singular values are $\sigma_1\ge\sigma_2\ge\cdots$, which columns of $V$ should be used for a $k$-dimensional PCA representation? Explain briefly.
+:::
+
+**What it is really asking.** Show that "do PCA" and "do an SVD of the centred data" give the same directions. Just substitute and simplify.
+
+:::steps
+Substitute the SVD into the covariance (samples are rows here)
+$$
+C=\frac1nX_c^\top X_c=\frac1n\big(U\Sigma V^\top\big)^\top\big(U\Sigma V^\top\big)
+$$
+Transpose of a product reverses the order
+$$
+\big(U\Sigma V^\top\big)^\top=V\Sigma^\top U^\top
+$$
+So
+$$
+C=\frac1nV\Sigma^\top\,U^\top U\,\Sigma V^\top
+$$
+$U$ is orthogonal, so $U^\top U=I$ and it disappears
+$$
+C=V\left(\frac{\Sigma^\top\Sigma}{n}\right)V^\top
+$$
+:::
+
+**Read the result.** This has the shape (orthogonal)(diagonal)(same orthogonal)$^\top$ — that **is** an eigen-decomposition of $C$. So:
+
+:::result
+$$
+\text{columns of }V=\text{eigenvectors of }C=\text{principal components},\qquad \lambda_i=\frac{\sigma_i^2}{n}
+$$
+:::
+
+For a $k$-dimensional representation use the **first $k$ columns of $V$**: they belong to the largest singular values, and larger $\sigma_i$ means larger variance $\sigma_i^2/n$.
+
+*(If the samples were the columns instead, $C=\tfrac1nX_cX_c^\top$ and the same algebra gives the columns of $U$.)*
+:::
+
+:::example Designing a PCA pipeline (PSet 7 P10)
+:::orig [PSet 7 · Problem 10 ↗](pdfs/psets/PSet-07.pdf#page=4)
+You are asked to build a compact representation of a dataset containing thousands of customer records, each described by hundreds of numeric measurements. The downstream model is too slow with all measurements.
+(a) Describe a PCA-based preprocessing pipeline from raw measurements to reduced features. Include how you handle centering and how you choose the number of components.
+(b) Two measurements use very different units (annual income in dollars and age in years). What should you check before applying PCA, and what choice would you make if scale differences are not meaningful?
+(c) Give one measure of information retained and one downstream check you would use to decide whether the reduction is useful.
+:::
+
+**(a) The pipeline, step by step, with the reason for each step.**
+
+1. **Split** the data into a training set and an evaluation set. *Why:* you must judge the final model on data it never saw, and that includes the PCA step itself.
+2. **Compute the feature means on the training set only**, and centre the training data with them. *Why:* using the evaluation data to compute the mean would leak information from it into training.
+3. **Fit PCA on the centred training data**: covariance, eigenvectors, keep the top $k$ in $W$.
+4. **Apply the same mean and the same $W$** to the evaluation data: $z=W^\top(x-\bar x_{\text{train}})$.
+5. **Train the model** on the reduced training features $z$.
+6. **Choose $k$** either by a target fraction of variance (for example, the smallest $k$ with $T_k\ge0.95$) or by trying several $k$ and keeping the one with the best validation score.
+
+**(b) Units.** PCA looks for large variance, and variance depends on units: income in dollars has variance in the millions, age in years only in the hundreds. Without fixing this, the first principal component would simply be "income" — not because income matters more, but because its numbers are bigger. If the scale differences are not meaningful, **standardise** each feature (subtract its mean, divide by its standard deviation, both from the training set) before PCA.
+
+**(c) Two checks.**
+- *Information kept:* the fraction of variance retained, $T_k=\sum_{i\le k}\lambda_i\big/\sum_i\lambda_i$.
+- *Usefulness downstream:* compare the model's validation accuracy (and its speed) with and without the reduction. If accuracy barely drops while the model becomes much faster, the reduction is worth it.
+:::
+
 ---
 
 ## 4. Vector calculus (Notes 09)
@@ -552,7 +893,7 @@ Curse: shell $1-(1-\varepsilon)^d\to1$, cells $k^d$. PCA: mean → centre → $S
 Training a model means choosing parameters that make a loss small. A loss is a function of many variables, so we need derivatives in many variables: which direction is downhill (gradient), how the ground curves (Hessian), and what the function looks like near a point (Taylor).
 
 :::exam Seen in
-**F25 Part II Q1(a)** (gradient and Hessian of $\lVert Ax\rVert^2$) · **F25 MCQ16** (Jacobian $m\times n$) · **F25 MCQ17** (Hessian = curvature, convexity) · **F25 MCQ18** ($\nabla\tfrac12\lVert X\theta-y\rVert^2$) · **2025 Quiz 4 Q1** (gradient and Hessian of $2x^2+3xy+y^2$) · **PSet 8 P1–P5** (sigmoid derivative, chain rule, trace, Taylor).
+**F25 Part II Q1(a)** (gradient and Hessian of $\lVert Ax\rVert^2$) · **F25 MCQ16** (Jacobian $m\times n$) · **F25 MCQ17** (Hessian = curvature, convexity) · **F25 MCQ18** ($\nabla\tfrac12\lVert X\theta-y\rVert^2$) · **2025 Quiz 4 Q1** (gradient and Hessian of $2x^2+3xy+y^2$) · **2025 HW3 P1–P6** (Taylor, Jacobians, chain rules, stationary points) · **PSet 8 P1–P5** (sigmoid derivative, chain rule, trace, Taylor).
 :::
 
 :::def Functions we meet
@@ -802,6 +1143,163 @@ $$
 Gradient: column, size of $x$, steepest ascent, ⟂ contours. Jacobian: outputs × inputs. Hessian: symmetric, curvature; its definiteness classifies critical points. $\nabla x^\top Ax=(A+A^\top)x$, $\nabla\lVert Ax-b\rVert^2=2A^\top(Ax-b)$.
 :::
 
+### Past papers on this section: vector calculus
+
+:::question Fall 2025 final · MCQ 16 · Jacobian
+:::orig Fall 2025 final, Part I, Q16
+For a vector-valued function $f:\mathbb R^n\to\mathbb R^m$, the Jacobian: (a) Is always symmetric (b) Is an $m\times n$ matrix (c) Contains first-order partial derivatives (d) Is equivalent to the Hessian
+:::
+:::solution Answer: (b), (c)
+$J_{ij}=\partial f_i/\partial x_j$: rows are outputs, columns are inputs. It need not be square, so not symmetric. The Hessian is the Jacobian of the **gradient** of a scalar function, a different object.
+:::
+:::
+
+:::question Fall 2025 final · MCQ 17 · Hessian
+:::orig Fall 2025 final, Part I, Q17
+The Hessian provides information about: (a) Local curvature (b) Convexity of the function (c) Gradient direction (d) Step size
+:::
+:::solution Answer: (a), (b)
+Second derivatives measure curvature; $H\succeq0$ everywhere is the convexity test. The gradient gives the direction; the step size is our choice.
+:::
+:::
+
+:::question Fall 2025 final · MCQ 18 · Least-squares gradient
+:::orig Fall 2025 final, Part I, Q18
+For the least-squares function $f(\theta)=\frac12\lVert X\theta-y\rVert^2$, the gradient is: (a) $X(X\theta-y)$ (b) $X^\top(X\theta-y)$ (c) $(X\theta-y)^\top X$ (d) Linear in $\theta$
+:::
+:::solution Answer: (b), (d)
+$\nabla\tfrac12\lVert X\theta-y\rVert^2=X^\top(X\theta-y)=X^\top X\theta-X^\top y$, which is linear (affine) in $\theta$. (a) has the wrong shape; (c) is the row-vector derivative, the transpose of the gradient — with the course's column-vector convention it is not "the gradient".
+:::
+:::
+
+:::example Gradient and Hessian of a quadratic (2025 Quiz 4 Q1, 3 marks)
+:::orig [2025 Quiz 4 · Question 1 ↗](pdfs/past/Quiz-2025-4.pdf#page=1)
+Consider the bivariate function $f(x,y)=2x^2+3xy+y^2$.
+(a) Find the gradient of the function, $\nabla f(x,y)$. [1 mark]
+(b) Find the Hessian matrix of the function, $H_f(x,y)$. [2 marks]
+:::
+:::steps
+Differentiate in each variable, then again
+$$
+\nabla f=\begin{bmatrix}4x+3y\\3x+2y\end{bmatrix},\qquad H=\begin{bmatrix}4&3\\3&2\end{bmatrix}
+$$
+:::
+$\det H=8-9=-1<0$: indefinite, so the critical point $(0,0)$ is a **saddle** and $f$ is not convex.
+:::
+
+:::example Jacobians and their shapes (2025 HW3 P2, 8 marks)
+:::orig [2025 HW3 · Problem 2 ↗](pdfs/past/HW3-2025.pdf#page=3)
+Three neural architects are tasked with designing transformation functions for the embedding space of a next-generation language model. Each function maps tokens to their semantic representations. Consider the following embedding transformations and determine the dimensional structure of each transformation's output space:
+Transformation Alpha (Logarithmic Encoder): $f_1(x)=\sin(x_1)\cos(x_2)$, $x\in\mathbb R^2$
+Transformation Beta (Weighted Projection): $f_2(x,y)=x^\top\cdot y$, $x,y\in\mathbb R^n$
+Transformation Gamma (Exponential Attention): $f_3(x)=xx^\top$, $x\in\mathbb R^n$
+(a) What are the dimensions of $\frac{\partial f_1}{\partial x}$?
+(b) Compute the Jacobians that govern gradient flow through this architecture.
+:::
+:::steps
+(a) One output, two inputs: the Jacobian is a row (the gradient is its transpose, $2\times1$)
+$$
+J_{f_1}\in\mathbb R^{1\times2}
+$$
+(b) Alpha
+$$
+J_{f_1}=\begin{bmatrix}\cos x_1\cos x_2&-\sin x_1\sin x_2\end{bmatrix}
+$$
+Beta: the full input is $(x,y)\in\mathbb R^{2n}$
+$$
+J_{f_2}=\begin{bmatrix}y^\top&x^\top\end{bmatrix}\in\mathbb R^{1\times2n}
+$$
+Gamma: $n^2$ outputs, so differentiate entry by entry ($\delta_{ik}=1$ if $i=k$, else 0)
+$$
+\frac{\partial(x_ix_j)}{\partial x_k}=\delta_{ik}x_j+\delta_{jk}x_i
+$$
+:::
+:::
+
+:::example Nested chain rule and a matrix trace (2025 HW3 P3, 8 marks)
+:::orig [2025 HW3 · Problem 3 ↗](pdfs/past/HW3-2025.pdf#page=4)
+During backpropagation through a transformer's attention layers, the gradient flow encounters a nested computation path. The forward pass computes: $f(t)=\sin(\log(t^\top\cdot t))$, $t\in\mathbb R^D$
+The attention matrix is defined as: $a(X)=\operatorname{tr}(AXB)$
+Differentiate $f$ with respect to $t$ and $a$ with respect to $X$.
+:::
+:::steps
+Let $u=t^\top t$, $v=\log u$, $f=\sin v$ and multiply along the path
+$$
+\nabla_tf=\cos(v)\cdot\frac1u\cdot2t=\frac{2\cos\big(\log(t^\top t)\big)}{t^\top t}\,t\in\mathbb R^D
+$$
+Cycle the trace, then use $\nabla_X\operatorname{tr}(CX)=C^\top$ with $C=BA$
+$$
+\operatorname{tr}(AXB)=\operatorname{tr}(BAX)\ \Longrightarrow\ \nabla_Xa=(BA)^\top=A^\top B^\top
+$$
+:::
+:::
+
+:::example Chain rule with every shape (2025 HW3 P4, 8 marks)
+:::orig [2025 HW3 · Problem 4 ↗](pdfs/past/HW3-2025.pdf#page=5)
+A research team at DeepMind is experimenting with novel activation functions. They need to compute all partial derivatives to understand the gradient landscape during training.
+Compute the derivatives $\partial f/\partial x$ of the following activation candidates by using the chain rule. Provide the dimensions of every single partial derivative. Describe your steps in detail.
+Activation Candidate A (Logarithmic Softplus): $f(z)=\log(1+z)$, $z=x^\top x$, $x\in\mathbb R^D$
+Activation Candidate B (Generalized Sine Activation): $f(z)=\sin(z)$, $z=Ax+b$, $A\in\mathbb R^{E\times D}$, $b\in\mathbb R^E$, $x\in\mathbb R^D$ where $\sin(\cdot)$ is applied to every element of $z$.
+:::
+:::steps
+A: $(1\times1)(1\times D)$
+$$
+\frac{\partial f}{\partial x}=\frac1{1+z}\cdot2x^\top=\frac{2x^\top}{1+x^\top x}\in\mathbb R^{1\times D}
+$$
+B, outer: $f_i=\sin z_i$ depends only on $z_i$, so the Jacobian is diagonal, $E\times E$
+$$
+\frac{\partial f}{\partial z}=\operatorname{diag}(\cos z_1,\dots,\cos z_E)
+$$
+B, inner is $\partial z/\partial x=A$ ($E\times D$); multiply
+$$
+\frac{\partial f}{\partial x}=\operatorname{diag}\big(\cos(Ax+b)\big)\,A\in\mathbb R^{E\times D}
+$$
+:::
+:::
+
+:::example Three-link chain (2025 HW3 P5, 8 marks)
+:::orig [2025 HW3 · Problem 5 ↗](pdfs/past/HW3-2025.pdf#page=6)
+An AI safety researcher is analyzing the loss surface of a language model to understand training stability. The model's loss function has a complex geometric structure.
+The loss function for token prediction is: $f(z)=\exp\left(-\frac12z\right)$
+The pre-activation logits are computed as: $z=g(y)=y^\top S^{-1}y$
+The hidden representation is: $y=h(x)=x-\mu$ where $\mu,x\in\mathbb R^D$, $S\in\mathbb R^{D\times D}$.
+Compute the derivatives $\partial f/\partial x$ using the chain rule. Provide the dimensions of every single partial derivative. Describe your steps in detail.
+:::
+:::steps
+The three links: $1\times1$, $1\times D$, $D\times D$
+$$
+\frac{\partial f}{\partial z}=-\tfrac12e^{-z/2},\qquad\frac{\partial z}{\partial y}=y^\top\big(S^{-1}+S^{-\top}\big),\qquad\frac{\partial y}{\partial x}=I_D
+$$
+Multiply and put $y=x-\mu$ back
+$$
+\frac{\partial f}{\partial x}=-\tfrac12e^{-\frac12(x-\mu)^\top S^{-1}(x-\mu)}\,(x-\mu)^\top\big(S^{-1}+S^{-\top}\big)\in\mathbb R^{1\times D}
+$$
+:::
+For symmetric $S$ (a covariance matrix) this is $-e^{-z/2}(x-\mu)^\top S^{-1}$.
+:::
+
+:::example Stationary points in one variable (2025 HW3 P6, 8 marks)
+:::orig [2025 HW3 · Problem 6 ↗](pdfs/past/HW3-2025.pdf#page=7)
+You are an AI researcher analyzing the loss surface of a neural network. The model's loss function over a single parameter space is given by: $f(x)=x^3+6x^2-3x-5$
+This represents a simplified view of how loss changes as we adjust one critical hyperparameter during training.
+Find the stationary points of this loss landscape and classify each one. Determine whether they represent:
+• Local minima (stable training points where the model converges)
+• Local maxima (unstable peaks to avoid)
+• Saddle points (treacherous plateaus that slow down training)
+:::
+:::steps
+Set the derivative to zero
+$$
+f'(x)=3x^2+12x-3=0\iff x^2+4x-1=0\iff x=-2\pm\sqrt5
+$$
+Second derivative at each
+$$
+f''(x)=6x+12:\qquad f''(-2+\sqrt5)=6\sqrt5>0,\qquad f''(-2-\sqrt5)=-6\sqrt5<0
+$$
+:::
+Local **minimum** at $x=-2+\sqrt5\approx0.236$, local **maximum** at $x=-2-\sqrt5\approx-4.236$, no saddle. (2025 HW3 Problem 1 is the Taylor question of $\sin x+\cos x$ already worked above as PSet 8 P4.)
+:::
+
 ---
 
 ## 5. Convexity and gradient descent (Notes 09)
@@ -811,7 +1309,7 @@ Gradient: column, size of $x$, steepest ascent, ⟂ contours. Jacobian: outputs 
 Gradient descent only finds a point where the ground is flat. If the loss has several valleys, it might stop in a bad one. **Convex** functions have one valley: every local minimum is global. So we want to recognise convexity, and then walk downhill efficiently.
 
 :::exam Seen in
-**F25 Part II Q9** (two SGD steps) · **F25 MCQ19** (SGD vs batch) · **2025 Quiz 4 Q2** (one GD step for linear regression) · **2025 Quiz 4 Q3** (prove an affine function is convex) · **PSet 8 P6** (minimise a quadratic) · **P7** (sum/difference/product/max of convex) · **P8** (ridge gradient, convexity, closed form) · **P9** (SGD, cost per update, step-size range).
+**F25 Part II Q9** (two SGD steps) · **F25 MCQ19** (SGD vs batch) · **2025 Quiz 4 Q2** (one GD step for linear regression) · **2025 Quiz 4 Q3** (prove an affine function is convex) · **2025 HW3 P7** (operations on convex sets) · **PSet 8 P6** (minimise a quadratic) · **P7** (sum/difference/product/max of convex) · **P8** (ridge gradient, convexity, closed form) · **P9** (SGD, cost per update, step-size range).
 :::
 
 :::def Convex combination, convex set
@@ -839,8 +1337,8 @@ $$
 :::
 :::
 
-:::thm Jensen's inequality and why convexity matters
-For convex $f$ and a random variable $X$: $f(\mathbb E[X])\le\mathbb E[f(X)]$ (the definition with probabilities as weights). For convex $f$, **every local minimum is a global minimum**, and the set of minimisers is convex.
+:::thm Why convexity matters
+For convex $f$, **every local minimum is a global minimum**, and the set of minimisers is convex. (Last year's quiz calls the chord inequality above "Jensen's inequality". That form is in Notes 09 and is included; the version for expectations, Notes 12 slide 135, is not.)
 :::
 
 :::thm Three tests
@@ -942,7 +1440,7 @@ $$
 Batch update: $\theta_j\leftarrow\theta_j-\alpha\,\frac1n\sum_i(h_\theta(x_i)-y_i)x_{ij}$ for every $j$ at once. In matrix form, $\nabla L=\tfrac1nX^\top(X\theta-y)$.
 :::
 
-**Why not the closed form $(X^\top X)^{-1}X^\top y$?** Inverting a $d\times d$ matrix costs about $d^3$ operations and needs all data in memory; GD needs only matrix–vector products and works for losses with no closed form (logistic regression, SVMs, networks).
+**Why not the closed form $(X^\top X)^{-1}X^\top y$?** Inverting a $d\times d$ matrix costs about $d^3$ operations and needs all data in memory; GD needs only matrix–vector products and works for losses with no closed form (SVMs, neural networks).
 
 :::example One step (2025 Quiz 4 Q2): $(x,y)=(2,5)$, $\theta_0=\theta_1=1$, $\alpha=0.1$
 :::orig [2025 Quiz 4 · Question 2 ↗](pdfs/past/Quiz-2025-4.pdf#page=1)
@@ -1017,6 +1515,100 @@ SGD does **not** always converge faster (2025 MCQ). Convexity needs $\nabla^2f\s
 
 :::remember ★ Remember
 Convex: chord above graph ⇔ $H\succeq0$ ⇔ above tangents; local min = global. GD: $x\leftarrow x-\gamma\nabla f$, works because $f$ drops by $\approx\gamma\lVert\nabla f\rVert^2$; quadratic converges iff $0<\gamma<2/\lambda_{\max}$. Batch $O(ND)$, SGD $O(D)$, mini-batch between.
+:::
+
+### Past papers on this section: convexity and gradient descent
+
+:::question Fall 2025 final · MCQ 19 · SGD
+:::orig Fall 2025 final, Part I, Q19
+Compared to batch gradient descent, stochastic gradient descent: (a) Uses the full dataset per update (b) Introduces randomness in updates (c) Produces noisier trajectories (d) Always converges faster
+:::
+:::solution Answer: (b), (c)
+SGD uses one random sample per update: cheap and noisy. "Always" makes (d) false: it is cheaper per step, not guaranteed faster to converge.
+:::
+:::
+
+:::example Operations on convex sets (2025 HW3 P7, 8 marks)
+:::orig [2025 HW3 · Problem 7 ↗](pdfs/past/HW3-2025.pdf#page=8)
+A team at DeepMind is investigating the geometric properties of feasible regions in their optimization problems. They've encountered three controversial claims about convex sets.
+Determine whether the following statements are TRUE or FALSE. Provide rigorous proofs or counterexamples.
+(a) The Intersection Theorem: "The intersection of any two convex sets is convex."
+(b) The Union Conjecture: "The union of any two convex sets is convex."
+(c) The Difference Dilemma: "The difference of a convex set $A$ from another convex set $B$ is convex."
+:::
+**(a) TRUE.** Take $x,y\in A\cap B$ and $\theta\in[0,1]$. Both points are in $A$, which is convex, so $\theta x+(1-\theta)y\in A$. The same argument gives $\theta x+(1-\theta)y\in B$. So the point is in $A\cap B$.
+**(b) FALSE.** $A=[0,1]$, $B=[2,3]$: the points $1$ and $2$ are in the union but their midpoint $1.5$ is not.
+**(c) FALSE.** A unit disc minus a disc of radius $0.5$ at its centre is a ring: $(-0.8,0)$ and $(0.8,0)$ are in it, their midpoint $(0,0)$ is not.
+:::
+
+:::example Which operations keep convexity (PSet 8 P7)
+:::orig [PSet 8 · Problem 7 ↗](pdfs/psets/PSet-08.pdf#page=1)
+For each statement, decide whether it is true for convex functions $f,g:\mathbb{R}\to\mathbb{R}$. Prove it or give a counterexample.
+(a) The sum $f+g$ is convex.
+(b) The difference $f-g$ is convex.
+(c) The product $fg$ is convex.
+(d) The maximum $\max\{f,g\}$ is convex.
+:::
+
+Write $m=\theta x+(1-\theta)y$ for the mixed point, with $0\le\theta\le1$.
+
+**(a) Sum — TRUE.** Add the two convexity inequalities:
+
+:::steps
+The two given facts
+$$
+f(m)\le\theta f(x)+(1-\theta)f(y)\qquad\qquad g(m)\le\theta g(x)+(1-\theta)g(y)
+$$
+Add them
+$$
+(f+g)(m)\le\theta\,(f+g)(x)+(1-\theta)\,(f+g)(y)
+$$
+:::
+
+That is exactly the definition for $f+g$. (The same works for any non-negative weights.)
+
+**(b) Difference — FALSE.** One counterexample is enough:
+
+:::steps
+Take two convex functions
+$$
+f(x)=0\qquad g(x)=x^2
+$$
+Their difference curves down
+$$
+f-g=-x^2,\qquad (-x^2)''=-2<0\quad\Longrightarrow\quad\text{concave, not convex}
+$$
+:::
+
+**(c) Product — FALSE.**
+
+:::steps
+Both convex: a line and a parabola
+$$
+f(x)=x\qquad g(x)=x^2
+$$
+The product bends down for negative $x$
+$$
+fg=x^3,\qquad (x^3)''=6x<0\ \text{ for }x<0
+$$
+:::
+
+**(d) Maximum — TRUE.** Let $h=\max\{f,g\}$. Each of $f,g$ is at most $h$ everywhere, so:
+
+:::steps
+Use convexity of $f$, then $f\le h$
+$$
+f(m)\le\theta f(x)+(1-\theta)f(y)\le\theta h(x)+(1-\theta)h(y)
+$$
+Same for $g$
+$$
+g(m)\le\theta h(x)+(1-\theta)h(y)
+$$
+So the larger of the two is also below that bound
+$$
+h(m)=\max\{f(m),g(m)\}\le\theta h(x)+(1-\theta)h(y)
+$$
+:::
 :::
 
 ---
@@ -1101,16 +1693,36 @@ In $\min f_0(x)$ s.t. $x\in\mathcal C$: $f_0$ is the objective, **not** the feas
 Convex problem = convex objective + convex inequality constraints + affine equality constraints. LP: linear objective, polyhedron, answer at a vertex. QP: quadratic objective with $P\succeq0$; least squares and the SVM are QPs.
 :::
 
+### Past papers on this section: convex optimisation
+
+:::question Fall 2025 final · MCQ 20 · Anatomy of an optimisation problem
+:::orig Fall 2025 final, Part I, Q20
+In the formulation $\min_xf_0(x)$ subject to $x\in\mathcal C$: (a) $f_0(x)$ defines the feasible set (b) $x$ represents the decision variables (c) $\mathcal C$ encodes the constraints (d) $\mathcal C$ must be finite
+:::
+:::solution Answer: (b), (c)
+$f_0$ is the objective; $\mathcal C$ is the feasible set given by the constraints and is usually infinite (a segment, a polyhedron).
+:::
+:::
+
+:::question Fall 2025 final · MCQ 21 · Convex quadratic
+:::orig Fall 2025 final, Part I, Q21
+A quadratic objective $f(x)=\frac12x^\top Px+q^\top x+r$ is convex if: (a) $P$ is diagonal (b) $P$ is positive semi-definite (c) $q=0$ (d) $r\ge0$
+:::
+:::solution Answer: (b)
+The Hessian is $P$ (taking $P$ symmetric); convex iff $P\succeq0$. The linear and constant terms never affect convexity; a diagonal $P$ with a negative entry is not convex.
+:::
+:::
+
 ---
 
 ## 7. Support vector machines (Notes 11)
 
 ### The problem
 
-Two classes can be separated by a line in infinitely many ways (kNN, naive Bayes, logistic regression, the perceptron all give some line). Which is best? The one that stays **as far as possible from both classes**: a new point slightly off the training data is still classified correctly. That is the **maximum-margin classifier**: choose the **fattest** separating street.
+Two classes can be separated by a line in infinitely many ways (different methods all give some line). Which is best? The one that stays **as far as possible from both classes**: a new point slightly off the training data is still classified correctly. That is the **maximum-margin classifier**: choose the **fattest** separating street.
 
 :::exam Seen in
-**F25 Part II Q6** (state hard and soft primals) · **Q7** (hard SVM by hand) · **Q8** (feature map of $(x^\top z+1)^2$) · **F25 MCQ1–2, 22–25** · **2025 Quiz 5** (slacks and cost, kernel check, MCQs) · **2025 HW3 P8–P10** · **PSet 9 P1–P8** (hard SVM, breakdown, slacks, hinge GD, XOR kernel, kernel cost, RBF, choosing $C,\gamma$). The most-tested topic last year.
+**F25 Part II Q6** (state hard and soft primals) · **Q7** (hard SVM by hand) · **Q8** (feature map of $(x^\top z+1)^2$) · **F25 MCQ1–2, 22–25** · **2025 Quiz 5** (slacks and cost, kernel check, MCQs) · **2025 HW3 P9–P10** · **PSet 9 P1–P8** (hard SVM, breakdown, slacks, hinge GD, XOR kernel, kernel cost, RBF, choosing $C,\gamma$). The most-tested topic last year.
 :::
 
 :::figs
@@ -1414,6 +2026,317 @@ Maximising the margin = minimising $\lVert w\rVert$ **and** $\lVert w\rVert^2$. 
 Distance $|w^\top x+b|/\lVert w\rVert$; margin $2/\lVert w\rVert$. Hard: $\min\tfrac12\lVert w\rVert^2$ s.t. $y_i(w^\top x_i+b)\ge1$. Soft: add $C\sum\xi_i$, constraints $\ge1-\xi_i$ ⇔ hinge loss + L2. Only support vectors matter; only inner products are needed ⇒ kernels.
 :::
 
+### Past papers on this section: SVM
+
+:::question Fall 2025 final · MCQ 1 · Kernel function
+:::orig Fall 2025 final, Part I, Q1
+A kernel function $K(x_i,x_j)$ represents: (a) Euclidean distance (b) Inner product in feature space (c) $\phi(x_i)^\top\phi(x_j)$ (d) A probability measure
+:::
+:::solution Answer: (b), (c)
+A kernel is defined as $K(x_i,x_j)=\phi(x_i)^\top\phi(x_j)$, an inner product in the feature space. It is not a distance (RBF uses a distance inside, but its value is a similarity) and not a probability measure.
+:::
+:::
+
+:::question Fall 2025 final · MCQ 2 · Polynomial kernel
+:::orig Fall 2025 final, Part I, Q2
+The polynomial kernel corresponds to: (a) Infinite-dimensional mapping (b) Explicit polynomial feature expansion (c) Higher-degree feature interactions (d) Linear classification
+:::
+:::solution Answer: (b), (c)
+$(x^\top z+1)^p$ expands into a **finite** list of monomials of degree $\le p$ (6 of them for $p=2$ in $\mathbb R^2$), which include products like $x_1x_2$: interactions. Infinite-dimensional is the RBF kernel. The boundary it gives is non-linear in the input space, so (d) is not what it "corresponds to".
+:::
+:::
+
+:::question Fall 2025 final · MCQ 22–25 · SVM
+:::orig Fall 2025 final, Part I, Q22–Q25
+**Q22.** The key idea behind Support Vector Machines is to: (a) Minimize classification error only (b) Maximize the classification margin (c) Choose the fattest separating hyperplane (d) Fit all points exactly
+**Q23.** Support vectors are the data points that: (a) Are farthest from the decision boundary (b) Lie closest to the separating hyperplane (c) Determine the position of the hyperplane (d) Can be removed without affecting the classifier
+**Q24.** Maximizing the margin in Hard SVM is equivalent to: (a) Maximizing $\lVert w\rVert$ (b) Minimizing $\lVert w\rVert$ (c) Minimizing $\lVert w\rVert^2$ (d) Maximizing classification accuracy
+**Q25.** The parameter $C$ in Soft SVM controls: (a) Kernel complexity (b) Trade-off between margin and misclassification (c) Penalty for violating constraints (d) Number of support vectors directly
+:::
+:::solution Answers: Q22 (b), (c) · Q23 (b), (c) · Q24 (b), (c) · Q25 (b), (c)
+- **Q22.** "Fat separator, maximise the margin" is the slide's own phrase. It does not fit all points (soft SVM allows errors).
+- **Q23.** Support vectors sit on the margin, closest to the boundary, and they alone determine it; removing a non-support vector changes nothing, removing a support vector can.
+- **Q24.** Margin $=2/\lVert w\rVert$, so maximising it means minimising $\lVert w\rVert$, equivalently $\lVert w\rVert^2$ (same minimiser, smooth). Accuracy on training data is already 100% for a hard SVM.
+- **Q25.** $C$ multiplies $\sum\xi_i$: it is the penalty for violations and sets the margin/violation trade-off. It affects the number of support vectors only indirectly.
+:::
+:::
+
+:::example State the hard and soft SVM (Fall 2025 final, Part II Q6)
+:::orig [Fall 2025 final, Part II · Problem 6 (2 pts) ↗](pdfs/past/Final-2025-Part2.pdf#page=5)
+State the Hard-SVM and Soft-SVM primal problems. In one sentence each, explain: (i) when the hard-margin formulation can fail, and (ii) what role the slack variables $\{\xi_i\}$ and parameter $C$ play in soft-margin SVM.
+:::
+
+The official solution left this blank; here is a full-marks answer.
+
+:::steps
+Hard SVM
+$$
+\min_{w,b}\ \tfrac12\lVert w\rVert^2\quad\text{subject to}\quad y_i(w^\top x_i+b)\ge1,\quad i=1,\dots,n
+$$
+Soft SVM
+$$
+\min_{w,b,\xi}\ \tfrac12\lVert w\rVert^2+C\sum_{i=1}^n\xi_i\quad\text{subject to}\quad y_i(w^\top x_i+b)\ge1-\xi_i,\quad\xi_i\ge0
+$$
+:::
+
+- **(i)** The hard SVM fails when the training data are not linearly separable (for example one noisy or mislabelled point): the constraints have no solution, and even a single outlier near the boundary can shrink the margin and overfit.
+- **(ii)** Each slack $\xi_i$ measures how far point $i$ violates its margin ($0<\xi_i\le1$ inside the street, $\xi_i>1$ misclassified), and $C$ sets the price of violations: large $C$ approaches the hard SVM with a narrow margin, small $C$ tolerates violations for a wider margin.
+:::
+
+:::example Four quick MCQs (2025 Quiz 5 Q3)
+:::orig [2025 Quiz 5 · Question 3 (MCQs) ↗](pdfs/past/Quiz-2025-5.pdf#page=4)
+Multiple options can be correct.
+MCQ1: Hard SVM fails when: (a) Data is normalized (b) The margin becomes too large (c) Data is not linearly separable due to noise or outliers (d) Number of features is small
+MCQ2: Gaussian (RBF) kernel corresponds to mapping into: (a) 2D space (b) Finite polynomial space (c) Infinite-dimensional space (d) 1D space only
+MCQ3: The decision function for SVM is: (a) $y=w+x$ (b) $y=\operatorname{sign}(w^\top x+b)$ (c) $y=x^\top x$ (d) $y=\operatorname{hinge}(x)$
+MCQ4: Which of the following interpretations of the SVM weight vector $w$ is correct? (a) Magnitude of $w$ controls number of support vectors (b) $w$ determines bias adjustment (c) $w$ determines the orientation (normal vector) of the separating hyperplane (d) magnitude of $w$ determines the classification margin
+:::
+:::solution Answers: MCQ1 (c) · MCQ2 (c) · MCQ3 (b) · MCQ4 (c), (d)
+Infeasible when not separable; RBF is infinite-dimensional; classify by the sign of the affine score; $w$ is the normal (orientation) and $2/\lVert w\rVert$ is the margin.
+:::
+:::
+
+:::example Hard SVM for a spam filter (PSet 9 P1)
+:::orig [PSet 9 · Problem 1 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=1)
+**(Hard SVM for a spam filter)** A spam filter describes each email by $x=[x^{(1)}\ x^{(2)}]^\top$, where $x^{(1)}$ is a scaled count of suspicious links and $x^{(2)}$ a scaled count of words like "free" or "winner". Spam is labelled $y=+1$ and legitimate email $y=-1$.
+
+| Email | $x^{(1)}$ | $x^{(2)}$ | $y$ |
+|---|---|---|---|
+| 1 | 2 | 2 | +1 |
+| 2 | 2 | 3 | +1 |
+| 3 | 3 | 2 | +1 |
+| 4 | 0 | 0 | −1 |
+| 5 | 1 | 0 | −1 |
+| 6 | 0 | 1 | −1 |
+
+(a) Two engineers propose the boundaries $H_1$: $x^{(1)}=1.5$ and $H_2$: $x^{(1)}+x^{(2)}=2.5$. Both classify all six emails correctly. A new legitimate email arrives at $x=[1.6\ \ 0.2]^\top$, slightly different from email 5. Which boundary gets it right, and what property of that boundary explains this?
+(b) Find the hard SVM classifier $(w,\theta)$. The data are symmetric about the line $x^{(1)}=x^{(2)}$, so you may assume $w=[a\ \ a]^\top$. Write the six constraints in terms of $a$ and $\theta$, decide which of them matter, and minimise $\|w\|^2$.
+(c) Identify the support vectors, write the equations of the plus and minus planes, and compute the margin $\rho$.
+(d) Which emails could be removed from the training set without changing the classifier? What happens if a new legitimate email at $[1.5\ \ 1]^\top$ is added to the training set?
+:::
+
+:::figs
+d-svm-spam|H₁ passes 0.5 from three emails; the SVM boundary H₂ keeps a 2.12-wide street
+:::
+
+**(a)** $H_1$: $f=x^{(1)}-1.5=0.1>0$ → spam (**wrong**). $H_2$: $f=1.6+0.2-2.5=-0.7<0$ → legitimate (**right**). $H_1$ passes only $0.5$ from emails 1, 2 and 5, so a small change crosses it; $H_2$ keeps every email at least $1.5/\sqrt2\approx1.06$ away. Wider margin ⇒ tolerates bigger perturbations.
+
+**(b)** With $w=(a,a)$ and $s=x^{(1)}+x^{(2)}$, $f=as-\theta$:
+
+:::steps
+Spam emails have $s=4,5,5$; legitimate have $s=0,1,1$
+$$
+4a-\theta\ge1,\quad 5a-\theta\ge1,\qquad -(0-\theta)\ge1\Rightarrow\theta\ge1,\quad -(a-\theta)\ge1\Rightarrow\theta-a\ge1
+$$
+Add $4a-\theta\ge1$ and $\theta-a\ge1$ ($\theta$ cancels)
+$$
+3a\ge2\ \Rightarrow\ a\ge\tfrac23
+$$
+Minimise $\|w\|^2=2a^2$: take $a=\tfrac23$; then
+$$
+\theta\le4a-1=\tfrac53,\qquad\theta\ge1+a=\tfrac53\ \Rightarrow\ \theta=\tfrac53
+$$
+:::
+
+:::result
+$w=\big(\tfrac23,\tfrac23\big)$, $\theta=\tfrac53$: boundary $x^{(1)}+x^{(2)}=2.5$ — exactly $H_2$.
+:::
+
+**(c)** Tight constraints (score exactly 1): emails **1, 5, 6** are the support vectors. Plus plane $\tfrac23s-\tfrac53=1\Rightarrow s=4$; minus plane $s=1$. $\|w\|=\tfrac23\sqrt2$, so $\rho=\dfrac{2}{(2/3)\sqrt2}=\dfrac{3}{\sqrt2}\approx2.12$.
+
+**(d)** Emails 2, 3, 4 satisfy their constraints strictly (and were implied by the others) — removing any of them changes nothing. The new email at $(1.5,1)$ has $s=2.5$, so $f=0$ and $yf=0<1$: it violates its constraint, sitting on the current boundary inside the old street, so the boundary must move and the margin shrink. *Takeaway:* a deployed SVM stores only its support vectors.
+:::
+
+:::example When the hard SVM breaks (PSet 9 P2)
+:::orig [PSet 9 · Problem 2 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=2)
+**(When the hard SVM breaks, and what the soft SVM does)** A one-feature classifier is $f(x)=wx-\theta$, with boundary point $x=\theta/w$. The training data are $x=-3,-1$ with label $-1$ and $x=2,4$ with label $+1$.
+(a) Find the hard SVM solution $(w,\theta)$, the boundary point and the margin $\rho$.
+(b) One extra training point is added: $x=0$ with label $+1$ (a correct but unusual example). Find the new hard SVM solution, boundary and margin. By what factor did the margin change?
+(c) For the data in (b), compare two candidates under the soft SVM objective $w^2+C\sum_i\xi_i$: classifier A is your answer to (a) and classifier B your answer to (b). Compute both objectives as functions of $C$, and find the range of $C$ for which A is preferred. Interpret the result.
+(d) Suppose instead that the extra point is $x=3$ with label $-1$ (a labelling mistake). Explain why the hard SVM now has no solution, and why the soft SVM still does.
+:::
+
+:::figs
+d-svm-1d|One unusual point shrinks the margin from 3 to 1
+:::
+
+**(a)**
+:::steps
+Constraints
+$$
+2w-\theta\ge1,\quad 4w-\theta\ge1,\quad w+\theta\ge1,\quad 3w+\theta\ge1
+$$
+Add the 1st and 3rd
+$$
+3w\ge2\ \Rightarrow\ w=\tfrac23\ \text{(smallest)}
+$$
+Squeeze $\theta$
+$$
+\theta\le2w-1=\tfrac13,\quad\theta\ge1-w=\tfrac13\ \Rightarrow\ \theta=\tfrac13
+$$
+:::
+Boundary $x=\theta/w=\tfrac12$ (midway between $-1$ and $2$), $\rho=2/w=3$ — the whole gap.
+
+**(b)** New constraint $-\theta\ge1\Rightarrow\theta\le-1$; with $w+\theta\ge1$ this forces $w\ge2$. So $w=2$, $\theta=-1$, boundary $x=-\tfrac12$, $\rho=1$: **one point shrank the margin by a factor of 3**.
+
+**(c)** Classifier A misclassifies $x=0$: $y(wx-\theta)=-\tfrac13$, so $\xi=\tfrac43$.
+:::steps
+Objectives
+$$
+J_A=\big(\tfrac23\big)^2+C\cdot\tfrac43=\tfrac49+\tfrac43C,\qquad J_B=2^2+0=4
+$$
+A is preferred when
+$$
+\tfrac49+\tfrac43C<4\ \Rightarrow\ C<\tfrac83\approx2.67
+$$
+:::
+Small $C$: violations are cheap, so the wide-margin classifier wins and treats $x=0$ as an outlier. Large $C$: the soft SVM behaves like the hard one. (The true soft-SVM optimum need not be A or B; it is B for every $C\ge4$.)
+
+**(d)** Reading left to right the labels at $-3,-1,2,3,4$ are $-,-,+,-,+$: they change sign three times, but one cut-off point can change the label only once. No $(w,\theta)$ is feasible. The soft SVM is **always feasible**: for any $(w,\theta)$, $\xi_i=\max(0,1-y_i(wx_i-\theta))$ satisfies every constraint, at a cost.
+:::
+
+:::example Reading a soft SVM: slacks and errors (PSet 9 P3)
+:::orig [PSet 9 · Problem 3 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=3)
+**(Reading a soft SVM: slacks and errors)** A clinic screens patients using two standardised blood-test measurements $x=[x^{(1)}\ x^{(2)}]^\top$, with $y=+1$ for disease and $y=-1$ for healthy. A soft SVM trained with $C=4$ gives $w=[1\ \ 1]^\top$, $\theta=2$.
+
+| Patient | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| $x$ | (2, 2) | (2, 1) | (1, 1.5) | (0.5, 1) | (0, 0) | (1, 0) | (0.2, 1.5) | (1.3, 1) |
+| $y$ | +1 | +1 | +1 | +1 | −1 | −1 | −1 | −1 |
+
+(a) Compute $y_i(w^\top x_i-\theta)$ and the slack $\xi_i$ for every patient.
+(b) Sort the patients into three groups: on or beyond the plus/minus plane of their class ($\xi_i=0$), correctly classified but inside the margin ($0<\xi_i\le1$), and misclassified ($\xi_i>1$). How many training errors does the classifier make, and how does this compare with $\sum_i\xi_i$? Explain why $\sum_i\xi_i$ can never be smaller than the number of training errors.
+(c) Which patients influence the classifier (are support vectors), and which could move slightly without changing it?
+:::
+
+:::figs
+d-svm-slack|w = (1,1), θ = 2: the street is 1 ≤ s ≤ 3
+:::
+
+With $s=x^{(1)}+x^{(2)}$, $f=s-2$, and $\xi=\max(0,1-yf)$:
+
+| patient | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| $y$ | + | + | + | + | − | − | − | − |
+| $s$ | 4 | 3 | 2.5 | 1.5 | 0 | 1 | 1.7 | 2.3 |
+| $yf$ | 2 | 1 | 0.5 | −0.5 | 2 | 1 | 0.3 | −0.3 |
+| $\xi$ | 0 | 0 | 0.5 | **1.5** | 0 | 0 | 0.7 | **1.3** |
+
+- $\xi=0$: patients 1, 2, 5, 6 (2 and 6 exactly on their planes).
+- Inside the street, still correct: 3 and 7.
+- **Misclassified: 4 and 8** — 2 training errors, while $\sum\xi_i=4$. A misclassified point has $yf<0$, so $\xi=1-yf>1$; hence $\sum\xi_i\ge$ #errors — the slack sum is a convex stand-in for the 0/1 loss.
+- **(c)** Support vectors: every point with $yf\le1$ — patients 2, 3, 4, 6, 7, 8. Patients 1 and 5 ($yf>1$) can move slightly without changing anything.
+:::
+
+:::example Choosing $C$ and $\gamma$ (PSet 9 P8)
+:::orig [PSet 9 · Problem 8 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=6)
+**(Choosing $C$ and $\gamma$)** A team trains a Gaussian-kernel SVM to recognise handwritten digits. They try several values of $C$ and $\gamma$ and record the accuracy on the training set and on a separate validation set. The results below are hypothetical.
+
+| Training / validation accuracy (%) | $\gamma=0.001$ | $\gamma=0.01$ | $\gamma=0.1$ | $\gamma=1$ |
+|---|---|---|---|---|
+| $C=0.1$ | 88 / 87 | 92 / 91 | 95 / 90 | 99 / 70 |
+| $C=1$ | 91 / 90 | 96 / 95 | 99 / 93 | 100 / 72 |
+| $C=10$ | 93 / 92 | 98.5 / 96.5 | 100 / 93 | 100 / 72 |
+| $C=100$ | 94 / 92.5 | 99.8 / 96 | 100 / 93 | 100 / 72 |
+
+(a) Which $(C,\gamma)$ would you choose, and why not a setting with 100% training accuracy?
+(b) Where in the table does the model underfit, and where does it overfit? Explain each in terms of what $C$ and $\gamma$ control.
+(c) The chosen model has 9,000 support vectors out of 60,000 training images. What does the model need to keep in order to classify a new image, and what does it compute?
+:::
+
+**(a)** $C=10$, $\gamma=0.01$: the highest **validation** accuracy (96.5%). Several settings reach 100% training accuracy but only 72–93% validation — memorisation.
+
+**(b)** **Underfitting:** small $\gamma$ and small $C$ (top-left, both accuracies low) — wide bumps and cheap violations give an over-smooth boundary. **Overfitting:** the $\gamma=1$ column — ~100% training, ~70% validation — narrow bumps wrap individual images.
+
+**(c)** Only the 9,000 support vectors, their $\alpha_i$ and labels, and $\theta$. For a new image $x$: compute $K(x_i,x)$ against each support vector and output the sign of $\sum_i\alpha_iy_iK(x_i,x)-\theta$.
+:::
+
+:::example Where can the fourth point go? (2025 HW3 P9, 16 marks)
+:::orig [2025 HW3 · Problem 9 (16 marks) ↗](pdfs/past/HW3-2025.pdf#page=10) · [solution](pdfs/past/HW3-2025-Solution.pdf#page=10)
+Consider the following 2-class classification problem with circle class as the positive class and triangle class as the negative class. There are a total of 4 points; however, one of the points is labeled as $(x,y)$.
+<img src="assets/fig/o-hw3-p9.jpg" alt="Figure from the homework: circles at (0,0) and (2,0), triangles at (1,3) and a point labelled (x,y)" style="max-width:320px;width:100%" loading="lazy">
+(a) Determine the range of values for $x$ and $y$ for which the data remains linearly separable.
+(b) Now suppose $x=y=1$:
+(i) Draw the maximum margin separator on the graph.
+(ii) Clearly label Support Vectors.
+(iii) Find bias $w_0$ and orientation vector $w=[w_1,w_2]$ for the maximum margin separator.
+(c) Now suppose $x=1$ and $y=4$:
+(i) Draw the maximum margin separator on the graph.
+(ii) Clearly label Support Vectors.
+(iii) Find bias $w_0$ and orientation vector $w=[w_1,w_2]$ for the maximum margin separator.
+:::
+*(Read off the figure: circles at $(0,0)$ and $(2,0)$; triangles at $(1,3)$ and the movable point $(x,y)$.)*
+
+
+:::figs
+d-svm-hw3p9|(b) the gap is from x₂ = 0 to 1; (c) from 0 to 3
+:::
+
+**(a)** Two classes are linearly separable **iff their convex hulls do not intersect**. The positive hull is the segment $\{(t,0):0\le t\le2\}$; the negative hull is the segment from $(1,3)$ to $(x,y)$.
+
+- If $y>0$, the negative segment lies entirely above the $x_1$-axis: always separable.
+- If $y\le0$, the segment crosses $x_2=0$ at $c=1+\dfrac{3(x-1)}{3-y}$, and we need $c\notin[0,2]$:
+:::steps
+Crossing left of 0
+$$
+c<0\iff3(x-1)<-(3-y)\iff y>3x
+$$
+Crossing right of 2
+$$
+c>2\iff3(x-1)>3-y\iff y>6-3x
+$$
+:::
+:::result
+Separable iff $y>0$, or ($y\le0$ and [$y>3x$ or $y>6-3x$]) — i.e. $(x,y)$ is **not** in the "forbidden cone" below $(1,3)$ through $(0,0)$ and $(2,0)$.
+:::
+
+**(b) $(x,y)=(1,1)$.** The closest gap is vertical, from the positive segment ($x_2=0$) to $(1,1)$, width 1, so the separator is the horizontal line $x_2=0.5$ and $w_1=0$. Support vectors: $(0,0)$, $(2,0)$ (positive) and $(1,1)$ (negative). With the 2025 form $w^\top x+w_0=\pm1$ on the support vectors:
+:::steps
+Positive SV $(0,0)$ scores $+1$
+$$
+w_0=1
+$$
+Negative SV $(1,1)$ scores $-1$
+$$
+w_2(1)+1=-1\ \Rightarrow\ w_2=-2
+$$
+:::
+:::result
+$w_0=1$, $w=(0,-2)$: boundary $1-2x_2=0$, i.e. $x_2=0.5$; margin $2/\|w\|=1$ ✓ (= the gap). In the 2026 form: $w=(0,-2)$, $\theta=-1$.
+:::
+
+**(c) $(x,y)=(1,4)$.** Now the nearest negative point is $(1,3)$; $(1,4)$ is farther away and **not** a support vector. Separator $x_2=1.5$; from $(0,0)$: $w_0=1$; from $(1,3)$: $3w_2+1=-1\Rightarrow w_2=-\tfrac23$. So $w_0=1$, $w=(0,-\tfrac23)$, margin $2/\tfrac23=3$ ✓.
+:::
+
+:::example A feature map makes it separable (2025 HW3 P10, 16 marks)
+:::orig [2025 HW3 · Problem 10 (16 marks) ↗](pdfs/past/HW3-2025.pdf#page=11) · [solution](pdfs/past/HW3-2025-Solution.pdf#page=13)
+In the following figure, a 2-class (circle $(-1)$ or triangle $(+1)$) classification is being considered based on two input features $x_1$ and $x_2$. Clearly, the data is not linearly separable by a single linear classifier. Our goal is to obtain a new representation of the original 2-dimensional data such that the new data becomes linearly separable by a single linear classifier in the new domain. For this purpose, perform the following:
+(a) Using the given data points, fit a linear classifier of the form: $w^\top x+w_0=0$ using the average Hinge-loss over all points:
+$$I(w)=\frac1N\sum_{i=1}^N\max(0,1-m_i)$$
+where $m_i=y_i(w^\top x_i+w_0)$ is the margin.
+You may want to write a small piece of code for Gradient Descent to obtain the final weight vector. Report the training accuracy of this classifier (specifically, how many points are misclassified?).
+(b) Now, use the following feature map (or kernel) to transform every 2-dimensional point $x_i$ into a new 3-dimensional vector $\hat x_i$: $\hat x_i=\begin{bmatrix}x_{i1}^2\\x_{i2}^2\\\sqrt2\,x_{i1}x_{i2}\end{bmatrix}$
+Once you have the new data, fit a linear classifier (with one extra dimension) on the transformed data: $w^\top\hat x+w_0=0$ using the average Hinge-loss over all points:
+$$\tilde I(w)=\frac1N\sum_{i=1}^N\max(0,1-\hat m_i)$$
+where $\hat m_i=y_i(w^\top\hat x_i+w_0)$.
+You may want to write a small piece of code for Gradient Descent to obtain the final weight vector. Report the training accuracy of this classifier (specifically, how many points are misclassified?).
+<img src="assets/fig/o-hw3-p10.jpg" alt="Figure from the homework: five triangles and five circles on the x1–x2 plane" style="max-width:320px;width:100%" loading="lazy">
+:::
+*(Read off the figure: triangles ($+1$) at $(0,1),(0,2),(2,0),(3,1),(2,3)$; circles ($-1$) at $(-1,0),(1,1),(1.5,1),(2,1),(1.5,2)$.)*
+
+
+:::figs
+d-svm-hw3p10|The posted 3-D weights give a curved (conic) boundary in the plane
+:::
+
+- **(a)** The circles sit in the middle of the triangles, so no line works. The posted gradient-descent solution ($w_0=-0.558$, $w=(0.443,0.227)$) gets only **4/10** right. The (sub)gradient of the average hinge loss is $\tfrac1N\sum_{m_i<1}(-y_ix_i)$ — the same rule as PSet 9 P4 without the $\|w\|^2$ term.
+- **(b)** In the lifted space a plane $w^\top\hat x+w_0=0$ is, back in the original plane, the **conic** $w_1x_1^2+w_2x_2^2+\sqrt2w_3x_1x_2+w_0=0$. The posted weights $w_0=-1.569$, $w=(0.7025,1.053,-1.148)$ classify **9/10** correctly (only $(0,1)$ is still wrong) — the kernel idea in action: linear in $\hat x$, curved in $x$. Note this $\hat x$ is part of the $\phi$ for $(1+x^\top z)^2$ (without the constant and linear terms), i.e. the kernel $(x^\top z)^2$.
+:::
+
+:::note 2025 HW3 P8 (smoothing the hinge with a convex conjugate)
+Conjugates are not in your slides. The question and the idea behind it are on the [Quiz 8 page](quiz8-prep.html#2025-hw3-p8-why-smooth-the-hinge).
+:::
+
 ---
 
 ## 8. Probability (Notes 12)
@@ -1423,7 +2346,7 @@ Distance $|w^\top x+b|/\lVert w\rVert$; margin $2/\lVert w\rVert$. Hard: $\min\t
 A model is never certain. **Aleatoric** uncertainty is randomness in the data itself (measurement noise): irreducible. **Epistemic** uncertainty is our lack of knowledge about the model (its parameters and structure): it shrinks with more data. Probability is the language for both, and for training (losses are expectations; classifiers output probabilities).
 
 :::exam Seen in
-**F25 Part II Q5** (total probability + Bayes) · **F25 MCQ3** (epistemic/aleatoric) · **MCQ4** (variance) · **MCQ8** (Bayes' rule terms) · **MCQ14** (counting $2^d$) · **2025 Quiz 6** (three-company Bayes; mean, variance and pdf of uniform noise) · **PSet 10 P1–P13**. The tutorial on 17 December opens with pdf, CDF and expectation: §8.6–8.7 are your priority.
+**F25 Part II Q5** (total probability + Bayes) · **F25 MCQ3** (epistemic/aleatoric) · **MCQ4** (variance) · **MCQ8** (Bayes' rule terms) · **MCQ14** (counting $2^d$) · **2025 Quiz 6** (three-company Bayes; mean, variance and pdf of uniform noise) · **PSet 10 P1–P7 and P9–P11**. Priority: §8.2 (Bayes) and §8.6–8.7 (pdf, CDF, mean and variance).
 :::
 
 ### 8.1 Experiments, sample spaces and events
@@ -1607,7 +2530,7 @@ Three coins: $p_X=(\tfrac18,\tfrac38,\tfrac38,\tfrac18)$ for $x=0,1,2,3$.
 | Bernoulli$(p)$ | $p^x(1-p)^{1-x}$, $x\in\{0,1\}$ | one yes/no trial |
 | Binomial$(n,p)$ | $\binom nkp^k(1-p)^{n-k}$ | successes in $n$ trials |
 | Uniform | $1/n$ on $n$ values | fair die |
-| Categorical | $\pi_k$, $\sum\pi_k=1$ | one of $K$ classes (softmax output) |
+| Categorical | $\pi_k$, $\sum\pi_k=1$ | one of $K$ classes |
 | Poisson$(\lambda)$ | $e^{-\lambda}\lambda^k/k!$, $k=0,1,\dots$ | counts per interval; Binomial with $n$ large, $p$ small, $\lambda=np$ |
 
 :::def Several random variables
@@ -1648,8 +2571,8 @@ $$
 |---|---|---|
 | Uniform$[a,b]$ | $\dfrac{1}{b-a}$ on $[a,b]$ | probability = length / total length |
 | Exponential$(\lambda)$ | $\lambda e^{-\lambda x}$, $x\ge0$ | waiting times, lifetimes |
-| Laplace$(\lambda)$ | $\tfrac\lambda2e^{-\lambda\lvert x\rvert}$ | sharp peak; Laplace prior ↔ L1 (lasso) |
-| Cauchy$(\lambda)$ | $\dfrac{\lambda/\pi}{\lambda^2+x^2}$ | heavy $1/x^2$ tails: no mean |
+| Laplace$(\lambda)$ | $\tfrac\lambda2e^{-\lambda\lvert x\rvert}$ | sharp peak at 0, symmetric |
+| Cauchy$(\lambda)$ | $\dfrac{\lambda/\pi}{\lambda^2+x^2}$ | heavy $1/x^2$ tails |
 | Gaussian $N(m,\sigma^2)$ | $\dfrac{1}{\sqrt{2\pi}\,\sigma}e^{-(x-m)^2/2\sigma^2}$ | peak at $m$, spread $\sigma$ |
 
 :::thm Standardising a Gaussian
@@ -1686,7 +2609,7 @@ CDF on $(0,2)$ (0 before, 1 after)
 $$
 F(x)=\tfrac38\Big(2x^2-\tfrac23x^3\Big)=\tfrac34x^2-\tfrac14x^3
 $$
-Mean (the curve $2x(2-x)$ is symmetric about 1) and second moment by LOTUS
+Mean (the curve $2x(2-x)$ is symmetric about 1) and second moment
 $$
 \mathbb E[X]=1,\qquad\mathbb E[X^2]=\tfrac38\int_0^2(4x^3-2x^4)\,dx=\tfrac38\cdot\tfrac{16}5=\tfrac65
 $$
@@ -1698,31 +2621,31 @@ $$
 Checks: $F(2)=1$, $F(1)=\tfrac12$ matches $P(X>1)=\tfrac12$, and $F'=f$.
 :::
 
-### 8.7 Expectation (tested in proportion)
+### 8.7 Expectation, variance and moments (slides 111–115 and 121–130)
 
 :::def Expectation: the long-run average
 Roll a die many times: the average of the results tends to $\sum_xx\,P(X=x)$, because relative frequencies become probabilities. So
 $$
 \mathbb E[X]=\sum_xx\,p_X(x)\qquad\text{or}\qquad\mathbb E[X]=\int_{-\infty}^{\infty}x\,f(x)\,dx
 $$
-the **balance point** of the pmf/pdf. Three coins: $\mathbb E[X]=0\cdot\tfrac18+1\cdot\tfrac38+2\cdot\tfrac38+3\cdot\tfrac18=1.5$. It depends only on the distribution: write $\mathbb E_{X\sim p}[X]$ and always ask **"with respect to which distribution?"** (same die values with different weights give different means; PSet 10 P13: $1.93$ under softmax vs $2$ under uniform). It exists only if $\mathbb E|X|<\infty$ (the Cauchy has no mean).
+the **balance point** of the pmf/pdf. Three coins: $\mathbb E[X]=0\cdot\tfrac18+1\cdot\tfrac38+2\cdot\tfrac38+3\cdot\tfrac18=1.5$. It depends only on the distribution: write $\mathbb E_{X\sim p}[X]$ and always ask **"with respect to which distribution?"** (the same die values with different weights give a different mean).
 :::
 
-:::thm LOTUS and linearity
-$$
-\mathbb E[g(X)]=\sum_xg(x)\,p_X(x)\quad\text{or}\quad\int g(x)f(x)\,dx\qquad(\text{no need to find the distribution of }g(X))
-$$
+:::thm Linearity, and the second moment
 $$
 \mathbb E[aX+b]=a\,\mathbb E[X]+b,\qquad\mathbb E[X+Y]=\mathbb E[X]+\mathbb E[Y]\quad(\text{always, independent or not})
 $$
-Uniform$[0,1]$: $\mathbb E[X]=\tfrac12$, $\mathbb E[X^2]=\tfrac13$, $\mathbb E[e^X]=e-1$. Note $\mathbb E[X^2]=\tfrac13\neq(\mathbb EX)^2=\tfrac14$: in general $\mathbb E[g(X)]\neq g(\mathbb E X)$. Binomial mean: $X=X_1+\cdots+X_n$ with $\mathbb E X_i=p$ gives $np$.
+For a variance you also need the mean of the **square**: weight $x^2$ instead of $x$.
+$$
+\mathbb E[X^2]=\sum_xx^2\,p_X(x)\qquad\text{or}\qquad\mathbb E[X^2]=\int x^2f(x)\,dx
+$$
 :::
 
 :::def Variance and moments
 $$
 \operatorname{var}(X)=\mathbb E\big[(X-m)^2\big],\qquad m=\mathbb E[X],\qquad\sigma=\sqrt{\operatorname{var}X}
 $$
-The average squared distance from the mean: the **spread**. $n$-th moment $\mathbb E[X^n]$; $n$-th central moment $\mathbb E[(X-m)^n]$; variance is the **second central moment**.
+The average squared distance from the mean: the **spread**. $n$-th moment $\mathbb E[X^n]$; $n$-th central moment $\mathbb E[(X-m)^n]$; variance is the **second central moment**. Skewness (third, scaled by $\sigma^3$) is $0$ for a symmetric distribution; kurtosis (fourth, scaled by $\sigma^4$) is $3$ for the Gaussian.
 :::
 
 :::proof $\operatorname{var}X=\mathbb E[X^2]-(\mathbb E X)^2$ and $\operatorname{var}(aX+b)=a^2\operatorname{var}X$
@@ -1751,25 +2674,17 @@ $$
 :::
 :::
 
-| distribution | mean | variance |
-|---|---|---|
-| Bernoulli$(p)$ | $p$ | $p(1-p)$ |
-| Binomial$(n,p)$ | $np$ | $np(1-p)$ |
-| Poisson$(\lambda)$ | $\lambda$ | $\lambda$ |
-| Uniform$[a,b]$ | $(a+b)/2$ | $(b-a)^2/12$ |
-| Exponential$(\lambda)$ | $1/\lambda$ | $1/\lambda^2$ |
-| Laplace$(\lambda)$ | $0$ | $2/\lambda^2$ |
-| Gaussian $N(m,\sigma^2)$ | $m$ | $\sigma^2$ |
-| Cauchy | none | none |
-
-:::thm Two variables: covariance, correlation, conditional expectation
+:::proof the Bernoulli and exponential mean and variance (slides 129–130)
+:::steps
+Bernoulli: $X\in\{0,1\}$, so $X^2=X$
 $$
-\operatorname{cov}(X,Y)=\mathbb E\big[(X-m_X)(Y-m_Y)\big]=\mathbb E[XY]-\mathbb E[X]\,\mathbb E[Y],\qquad\rho=\frac{\operatorname{cov}(X,Y)}{\sigma_X\sigma_Y}\in[-1,1]
+\mathbb E[X]=p,\qquad\mathbb E[X^2]=p,\qquad\operatorname{var}X=p-p^2=p(1-p)
 $$
+Exponential, with the given result $\int_0^\infty x^ne^{-\lambda x}dx=n!/\lambda^{n+1}$
 $$
-\operatorname{var}(X+Y)=\operatorname{var}X+\operatorname{var}Y+2\operatorname{cov}(X,Y),\qquad\mathbb E[Y]=\sum_x\mathbb E[Y\mid X=x]\,p_X(x)\quad(\text{total expectation})
+\mathbb E[X]=\lambda\cdot\frac1{\lambda^2}=\frac1\lambda,\qquad\mathbb E[X^2]=\lambda\cdot\frac2{\lambda^3}=\frac2{\lambda^2},\qquad\operatorname{var}X=\frac2{\lambda^2}-\frac1{\lambda^2}=\frac1{\lambda^2}
 $$
-Independent ⇒ $\mathbb E[XY]=\mathbb E X\,\mathbb E Y$ ⇒ $\operatorname{cov}=0$. The converse is false: $X$ uniform on $\{-1,0,1\}$ and $Y=X^2$ are uncorrelated but dependent. Covariance measures only **linear** relationship.
+:::
 :::
 
 :::example Uniform quantisation noise (2025 Quiz 6 Q2, 6 marks)
@@ -1807,11 +2722,19 @@ and $p_{X,Y}(x,y)=0$ otherwise.
 (e) Find $\mathbb E[X]$ and $\mathbb E[Y]$, and verify the law of total expectation $\mathbb E\big[\mathbb E[Y\mid X]\big]=\mathbb E[Y]$.
 (f) Find $\mathbb E[XY]$, $\operatorname{var}(X)$, $\operatorname{var}(Y)$, $\operatorname{cov}(X,Y)$ and $\operatorname{var}(X+Y)$.
 :::
-*Condensed: the key steps only. Parts (b), (d), (e) and the variances in (f) are worked in full on the [PSet 10 page](pset10-explained.html).*
+*Parts (a) to (d) and the means are what your slides cover. Conditional expectation in (d) and (e) is not in the current slides and covariance in (f) is excluded; both stay on the [PSet 10 page](pset10-explained.html).*
 
 $p(x,y)=\tfrac{x^2+y^2}{72}$ for $x\in\{1,2,4\}$, $y\in\{1,3\}$ (the 72 makes the six entries $2,5,17,10,13,25$ sum to 1).
 :::steps
-Marginals (column and row sums over 72)
+(a) The six entries must sum to 1
+$$
+c\,(2+5+17+10+13+25)=72c=1\ \Longrightarrow\ c=\tfrac1{72}
+$$
+(b) Add the cells in each region; no cell has $x=y$ except $(1,1)$
+$$
+P(Y<X)=\tfrac{5+17+25}{72}=\tfrac{47}{72},\qquad P(Y>X)=\tfrac{10+13}{72}=\tfrac{23}{72},\qquad P(Y=X)=\tfrac2{72}
+$$
+(c) Marginals (column and row sums over 72)
 $$
 p_X=\big(\tfrac{12}{72},\tfrac{18}{72},\tfrac{42}{72}\big),\qquad p_Y=\big(\tfrac{24}{72},\tfrac{48}{72}\big)
 $$
@@ -1819,196 +2742,261 @@ Dependence from one cell
 $$
 p(1,1)=\tfrac2{72}\neq p_X(1)p_Y(1)=\tfrac4{72}
 $$
-Means, $\mathbb E[XY]$ and covariance
+(d) Conditional pmf: the $x=4$ cells divided by their sum
 $$
-\mathbb E X=3,\quad\mathbb E Y=\tfrac73,\quad\mathbb E[XY]=\tfrac{488}{72}=\tfrac{61}9,\quad\operatorname{cov}=\tfrac{61}9-3\cdot\tfrac73=-\tfrac29
+p_{Y\mid X}(1\mid4)=\tfrac{17}{42},\qquad p_{Y\mid X}(3\mid4)=\tfrac{25}{42}
 $$
-:::
-:::
-
-:::example The trapped miner (PSet 10 P8): total expectation
-:::orig [PSet 10 · Problem 8 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=5)
-A miner is trapped in a mine with three doors. Door 1 leads to safety after 3 hours of travel. Door 2 leads back to the mine after 5 hours, and door 3 leads back to the mine after 7 hours. Each time he chooses, he is equally likely to pick any of the three doors. Find the expected time until he reaches safety.
-:::
-Door 1: safe after 3 h; door 2: back after 5 h; door 3: back after 7 h; each door equally likely each time.
-:::steps
-Condition on the first door; after doors 2 or 3 the problem restarts
+(e) Means from the marginals
 $$
-\mathbb E[X]=\tfrac13\cdot3+\tfrac13\big(5+\mathbb E[X]\big)+\tfrac13\big(7+\mathbb E[X]\big)
-$$
-Solve
-$$
-3\,\mathbb E[X]=15+2\,\mathbb E[X]\ \Longrightarrow\ \mathbb E[X]=15\text{ hours}
+\mathbb E[X]=\tfrac{1(12)+2(18)+4(42)}{72}=3,\qquad\mathbb E[Y]=\tfrac{1(24)+3(48)}{72}=\tfrac73
 $$
 :::
 :::
 
-:::thm Jensen, Monte Carlo, entropy, cross-entropy, KL
-- **Jensen:** convex $g$ ⇒ $g(\mathbb E X)\le\mathbb E g(X)$ (so $(\mathbb EX)^2\le\mathbb E X^2$, i.e. $\operatorname{var}\ge0$); concave (e.g. $\log$) reverses it.
-- **Entropy** $H(p)=-\sum_xp(x)\log p(x)$: expected surprise. Fair coin 1 bit; flips until the first head: 2 bits.
-- **Cross-entropy** $H(p,q)=-\sum_xp(x)\log q(x)$; with a one-hot label it is $-\log q(\text{true class})$. Softmax $q_k=e^{z_k}/\sum_je^{z_j}$ turns scores into a categorical pmf: $[1,3,0]\to(0.114,0.844,0.042)$.
-- **KL divergence** $\mathrm{KL}(p\Vert q)=\sum_xp(x)\log\frac{p(x)}{q(x)}=H(p,q)-H(p)\ge0$, $=0$ iff $p=q$, **not symmetric** ($0.2075$ vs $0.1887$ bits in PSet 10 P12).
-:::
-
-:::example Entropy and KL numbers (PSet 10 P12)
-:::orig [PSet 10 · Problem 12 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=7)
-(a) A fair coin is flipped until the first head appears. Let $X$ be the number of flips required. Find the entropy $H(X)$ in bits. You may use $\sum_{n=0}^\infty nr^n=r/(1-r)^2$ for $|r|<1$.
-(b) On $\{0,1\}$, let $p=(1/2,1/2)$ and $q=(3/4,1/4)$. Compute $D(p\Vert q)$ and $D(q\Vert p)$ in bits, and comment on the result.
-:::
-:::steps
-Flips until the first head: $P(X=n)=2^{-n}$, surprise $n$ bits
-$$
-H(X)=\sum_{n\ge1}n\,2^{-n}=2\text{ bits}
-$$
-$p=(\tfrac12,\tfrac12)$, $q=(\tfrac34,\tfrac14)$
-$$
-D(p\Vert q)=1-\tfrac12\log_23\approx0.2075,\qquad D(q\Vert p)=\tfrac34\log_23-1\approx0.1887\quad(\text{bits; not equal})
-$$
-:::
-:::
-
-:::example Softmax and cross-entropy (PSet 10 P13)
-:::orig [PSet 10 · Problem 13 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=7)
-A classifier turns a score vector $z$ into class probabilities with $\operatorname{softmax}(z)_k=e^{z_k}/\sum_je^{z_j}$.
-(a) Compute $\operatorname{softmax}([7,7,7,7])$ and explain the result.
-(b) Compute $\operatorname{softmax}([1,3,0])$ to three decimal places.
-(c) For the output in (b), find the cross-entropy loss $-\ln q(\text{true class})$ when the true class is class 1, and when it is class 2.
-(d) Let $K\in\{1,2,3\}$ be the class index. Compute $\mathbb E[K]$ with respect to the softmax distribution from (b), and with respect to the uniform distribution on $\{1,2,3\}$.
-:::
-:::steps
-(a) Equal scores give equal probabilities (no preference)
-$$
-\operatorname{softmax}([7,7,7,7])=\big(\tfrac14,\tfrac14,\tfrac14,\tfrac14\big)
-$$
-(b), (c) Softmax of $[1,3,0]$ and the cross-entropy for true class 1 vs class 2
-$$
-\frac{(e,\ e^3,\ 1)}{e+e^3+1}\approx(0.114,\ 0.844,\ 0.042),\qquad-\ln0.114\approx2.17,\qquad-\ln0.844\approx0.17
-$$
-(d) Same $K$, two distributions
-$$
-\mathbb E_{\text{softmax}}[K]=0.114+2(0.844)+3(0.042)\approx1.93,\qquad\mathbb E_{\text{uniform}}[K]=2
-$$
-:::
-:::
-
-:::proof KL ≥ 0 using Jensen
-:::steps
-$\log$ is concave, so Jensen reverses
-$$
--\mathrm{KL}(p\Vert q)=\mathbb E_p\Big[\log\frac{q(X)}{p(X)}\Big]\le\log\mathbb E_p\Big[\frac{q(X)}{p(X)}\Big]=\log\sum_xq(x)=\log1=0
-$$
-:::
+:::note In PSet 10 but not in the current slides
+P8 (trapped miner, total expectation), P12 (entropy and KL) and P13 (softmax and cross-entropy) rest on slides that Dr. Zubair removed from the current Notes 12. He did not name them as excluded, so treat them as **last priority**: they are solved on the [PSet 10 page](pset10-explained.html).
 :::
 
 :::warn Traps
-$P(A\mid B)\neq P(B\mid A)$. Independent ≠ disjoint. Pairwise ≠ mutual independence. A pdf can exceed 1; a probability cannot. $\operatorname{var}(X+Y)$ needs the covariance unless uncorrelated. Uncorrelated ≠ independent. For $N(m,\sigma^2)$ divide by $\sigma$, not $\sigma^2$.
+$P(A\mid B)\neq P(B\mid A)$. Independent ≠ disjoint. Pairwise ≠ mutual independence. A pdf can exceed 1; a probability cannot. $\mathbb E[X^2]\neq(\mathbb EX)^2$. For $N(m,\sigma^2)$ divide by $\sigma$, not $\sigma^2$.
 :::
 
 :::remember ★ Remember
-Conditioning shrinks the space; total probability splits it; Bayes = prior × likelihood / evidence. pdf: integrate to 1, area = probability; CDF = running area, $F'=f$. $\mathbb E$ = balance point, linear, LOTUS for functions; $\operatorname{var}=\mathbb EX^2-(\mathbb EX)^2$; cov $=\mathbb E[XY]-\mathbb EX\,\mathbb EY$.
+Conditioning shrinks the space; total probability splits it; Bayes = prior × likelihood / evidence. pdf: integrate to 1, area = probability; CDF = running area, $F'=f$. $\mathbb E$ = balance point, linear; $\operatorname{var}=\mathbb EX^2-(\mathbb EX)^2$; $\operatorname{var}(aX+b)=a^2\operatorname{var}X$.
+:::
+
+### Past papers on this section: probability
+
+:::question Fall 2025 final · MCQ 3 · Epistemic uncertainty
+:::orig Fall 2025 final, Part I, Q3
+Epistemic uncertainty refers to uncertainty due to: (a) Measurement noise (b) Uncertainty in model parameters (c) Uncertainty in model structure (d) Irreducible randomness in data
+:::
+:::solution Answer: (b), (c)
+Epistemic = lack of knowledge about the **model** (its parameters and its structure); it shrinks with more data. Measurement noise and irreducible randomness are **aleatoric**.
+:::
+:::
+
+:::question Fall 2025 final · MCQ 4 · Variance
+:::orig Fall 2025 final, Part I, Q4
+Variance of a random variable can be written as: (a) $\operatorname{Var}(X)=\mathbb E[X^2]-(\mathbb E[X])^2$ (b) $\mathbb E[X^2]+(\mathbb E[X])^2$ (c) Second central moment (d) First raw moment
+:::
+:::solution Answer: (a), (c)
+$\operatorname{var}X=\mathbb E[(X-m)^2]$ is the second central moment; expanding gives $\mathbb E[X^2]-m^2$. The first raw moment is the mean.
+:::
+:::
+
+:::question Fall 2025 final · MCQ 8 · Bayes' rule
+:::orig Fall 2025 final, Part I, Q8
+In the Bayesian learning framework, Bayes' rule can be written as: (a) $P(\theta\mid D)=\dfrac{P(D\mid\theta)P(\theta)}{P(D)}$ (b) $P(D\mid\theta)=\dfrac{P(\theta\mid D)P(D)}{P(\theta)}$ always implies $P(D)$ depends on $\theta$ (c) $P(\theta)$ is the prior and $P(\theta\mid D)$ is the posterior (d) $P(D)$ is the likelihood
+:::
+:::solution Answer: (a), (c)
+(a) is Bayes' rule. (b) rearranges it correctly but the claim "$P(D)$ depends on $\theta$" is false: the evidence is a sum over all $\theta$. (d) $P(D)$ is the evidence; the likelihood is $P(D\mid\theta)$.
+:::
+:::
+
+:::question Fall 2025 final · MCQ 14 · Counting outcomes
+:::orig Fall 2025 final, Part I, Q14
+If $d=6$ binary features, then representing the full conditional $P(x\mid y)$ (without naïve assumption) requires accounting for: (a) $2d=12$ outcomes (b) $2^d=64$ outcomes per class (c) $d^2=36$ outcomes (d) $2^{d+1}=256$ outcomes per class
+:::
+:::solution Answer: (b)
+Each of the 6 features has 2 values, so there are $2^6=64$ joint values of $x$, for each class. (d) is wrong twice: $2^{7}=128$, not 256.
+:::
+:::
+
+:::example Birthdays and poker hands (PSet 10 P1)
+:::orig [PSet 10 · Problem 1 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=1)
+(a) Suppose $n$ people have independent birthdays, each equally likely to be any of 365 days. Find the probability that at least two of them share a birthday. What is the smallest $n$ for which this probability exceeds $1/2$?
+(b) A 5-card hand is dealt from a well-shuffled 52-card deck. Find the probability that the hand is a full house (three cards of one rank and two cards of another rank), and the probability that it is two pair (two cards of one rank, two of a second rank, and one card of a third rank).
+:::
+
+**(a)** Ordered sampling with replacement gives $365^n$ outcomes; "all different" is ordered without replacement. Use the complement.
+
+:::steps
+Complement
+$$
+P(\text{some shared birthday})=1-\frac{365\cdot364\cdots(365-n+1)}{365^n}
+$$
+Evaluate near the threshold
+$$
+n=22:\ 0.476,\qquad n=23:\ 0.507
+$$
+:::
+:::result
+$$
+\boxed{n=23}
+$$
+:::
+
+**(b)** Hands are unordered, so the sample space has $\binom{52}{5}=2{,}598{,}960$ equally likely hands.
+
+:::steps
+Full house: rank of the triple, 3 of its 4 suits, rank of the pair (12 left), 2 of its suits
+$$
+13\cdot\binom43\cdot12\cdot\binom42=13\cdot4\cdot12\cdot6=3{,}744,\qquad P=\frac{3744}{2598960}\approx0.00144
+$$
+Two pair: the two pair ranks are interchangeable, so choose them as a set; then suits; then the fifth card from the 44 of other ranks
+$$
+\binom{13}{2}\binom42^2\cdot44=78\cdot36\cdot44=123{,}552,\qquad P\approx0.0475
+$$
+:::
+
+:::warn The ordered/unordered trap
+In a full house the triple rank and the pair rank play **different roles** ($13\times12$, ordered). In two pair the two pair ranks play the **same role** ($\binom{13}2$, unordered). Writing $13\times12$ for two pair double-counts.
+:::
+:::
+
+:::example Pairwise versus mutual independence (PSet 10 P4)
+:::orig [PSet 10 · Problem 4 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=2)
+Two fair dice are thrown.
+(a) Let $A$ = {the sum is 7}, $B$ = {die 1 shows 3} and $C$ = {die 2 shows 4}. Are $A,B,C$ pairwise independent? Are they mutually independent?
+(b) Let $A$ = {die 1 shows 1, 2 or 3}, $B$ = {die 1 shows 3, 4 or 5} and $C$ = {the sum is 9}. Check whether $P(A\cap B\cap C)=P(A)P(B)P(C)$, and whether the three pairwise conditions hold.
+:::
+
+All 36 outcomes $(i,j)$ are equally likely.
+
+:::steps
+(a) Each event has probability $\tfrac16$; each pairwise intersection is the single outcome $(3,4)$
+$$
+P(A\cap B)=P(A\cap C)=P(B\cap C)=\tfrac1{36}=\tfrac16\cdot\tfrac16\quad\Rightarrow\quad\text{pairwise independent}
+$$
+The triple
+$$
+P(A\cap B\cap C)=\tfrac1{36}\neq\tfrac1{216}=P(A)P(B)P(C)\quad\Rightarrow\quad\text{not mutually independent}
+$$
+(b) Probabilities, with $C=\{(3,6),(4,5),(5,4),(6,3)\}$
+$$
+P(A)=P(B)=\tfrac12,\qquad P(C)=\tfrac4{36}=\tfrac19,\qquad A\cap B\cap C=\{(3,6)\}
+$$
+The triple product holds
+$$
+P(A\cap B\cap C)=\tfrac1{36}=\tfrac12\cdot\tfrac12\cdot\tfrac19
+$$
+But every pair fails
+$$
+P(A\cap B)=\tfrac16\neq\tfrac14,\qquad P(A\cap C)=\tfrac1{36}\neq\tfrac1{18},\qquad P(B\cap C)=\tfrac3{36}=\tfrac1{12}\neq\tfrac1{18}
+$$
+:::
+
+:::remember ★ Remember
+Neither condition implies the other. **Mutual** independence = the product rule for **every** sub-collection (all pairs and the triple).
+:::
+:::
+
+:::example The hidden coin (PSet 10 P5)
+:::orig [PSet 10 · Problem 5 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=3)
+Coin A lands heads with probability 0.9 and coin B with probability 0.1. You pick one of the coins, each with probability 1/2, and toss it repeatedly. Given which coin was picked, the tosses are independent. Let $H_k$ be the event that toss $k$ is heads.
+(a) Find $P(H_1)$.
+(b) Find $P(H_1\cap H_2)$. Are $H_1$ and $H_2$ independent?
+(c) Find $P(H_{11}\mid H_1\cap\cdots\cap H_{10})$.
+:::
+
+:::steps
+(a) Total probability over the coin
+$$
+P(H_1)=0.5(0.9)+0.5(0.1)=0.5
+$$
+(b) Given the coin, the two tosses multiply; then total probability
+$$
+P(H_1\cap H_2)=0.5(0.9)^2+0.5(0.1)^2=0.405+0.005=0.41\neq0.25=P(H_1)P(H_2)
+$$
+(c) Ratio of "11 heads" to "10 heads", each by total probability
+$$
+P(H_{11}\mid H_1\cdots H_{10})=\frac{0.5(0.9)^{11}+0.5(0.1)^{11}}{0.5(0.9)^{10}+0.5(0.1)^{10}}\approx0.9
+$$
+:::
+
+The tosses are **conditionally** independent given the coin, but **dependent** unconditionally: early heads are evidence about which coin you hold. Ten heads make coin A almost certain, so the next toss is heads with probability about $0.9$, not $0.5$.
+:::
+
+:::example Binomial and Poisson: modems (PSet 10 P6)
+:::orig [PSet 10 · Problem 6 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=3)
+An internet service provider has 50 modems serving 1000 customers. At any given time, each customer needs a connection with probability 0.01, independently of the others. Let $X$ be the number of customers needing a connection.
+(a) Give the pmf of $X$.
+(b) Approximate the pmf of $X$ by a Poisson pmf, and compare the two at $k=10$.
+(c) Write exact and approximate expressions for $P(X>50)$, the probability that some customers are blocked, and estimate its size.
+:::
+
+:::steps
+(a) Successes in $n=1000$ independent Bernoulli$(0.01)$ trials
+$$
+P(X=k)=\binom{1000}{k}(0.01)^k(0.99)^{1000-k},\qquad k=0,1,\dots,1000
+$$
+(b) $n$ large, $p$ small, $\lambda=np=10$
+$$
+P(X=k)\approx e^{-10}\frac{10^k}{k!};\qquad k=10:\ \text{binomial }0.1257,\ \ \text{Poisson }0.1251
+$$
+(c) Sum the upper tail
+$$
+P(X>50)=\sum_{k=51}^{1000}\binom{1000}{k}(0.01)^k(0.99)^{1000-k}\approx\sum_{k=51}^{\infty}e^{-10}\frac{10^k}{k!}\approx10^{-20}
+$$
+:::
+
+With 10 customers on average, 50 modems are effectively never exceeded.
+:::
+
+:::example The Gaussian by standardising (PSet 10 P10)
+:::orig [PSet 10 · Problem 10 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=6)
+Let $X\sim N(3,9)$, a Gaussian random variable with mean 3 and variance 9. Find:
+(a) $P(2<X<5)$;
+(b) $P(X>0)$;
+(c) $P(|X-3|>6)$. Let $\Phi$ denote the CDF of the standard normal distribution $N(0,1)$. You may use $\Phi(1/3)=0.6293$, $\Phi(2/3)=0.7486$, $\Phi(1)=0.8413$ and $\Phi(2)=0.9772$.
+:::
+
+:::steps
+Standardise ($\sigma=3$, not 9)
+$$
+Z=\frac{X-3}{3}\sim N(0,1),\qquad\Phi(-z)=1-\Phi(z)
+$$
+(a)
+$$
+P\big(-\tfrac13<Z<\tfrac23\big)=\Phi(\tfrac23)-\big[1-\Phi(\tfrac13)\big]=0.7486+0.6293-1\approx0.378
+$$
+(b)
+$$
+P(Z>-1)=\Phi(1)\approx0.8413
+$$
+(c)
+$$
+P(|Z|>2)=2\big[1-\Phi(2)\big]=2(0.0228)\approx0.0456
+$$
+:::
+
+(c) is the "95% within two standard deviations" rule.
+:::
+
+:::example The Laplace density (PSet 10 P11)
+:::orig [PSet 10 · Problem 11 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=6)
+Let $X$ have pdf $f(x)=\frac\lambda2e^{-\lambda|x|}$ for $x\in\mathbb R$, where $\lambda>0$.
+(a) Verify that $f$ is a valid pdf.
+(b) Find $\mathbb E[X]$ and $\operatorname{var}(X)$. You may use $\int_0^\infty x^ne^{-\lambda x}\,dx=n!/\lambda^{n+1}$.
+(c) Find $P(|X|>t)$ for $t>0$.
+:::
+
+:::steps
+(a) Non-negative; symmetric, so double the right half
+$$
+\int_{-\infty}^\infty f=2\cdot\frac\lambda2\int_0^\infty e^{-\lambda x}\,dx=\lambda\cdot\frac1\lambda=1
+$$
+(b) The mean exists ($\mathbb E|X|=1/\lambda<\infty$) and the pdf is symmetric about 0
+$$
+\mathbb E[X]=0
+$$
+Second moment with $n=2$
+$$
+\mathbb E[X^2]=2\cdot\frac\lambda2\int_0^\infty x^2e^{-\lambda x}\,dx=\lambda\cdot\frac{2}{\lambda^3}=\frac{2}{\lambda^2}=\operatorname{var}(X)
+$$
+(c) Two tails
+$$
+P(|X|>t)=2\cdot\frac\lambda2\int_t^\infty e^{-\lambda x}\,dx=e^{-\lambda t}
+$$
+:::
+
+Tails decay like $e^{-\lambda|x|}$, slower than the Gaussian's $e^{-x^2/2}$: heavier tails. (A Laplace prior on weights gives L1 / lasso.)
 :::
 
 ---
 
-## 9. Logistic regression, up to the decision boundary (Notes 13)
-
-### The problem
-
-Classify a tumour as benign ($y=0$) or malignant ($y=1$) from its size. Linear regression outputs any real number, which is not a probability. We keep the linear score and **squash** it into $(0,1)$.
-
-:::exam Seen in
-**F25 Part II Q4** (θ for a circular boundary) · **F25 MCQ5** (sigmoid properties) · F25 MCQ6–7 touch the loss and softmax (only softmax is on your syllabus, through PSet 10 P13).
-:::
-
-:::figs
-d-lr-sigmoid|The sigmoid and its three exam facts
-:::
-
-:::def Model
-Put $x_0=1$ in front of the features so the bias is $\theta_0$:
-$$
-z=\theta^\top x=\theta_0+\theta_1x^{(1)}+\cdots+\theta_dx^{(d)},\qquad h_\theta(x)=\sigma(z)=\frac{1}{1+e^{-\theta^\top x}}=P(y=1\mid x)
-$$
-$P(y=0\mid x)=1-h_\theta(x)$. "Regression" because the inside is a linear regression (of the log-odds).
-:::
-
-:::proof the sigmoid's properties (each is a past MCQ)
-:::steps
-Range: $e^{-z}>0$
-$$
-0<\sigma(z)<1,\qquad\sigma(0)=\tfrac12,\qquad\sigma(z)\to1\ (z\to\infty),\quad\to0\ (z\to-\infty)
-$$
-Symmetry: multiply top and bottom by $e^{-z}$
-$$
-\sigma(-z)=\frac{1}{1+e^{z}}=\frac{e^{-z}}{e^{-z}+1}=1-\sigma(z)
-$$
-Slope (§4.1) and inverse
-$$
-\sigma'(z)=\sigma(z)\big(1-\sigma(z)\big)\le\tfrac14,\qquad z=\ln\frac{p}{1-p}\ \ (\text{the log-odds})
-$$
-:::
-Smooth, increasing, not linear, not even. Values: $\sigma(\pm1)=0.731/0.269$, $\sigma(\pm2)=0.881/0.119$.
-:::
-
-:::proof the decision rule needs no exponentials
-:::steps
-Predict class 1 when the probability exceeds one half; $\sigma$ is increasing and $\sigma(0)=\tfrac12$
-$$
-\sigma(\theta^\top x)>0.5=\sigma(0)\iff\theta^\top x>0
-$$
-:::
-Tumour example: $h_\theta(x)=0.65$ ⇒ malignant, because it is $P(y=1\mid x)>0.5$. Another threshold $t$ gives $\theta^\top x>\ln\frac{t}{1-t}$ (for $t=0.9$: $\ln9\approx2.2$), a parallel shift.
-:::
-
-:::thm The decision boundary is a hyperplane
-$\{x:\theta^\top x=0\}$. With $w=(\theta_1,\dots,\theta_d)$ and $b=\theta_0$ it is $w^\top x+b=0$: two points on it satisfy $w^\top(x_A-x_B)=0$, so it is flat and $w$ is its **normal**. $d=1$: a point $x=-\theta_0/\theta_1$; $d=2$: a line; general: a hyperplane splitting space into the half-spaces $\theta^\top x>0$ (class 1) and $<0$ (class 0). The further from the boundary, the closer $\sigma$ is to 0 or 1.
-:::
-
-:::figs
-d-lr-boundary|Linear and circular decision boundaries
-:::
-
-:::example Admissions (slide 13): $\theta=(-92,\ 92/95,\ 1)$
-:::steps
-Boundary line
-$$
-x^{(2)}=92-\tfrac{92}{95}x^{(1)}\qquad(\text{through }(0,92)\text{ and }(95,0))
-$$
-Applicant with scores $(60,40)$
-$$
-\theta^\top x=-92+\tfrac{92}{95}(60)+40=\tfrac{116}{19}\approx6.11>0\ \Longrightarrow\ \text{admit},\quad\sigma\approx0.998
-$$
-:::
-:::
-
-:::example Non-linear boundary (slides 14–15)
-Add squared features: $h_\theta(x)=\sigma\big(\theta_0+\theta_1x^{(1)}+\theta_2x^{(2)}+\theta_3(x^{(1)})^2+\theta_4(x^{(2)})^2\big)$, with $\theta=(-2.25,0,0,1,1)$:
-:::steps
-Boundary
-$$
-(x^{(1)})^2+(x^{(2)})^2=2.25\qquad(\text{a circle of radius }1.5)
-$$
-Test points
-$$
-(1,1):\ -2.25+2=-0.25<0\Rightarrow\text{class }0;\qquad(1,2):\ -2.25+5=2.75>0\Rightarrow\text{class }1
-$$
-:::
-:::
-
-:::example Circular boundary of radius $r$ (Fall 2025 final, Part II Q4)
-:::orig [Fall 2025 final, Part II · Problem 4 ↗](pdfs/past/Final-2025-Part2.pdf#page=5)
-You are asked to learn a circular decision boundary in $\mathbb R^2$ of radius $r>0$ centered at the origin. Consider the feature map $\phi(x)=\big(1,\ x_1,\ x_2,\ x_1^2,\ x_2^2\big)^\top$ and $h_\theta(x)=\sigma(\theta^\top\phi(x))$. Find a parameter vector $\theta$ for the decision boundary.
-:::
-The circle is $x_1^2+x_2^2-r^2=0$, so match coefficients with $\theta^\top\phi(x)$: $\theta=(-r^2,0,0,1,1)$. The model stays linear in $\theta$: the same trick as polynomial regression and kernel feature maps.
-:::
-
-:::remember ★ Remember
-Score $\theta^\top x$ (with $x_0=1$) → sigmoid → $P(y=1\mid x)$. $\sigma\in(0,1)$, $\sigma(0)=\tfrac12$, $\sigma(-z)=1-\sigma(z)$, $\sigma'=\sigma(1-\sigma)$, score = log-odds. Threshold 0.5 ⇔ $\theta^\top x>0$. Boundary $\theta^\top x=0$: a hyperplane with normal $(\theta_1..\theta_d)$; squared features give circles.
-:::
-
----
-
-## 10. Twenty MCQ traps from past papers
+## 9. Eighteen MCQ traps from past papers
 
 1. Maximising the margin = **minimising** $\lVert w\rVert$ and $\lVert w\rVert^2$ (both true).
 2. Support vectors lie **closest** to the hyperplane and **determine** it; the others can be removed without change.
@@ -2023,17 +3011,15 @@ Score $\theta^\top x$ (with $x_0=1$) → sigmoid → $P(y=1\mid x)$. $\sigma\in(
 11. $\operatorname{var}X=\mathbb E[X^2]-(\mathbb EX)^2$ = second **central** moment.
 12. Epistemic uncertainty = about the model (parameters, structure); aleatoric = irreducible noise in the data.
 13. Pairwise independence does not give mutual independence; the triple product alone does not give pairwise.
-14. Uncorrelated does not mean independent.
-15. A pdf value can exceed 1; a probability cannot.
-16. $\sigma(z)\in(0,1)$, differentiable, $\sigma(-z)=1-\sigma(z)$; not linear.
-17. Softmax outputs a distribution over classes by normalising exponentials; sigmoid is its two-class case.
-18. Singular values are non-negative and are not the eigenvalues of $A$ (unless $A$ is symmetric PSD).
-19. PCA needs centring; it is unsupervised and can discard the direction that separates the classes.
-20. SGD uses one sample, adds randomness and noise; it does not always converge faster.
+14. A pdf value can exceed 1; a probability cannot.
+15. Singular values are non-negative and are not the eigenvalues of $A$ (unless $A$ is symmetric PSD).
+16. PCA needs centring; it is unsupervised and can discard the direction that separates the classes.
+17. SGD uses one sample, adds randomness and noise; it does not always converge faster.
+18. Intersections of convex sets are convex; unions and differences need not be.
 
 ---
 
-## 11. Drill (mark yourself like a viva)
+## 10. Drill (mark yourself like a viva)
 
 :::check Fifteen questions, one line each
 1. Is $\begin{bmatrix}3&2\\2&1\end{bmatrix}$ positive definite? Reason?
@@ -2049,7 +3035,7 @@ Score $\theta^\top x$ (with $x_0=1$) → sigmoid → $P(y=1\mid x)$. $\sigma\in(
 11. $P(A)=0.3$, $P(B)=0.5$, independent: $P(A\cup B)$?
 12. $f(x)=cx$ on $[0,2]$. Find $c$ and $F(1)$.
 13. Exponential$(\lambda=2)$: $P(X>1)$?
-14. $\theta=(1,-2,1)$: class of $x=(1,1)$ and $P(y=1\mid x)$?
+14. $X$ has $\mathbb E[X]=2$, $\operatorname{var}X=3$: mean and variance of $5-2X$?
 15. Why does a kernel SVM never need $\phi(x)$ explicitly?
 :::
 
@@ -2067,6 +3053,6 @@ Score $\theta^\top x$ (with $x_0=1$) → sigmoid → $P(y=1\mid x)$. $\sigma\in(
 11. $0.3+0.5-0.3(0.5)=0.65$.
 12. $\int_0^2cx\,dx=2c=1\Rightarrow c=\tfrac12$; $F(1)=\int_0^1\tfrac x2dx=\tfrac14$.
 13. $e^{-2}\approx0.135$.
-14. $\theta^\top x=1-2+1=0$: on the boundary, $P=\sigma(0)=0.5$, class 0 under the rule "$>0.5$".
+14. Mean $5-2(2)=1$; variance $(-2)^2\cdot3=12$. A negative variance loses the mark.
 15. The dual problem and the decision rule use the data only through inner products $x_i^\top x_j$, which the kernel supplies as $K(x_i,x_j)=\phi(x_i)^\top\phi(x_j)$.
 :::

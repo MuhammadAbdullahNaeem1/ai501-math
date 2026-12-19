@@ -1,22 +1,23 @@
 # Past papers for the final — Fall 2025 final, and 2025 Quizzes 4 and 5
 
-Last year's final is the best guide to this year's: same instructor, same format (Part I select-all MCQs, Part II short written problems). Every question is shown **as it was set**, then solved. Each one carries a scope tag for **your** syllabus (Notes 07–13, logistic regression only to the decision boundary):
+Last year's final is the best guide to this year's: same instructor, same format (Part I MCQs, Part II problems). Every question is shown **as it was set**, then solved. Scope follows Dr. Zubair's announcement: Notes 07 onwards, **without** Notes 12 slides 116–120 and 131–136 and **without** the logistic regression notes.
 
-- **In scope** — practise it.
-- **Partly** — the maths is in scope but the framing goes past it.
-- **Not on the 2026 final** — 2025 covered MLE, MAP, naive Bayes and Bayesian inference; your notes stop before them. These are collected at the bottom, answered briefly, so they do not distract you.
+- **In scope** — practise it. Each of these also sits in its topic section of the [one-page final review](final-review.html).
+- **Not on the 2026 final** — logistic regression, softmax, MLE, MAP, naive Bayes and Bayesian inference. These are collected at the bottom, answered briefly, so they do not distract you.
+
+The 2024 and 2025 **mid** questions on SVD and PCA, 2025 HW2 and 2025 HW3 are solved in the final review, in [§2](final-review.html#past-papers-on-this-section-svd), [§3](final-review.html#past-papers-on-this-section-pca), [§4](final-review.html#past-papers-on-this-section-vector-calculus) and [§7](final-review.html#past-papers-on-this-section-svm).
 
 <div class="pdf-links">
 <a href="pdfs/past/Final-2025-Part1.pdf">Fall 2025 final Part I (PDF)</a>
 <a href="pdfs/past/Final-2025-Part2.pdf">Fall 2025 final Part II with solutions (PDF)</a>
 <a href="pdfs/past/Quiz-2025-4.pdf">2025 Quiz 4</a>
 <a href="pdfs/past/Quiz-2025-5.pdf">2025 Quiz 5</a>
-<a href="quiz9-prep.html#part-1-last-year-s-probability-quiz-2025-quiz-6-solved">2025 Quiz 6 (on the Quiz 9 page)</a>
-<a href="quiz8-prep.html#part-2-last-year-s-svm-homework-2025-hw3">2025 HW3 SVM (on the Quiz 8 page)</a>
+<a href="quiz9-prep.html#part-1-last-year-39-s-probability-quiz-2025-quiz-6-solved">2025 Quiz 6 (on the Quiz 9 page)</a>
+<a href="quiz8-prep.html#part-2-last-year-39-s-svm-homework-2025-hw3">2025 HW3 SVM (on the Quiz 8 page)</a>
 </div>
 
 :::exam What last year's paper tells you
-**Part I** (50 min, 75 points, 25 MCQs): *select ALL (up to three) correct; −1 for each wrong tick; never below 0.* So tick only what you can justify. **Part II** (60%, 9 problems, 30 points): one gradient/Hessian/convexity proof, one Bayes total-probability computation, one SVM by hand, one kernel feature map, one SGD computation, one logistic decision boundary, one "state the primal" question. Expect the same mix, with PCA/SVD and pdf/CDF/expectation added this year (Notes 07–08 and the tutorial emphasis).
+**Part I** (50 min, 75 points, 25 MCQs): *select ALL (up to three) correct; −1 for each wrong tick; never below 0.* So tick only what you can justify. **Part II** (60%, 9 problems, 30 points): one gradient/Hessian/convexity proof, one Bayes total-probability computation, one SVM by hand, one kernel feature map, one SGD computation, one logistic decision boundary (**out** this year), one "state the primal" question. Expect a similar mix, with PCA/SVD and pdf/CDF/mean/variance added, since Notes 07–08 are on your final.
 :::
 
 ## Part I — the in-scope MCQs, answered
@@ -56,24 +57,6 @@ Variance of a random variable can be written as: (a) $\operatorname{Var}(X)=\mat
 :::
 :::solution Answer: (a), (c)
 $\operatorname{var}X=\mathbb E[(X-m)^2]$ is the second central moment; expanding gives $\mathbb E[X^2]-m^2$. The first raw moment is the mean.
-:::
-:::
-
-:::question Q5 · Sigmoid (In scope, L13)
-:::orig Fall 2025 final, Part I, Q5
-The logistic (sigmoid) function $\sigma(z)$ satisfies: (a) $\sigma(z)\in(0,1)$ for all $z\in\mathbb R$ (b) It is differentiable everywhere (c) It is linear (d) $\sigma(z)=\sigma(-z)$
-:::
-:::solution Answer: (a), (b)
-$e^{-z}>0$ puts $\sigma$ strictly between 0 and 1; $\sigma'=\sigma(1-\sigma)$ exists everywhere. It is S-shaped (not linear), and $\sigma(-z)=1-\sigma(z)$, not $\sigma(z)$.
-:::
-:::
-
-:::question Q7 · Softmax versus sigmoid (Partly: softmax is in PSet 10 P13 and L12)
-:::orig Fall 2025 final, Part I, Q7
-Softmax function differs from sigmoid because it: (a) Outputs a probability distribution over classes (b) Is used for binary classification only (c) Normalizes exponentials across all classes (d) Is non-differentiable
-:::
-:::solution Answer: (a), (c)
-$\operatorname{softmax}(z)_k=e^{z_k}/\sum_je^{z_j}$: positive entries that sum to 1 over **all** classes. It is for $M\ge2$ classes (sigmoid is the two-class case) and is smooth.
 :::
 :::
 
@@ -198,10 +181,6 @@ $$
 $$
 (Strictly convex exactly when $A$ has independent columns.) Verified in SymPy for a general $2\times3$ $A$.
 :::
-
-### Problem 4 · A circular logistic boundary (2 marks, In scope)
-
-Worked in the [L13 notes](l13-notes.html#6-non-linear-decision-boundaries): $\theta=(-r^2,0,0,1,1)^\top$ makes $\theta^\top\phi(x)=x_1^2+x_2^2-r^2$, whose zero set is the circle of radius $r$.
 
 ### Problem 5 · Two factories (2 marks, In scope)
 
@@ -465,7 +444,33 @@ Infeasible when not separable; RBF is infinite-dimensional; classify by the sign
 
 ## Not on the 2026 final (answered briefly, for completeness)
 
-These test MLE, MAP, naive Bayes, Bayesian inference and the logistic loss: topics after the point where your syllabus stops. Skim the answers; do not spend revision time here.
+These test logistic regression, softmax, MLE, MAP, naive Bayes and Bayesian inference. Dr. Zubair excluded the logistic regression notes, and the rest is not in your slides. Do not spend revision time here.
+
+:::question Q5 · Sigmoid (logistic regression: excluded)
+:::orig Fall 2025 final, Part I, Q5
+The logistic (sigmoid) function $\sigma(z)$ satisfies: (a) $\sigma(z)\in(0,1)$ for all $z\in\mathbb R$ (b) It is differentiable everywhere (c) It is linear (d) $\sigma(z)=\sigma(-z)$
+:::
+:::solution Answer: (a), (b)
+$e^{-z}>0$ puts $\sigma$ strictly between 0 and 1; $\sigma'=\sigma(1-\sigma)$ exists everywhere. It is S-shaped (not linear), and $\sigma(-z)=1-\sigma(z)$, not $\sigma(z)$.
+:::
+:::
+
+:::question Q7 · Softmax versus sigmoid (softmax: excluded)
+:::orig Fall 2025 final, Part I, Q7
+Softmax function differs from sigmoid because it: (a) Outputs a probability distribution over classes (b) Is used for binary classification only (c) Normalizes exponentials across all classes (d) Is non-differentiable
+:::
+:::solution Answer: (a), (c)
+$\operatorname{softmax}(z)_k=e^{z_k}/\sum_je^{z_j}$: positive entries that sum to 1 over **all** classes. It is for $M\ge2$ classes (sigmoid is the two-class case) and is smooth.
+:::
+:::
+
+### Part II Problem 4 · A circular logistic boundary (2 marks, excluded)
+
+:::orig Fall 2025 final, Part II, Problem 4
+You are asked to learn a circular decision boundary in $\mathbb R^2$ of radius $r>0$ centered at the origin. Consider the feature map $\phi(x)=\big(1,\ x_1,\ x_2,\ x_1^2,\ x_2^2\big)^\top$ and $h_\theta(x)=\sigma(\theta^\top\phi(x))$. Find a parameter vector $\theta$ for the decision boundary.
+:::
+
+Worked in the [L13 notes](l13-notes.html#6-non-linear-decision-boundaries): $\theta=(-r^2,0,0,1,1)^\top$ makes $\theta^\top\phi(x)=x_1^2+x_2^2-r^2$, whose zero set is the circle of radius $r$.
 
 :::solution Part I Q6, Q9–Q13, Q15 — answers
 - **Q6** (cross-entropy for logistic regression): (a), (b), (d).

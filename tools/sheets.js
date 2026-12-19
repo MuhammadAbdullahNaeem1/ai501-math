@@ -1,4 +1,4 @@
-// Build the six A4 cheat-sheet sides (content/final/sheets.md) as HTML, then screenshot each
+// Build the eight A4 cheat-sheet sides (content/final/sheets.md) as HTML, then screenshot each
 // with headless Chrome into assets/sheets/final-sheet-N.png.
 //   node tools/sheets.js            (needs Chrome or Edge installed)
 // Each page shrinks its own font until the two columns fit on one A4 side.
@@ -59,7 +59,7 @@ p{margin:2px 0 4px}strong{color:#9a1b1b}
 .katex{font-size:1.03em}.katex-display{margin:2px 0;overflow:hidden}.katex-display>.katex{display:inline-block;width:max-content;white-space:nowrap}
 table{border-collapse:collapse;margin:3px 0;font-size:.95em}td,th{border:1px solid #bbb;padding:1px 7px}th{background:#eef2ff}
 .ft{position:absolute;left:30px;bottom:8px;font-size:12px;color:#888}
-</style></head><body><div class="page" id="pg"><div class="hd"><b>AI 501 Final · ${title}</b><span>Side ${num} of 6</span></div>
+</style></head><body><div class="page" id="pg"><div class="hd"><b>AI 501 Final · ${title}</b><span>Side ${num} of ${sides.length}</span></div>
 <div class="cols" id="cols">${body}</div></div>
 <script>
 (function(){var c=document.getElementById('cols'),fs=26;

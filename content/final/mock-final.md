@@ -1,8 +1,8 @@
 # Mock final — official format
 
-Same shape as the Fall 2025 final: **Part I** select-all MCQs (tick every correct option; each wrong tick costs a mark; a question never goes below zero) and **Part II** written problems. Weighted to this year's syllabus: SVD and PCA (Notes 07–08) and pdf/CDF/expectation (the tutorial emphasis) appear alongside the SVM, calculus and logistic-regression questions. Every numeric answer was checked in SymPy.
+Same shape as the Fall 2025 final: **Part I** select-all MCQs (tick every correct option; each wrong tick costs a mark; a question never goes below zero) and **Part II** written problems. It follows Dr. Zubair's announced scope: Notes 07 onwards, with no logistic regression and nothing from Notes 12 slides 116–120 or 131–136. Every numeric answer was checked in SymPy.
 
-Time yourself: **Part I 40 minutes, Part II 80 minutes.** Then open the solutions and mark strictly: in Part II the reason earns the mark, not the final number.
+The real exam runs 8:00 to 11:00 (3 hours). This mock is shorter: **Part I 40 minutes, Part II 80 minutes.** Use your four hand-written sheets and a calculator, as in the exam. Then open the solutions and mark strictly: in Part II the reason earns the mark, not the final number.
 
 ## Part I — MCQs (select all that apply)
 
@@ -83,27 +83,27 @@ For a continuous random variable with pdf $f$ and CDF $F$:
 
 :::question Q16
 Which are always true?
-(a) $\mathbb E[X+Y]=\mathbb E[X]+\mathbb E[Y]$ (b) $\operatorname{var}(X+Y)=\operatorname{var}X+\operatorname{var}Y$ (c) $\operatorname{var}(3X+2)=9\operatorname{var}X$ (d) $\mathbb E[X^2]\ge(\mathbb E[X])^2$
+(a) $\mathbb E[X+Y]=\mathbb E[X]+\mathbb E[Y]$ (b) $\operatorname{var}(X+5)=\operatorname{var}X+5$ (c) $\operatorname{var}(3X+2)=9\operatorname{var}X$ (d) $\mathbb E[X^2]\ge(\mathbb E[X])^2$
 :::
 
 :::question Q17
-If $X$ and $Y$ are independent:
-(a) $\operatorname{cov}(X,Y)=0$ (b) $\mathbb E[XY]=\mathbb E[X]\,\mathbb E[Y]$ (c) zero covariance would have implied independence anyway (d) $P(X\le a,\ Y\le b)=P(X\le a)P(Y\le b)$
+$A$ and $B$ are independent events with $0<P(A)<1$ and $0<P(B)<1$. Then:
+(a) $P(A\cap B)=P(A)P(B)$ (b) $P(A\mid B)=P(A)$ (c) $A$ and $B$ are disjoint (d) $A$ and $B^c$ are independent
 :::
 
 :::question Q18
-KL divergence $\mathrm{KL}(p\Vert q)$:
-(a) is non-negative (b) is symmetric in $p$ and $q$ (c) is zero iff $p=q$ (d) equals $H(p,q)-H(p)$
+For a joint pmf $p_{XY}(x,y)$:
+(a) $p_X(x)=\sum_yp_{XY}(x,y)$ (b) $p_{Y\mid X}(y\mid x)=p_{XY}(x,y)/p_X(x)$ (c) one cell with $p_{XY}(x,y)=p_X(x)p_Y(y)$ proves independence (d) all the entries sum to 1
 :::
 
 :::question Q19
-In logistic regression with $h_\theta(x)=\sigma(\theta^\top x)$:
-(a) $h_\theta(x)$ is the probability that $y=1$ given $x$ (b) the decision boundary for threshold 0.5 is $\theta^\top x=0$ (c) the boundary is curved whenever $d\ge2$ (d) $\theta^\top x$ is the log-odds
+$X\sim N(2,9)$. Then:
+(a) $(X-2)/9\sim N(0,1)$ (b) $P(X>2)=\tfrac12$ (c) $P(-1<X<5)\approx0.68$ (d) the pdf peaks at $x=2$
 :::
 
 :::question Q20
-Changing the logistic-regression threshold from 0.5 to 0.9:
-(a) rotates the boundary (b) shifts the boundary parallel to itself (c) the new boundary is $\theta^\top x=\ln9$ (d) classifies fewer points as class 1
+A hard-margin SVM is trained on separable data. Then:
+(a) removing a point that is not a support vector leaves the classifier unchanged (b) training is a convex QP (c) the margin width is $\lVert w\rVert$ (d) every training point satisfies $y_i(w^\top x_i+b)\ge1$
 :::
 
 :::solution Part I answers and reasons
@@ -122,11 +122,11 @@ Changing the logistic-regression threshold from 0.5 to 0.9:
 13. **(b), (c).** Larger $C$ narrows the margin and can overfit.
 14. **(a), (b).** Infinite-dimensional; large $\gamma$ makes the boundary wiggly.
 15. **(b), (c), (d).** A density can exceed 1.
-16. **(a), (c), (d).** (b) needs zero covariance. (d) is $\operatorname{var}X\ge0$.
-17. **(a), (b), (d).** Uncorrelated does not imply independent.
-18. **(a), (c), (d).**
-19. **(a), (b), (d).** The boundary is a hyperplane (flat) unless we add non-linear features.
-20. **(b), (c), (d).** $\sigma(z)>0.9\iff z>\ln\frac{0.9}{0.1}=\ln9\approx2.2$; a stricter rule labels fewer points as 1.
+16. **(a), (c), (d).** A shift does not change the spread, so (b) should read $\operatorname{var}(X+5)=\operatorname{var}X$. (d) is $\operatorname{var}X\ge0$.
+17. **(a), (b), (d).** Disjoint events with positive probabilities are dependent. For (d): $P(A\cap B^c)=P(A)-P(A)P(B)=P(A)P(B^c)$.
+18. **(a), (b), (d).** Independence needs **every** cell to factorise; one failing cell disproves it, one matching cell proves nothing.
+19. **(b), (c), (d).** Divide by $\sigma=3$, not by the variance 9. $(-1,5)$ is one standard deviation either side of the mean.
+20. **(a), (b), (d).** The width is $2/\lVert w\rVert$.
 :::
 
 ## Part II — written problems
@@ -347,28 +347,31 @@ $$
 Only 16% of positives are sick: the base rate dominates.
 :::
 
-:::question Problem 8 · Logistic decision boundary (4 marks)
-A logistic model has $\theta=(\theta_0,\theta_1,\theta_2)=(-6,2,1)$.
-(a) Write the decision boundary and sketch which side is class 1.
-(b) Give $P(y=1\mid x)$ for $x=(1,1)$ and $x=(3,2)$.
-(c) Write the boundary for threshold 0.8.
+:::question Problem 8 · Hard SVM by hand (4 marks)
+Class $+1$: $(3,3)$, $(4,3)$. Class $-1$: $(1,1)$, $(0,1)$.
+(a) Identify the support vectors and find $w$ and $b$ for the maximum-margin boundary $w^\top x+b=0$.
+(b) Give the margin width and check all four constraints.
+(c) A new point $(2,2)$ with label $-1$ is added. Is the data still separable? What happens to the margin?
 :::
 
 :::solution Solution and marking
 :::steps
-(a) Boundary [1]
+(a) The closest cross-class pair are the support vectors, and $w$ is parallel to their difference [1]
 $$
--6+2x_1+x_2=0\quad\Longleftrightarrow\quad x_2=6-2x_1
+x_+=(3,3),\quad x_-=(1,1),\qquad w=\alpha\begin{bmatrix}2\\2\end{bmatrix}
 $$
-Class 1 is the half-plane $2x_1+x_2>6$, the side the normal $(2,1)$ points into. [1]
-(b) Scores and probabilities [1]
+Subtract the two margin equations, then use $x_+$ for the bias [1]
 $$
-(1,1):\ \theta^\top x=-3,\ \sigma(-3)\approx0.047;\qquad(3,2):\ \theta^\top x=2,\ \sigma(2)\approx0.881
+w^\top(x_+-x_-)=8\alpha=2\ \Rightarrow\ w=\begin{bmatrix}1/2\\1/2\end{bmatrix},\qquad3+b=1\ \Rightarrow\ b=-2
 $$
-(c) $\sigma(z)>0.8\iff z>\ln\frac{0.8}{0.2}=\ln4$ [1]
+(b) Width, and scores of $(3,3),(4,3),(1,1),(0,1)$ [1]
 $$
-2x_1+x_2=6+\ln4\approx7.39
+\frac2{\lVert w\rVert}=2\sqrt2\approx2.83,\qquad w^\top x+b=1,\ 1.5,\ -1,\ -1.5\ \checkmark
+$$
+(c) The new point scores $2-2=0$, so $y\cdot0=0<1$: its constraint is violated and the boundary must move. The closest pair is now $(3,3)$ and $(2,2)$ [1]
+$$
+w=\begin{bmatrix}1\\1\end{bmatrix},\quad b=-5:\qquad x_1+x_2=5,\qquad\text{width }\frac2{\sqrt2}=\sqrt2
 $$
 :::
-A parallel shift: the normal $(2,1)$ is unchanged.
+Still separable, but one point halves the margin.
 :::
