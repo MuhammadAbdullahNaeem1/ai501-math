@@ -6,7 +6,7 @@ Four A4 sheets, both sides, covering the whole final: Notes 07 to 12, without lo
 - Every number was recomputed.
 - Matrices are written in one line: [a b; c d] means row 1 is (a b) and row 2 is (c d).
 
-[All 8 sides in one PDF](assets/cheat/All-4-Sheets.pdf)
+[All 8 sides in one PDF](assets/cheat/All-4-Sheets.pdf) (Sheet 3 in the PDF is the new version: formulas on the front, questions on the back)
 
 ## All formulas on one side, with SVD and PCA in steps
 
