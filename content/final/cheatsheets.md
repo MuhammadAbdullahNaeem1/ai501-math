@@ -8,6 +8,19 @@ Four A4 sheets, both sides, covering the whole final: Notes 07 to 12, without lo
 
 [All 8 sides in one PDF](assets/cheat/All-4-Sheets.pdf)
 
+## All formulas on one side, with SVD and PCA in steps
+
+Every formula for the final, then numbered steps for SVD and PCA with small numbers.
+
+**Where it goes:** use it as the **front of Sheet 3**, and copy the "questions only" side below as the **back of Sheet 3**. Those two replace the Sheet 3 front and back further down. Already copied Sheet 3? Then write blocks A to G in the empty space at the end of your other sides.
+
+<div class="sheet-imgs">
+<a class="zoom" href="assets/cheat/All-Formulas-one-side.png"><img src="assets/cheat/All-Formulas-one-side.png" alt="All formulas on one side, with SVD and PCA in steps"></a>
+<a class="zoom" href="assets/cheat/Sheet3-Questions-only-one-side.png"><img src="assets/cheat/Sheet3-Questions-only-one-side.png" alt="Sheet 3 questions only, on one side"></a>
+</div>
+
+Full size: [all formulas](assets/cheat/All-Formulas-one-side.png) · [Sheet 3 questions only](assets/cheat/Sheet3-Questions-only-one-side.png)
+
 ## Sheet 1 · Support vector machines (Notes 11)
 
 <div class="sheet-imgs">
