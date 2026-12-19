@@ -66,7 +66,13 @@ d-prob-tree|Q1 as a tree
 
 :::question 2025 Quiz 6 · Question 1 (4 marks)
 :::orig [2025 Quiz 6 ↗](pdfs/past/Quiz-2025-6.pdf#page=1)
-Three companies make IoT vending machines. A makes 80% of them with a defect rate of 4%; B makes 15% with 6%; C makes 5% with 9%. An AI model flags a randomly chosen machine as defective. What is the probability that it came from company A?
+To ensure reliable IoT-enabled vending machines in Pakistan, manufacturers monitor machine defects through AI-based anomaly detection systems. Suppose three companies A, B, and C produce vending machines, and their market shares and defect rates are as follows:
+
+- Company A: Produces 80% of all vending machines and has a defect rate of 4%.
+- Company B: Produces 15% of all vending machines and has a defect rate of 6%.
+- Company C: Produces 5% of all vending machines and has a defect rate of 9%.
+
+An AI model has flagged a randomly selected vending machine as defective. We aim to determine the probability that this defective machine came from Company A
 :::
 :::steps
 Joint probability of each path that ends in "defective"
@@ -87,7 +93,9 @@ Although A's machines are the most reliable, A makes so many of them that a defe
 
 :::question 2025 Quiz 6 · Question 2 (6 marks)
 :::orig [2025 Quiz 6 ↗](pdfs/past/Quiz-2025-6.pdf#page=1)
-A clean sample $x_0\in\mathbb R$ is quantised with step $\Delta>0$; the observed value is $Y=x_0+U$ with quantisation error $U\sim\text{Unif}\big[-\tfrac\Delta2,\tfrac\Delta2\big]$. For fixed $x_0$ and $\Delta$, find the mean and variance of $Y$, and its pdf.
+In digital audio and image processing, a continuous-valued signal is often quantized to a finite set of levels. A common model for quantization error is uniform noise.
+Let a single clean sample (e.g., a pixel or audio sample) be denoted by $x_0\in\mathbb{R}$. After uniform quantization with step size $\Delta>0$, we model the observed (noisy) value as $Y=x_0+U$, where $U$ represents the quantization error and follows a uniform distribution given by $U\sim\text{Unif}\big[-\tfrac\Delta2,\tfrac\Delta2\big]$.
+For fixed $x_0$ and $\Delta$, view $Y$ as a random variable over the noise $U$. Find the mean and variance of $Y$. What is the pdf of $Y$?
 :::
 :::figs
 d-prob-quant|Shifting a uniform keeps its shape and width

@@ -350,7 +350,9 @@ $$
 ### Problem 6 — a convex quadratic and its minimum
 
 :::orig [PSet 8 · Problem 6 ↗](pdfs/psets/PSet-08.pdf#page=1)
-Let $f(x)=\tfrac12x^\top Qx+c^\top x$ with $Q=\begin{pmatrix}2&1\\1&4\end{pmatrix}$ and $c=\begin{pmatrix}5\\3\end{pmatrix}$. (a) Compute the Hessian of $f$ and its eigenvalues. Is $f$ convex? (b) Find the minimiser $x^\ast$.
+Let $f(x)=\tfrac12x^\top Qx+c^\top x$ with $Q=\begin{pmatrix}2&1\\1&4\end{pmatrix}$, $c=\begin{pmatrix}5\\3\end{pmatrix}$.
+(a) Compute the Hessian of $f$ and its eigenvalues. Is $f$ convex?
+(b) Find the minimizer $x^*$.
 :::
 
 **The idea.** For a quadratic, the Hessian is the constant matrix $Q$. If $Q$ is positive definite, $f$ is a bowl (strictly convex), and its single lowest point is where the gradient is zero.
@@ -394,7 +396,11 @@ $$
 ### Problem 7 — which operations keep convexity
 
 :::orig [PSet 8 · Problem 7 ↗](pdfs/psets/PSet-08.pdf#page=1)
-For each statement, decide whether it is true for convex functions $f,g:\mathbb{R}\to\mathbb{R}$. Prove it or give a counterexample. (a) The sum $f+g$ is convex. (b) The difference $f-g$ is convex. (c) The product $fg$ is convex. (d) The maximum $\max\{f,g\}$ is convex.
+For each statement, decide whether it is true for convex functions $f,g:\mathbb{R}\to\mathbb{R}$. Prove it or give a counterexample.
+(a) The sum $f+g$ is convex.
+(b) The difference $f-g$ is convex.
+(c) The product $fg$ is convex.
+(d) The maximum $\max\{f,g\}$ is convex.
 :::
 
 Write $m=\theta x+(1-\theta)y$ for the mixed point, with $0\le\theta\le1$.
@@ -460,7 +466,10 @@ $$
 ### Problem 8 — regularised least squares
 
 :::orig [PSet 8 · Problem 8 ↗](pdfs/psets/PSet-08.pdf#page=2)
-Let $X\in\mathbb{R}^{N\times D}$, $y\in\mathbb{R}^N$ and $\lambda>0$. Define $\mathcal L(\theta)=\tfrac1N\|y-X\theta\|^2+\lambda\|\theta\|^2$. (a) Compute $\nabla\mathcal L(\theta)$. (b) Show that $\mathcal L$ is convex. (c) Write the gradient descent update for $\mathcal L$, and give the closed-form minimiser.
+Let $X\in\mathbb{R}^{N\times D}$, $y\in\mathbb{R}^N$, and $\lambda>0$. Define the regularized least-squares loss $\mathcal L(\theta)=\tfrac1N\|y-X\theta\|^2+\lambda\|\theta\|^2$.
+(a) Compute $\nabla\mathcal L(\theta)$.
+(b) Show that $\mathcal L$ is convex.
+(c) Write the gradient descent update for $\mathcal L$, and give the closed-form minimizer.
 :::
 
 **(a) The gradient.** Expand the squared norm, then use the standard gradients $\nabla(\theta^\top P\theta)=2P\theta$ and $\nabla(a^\top\theta)=a$.
@@ -519,7 +528,9 @@ This is ridge regression with penalty $N\lambda$ (the $\tfrac1N$ in front of the
 ### Problem 9 — SGD, cost per update, and when gradient descent converges
 
 :::orig [PSet 8 · Problem 9 ↗](pdfs/psets/PSet-08.pdf#page=2)
-(a) For a loss $\mathcal L(\theta)=\sum_{n=1}^N\mathcal L_n(\theta)$, write the stochastic gradient descent update with mini-batch size one. (b) For a dataset of $N$ points in $D$ dimensions, compare the cost per update of batch gradient descent and of stochastic gradient descent. (c) For the quadratic in Problem 6, gradient descent is $x_{k+1}=x_k-\gamma(Qx_k+c)$. Compute $x_1$ starting from $x_0=\mathbf 0$ with $\gamma=0.1$. For which values of $\gamma$ does the iteration converge?
+(a) For a loss $\mathcal L(\theta)=\sum_{n=1}^N\mathcal L_n(\theta)$, write the stochastic gradient descent update with mini-batch size one.
+(b) For a dataset of $N$ points in $D$ dimensions, compare the cost per update of batch gradient descent and of stochastic gradient descent.
+(c) For the quadratic in Problem 6, gradient descent is $x_{k+1}=x_k-\gamma(Qx_k+c)$. Compute $x_1$ starting from $x_0=0$ with $\gamma=0.1$. For which values of $\gamma$ does the iteration converge?
 :::
 
 :::steps

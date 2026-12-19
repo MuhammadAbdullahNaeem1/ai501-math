@@ -69,7 +69,10 @@ In a full house the triple rank and the pair rank play **different roles** ($13\
 ## P2 · The radar (Bayes)
 
 :::orig Problem Set 10, Problem 2
-An aircraft is present in an area with probability 0.05. If it is present, the radar detects it with probability 0.99. If it is not present, the radar raises a false alarm with probability 0.10. (a) Find the probability of a false alarm (no aircraft, but a detection) and of a missed detection (aircraft present, but no detection). (b) Find the probability that the radar registers a detection. (c) Given that the radar registers a detection, find the probability that an aircraft is actually present.
+An aircraft is present in an area with probability 0.05. If it is present, the radar detects it with probability 0.99. If it is not present, the radar raises a false alarm with probability 0.10.
+(a) Find the probability of a false alarm (no aircraft, but a detection) and of a missed detection (aircraft present, but no detection).
+(b) Find the probability that the radar registers a detection.
+(c) Given that the radar registers a detection, find the probability that an aircraft is actually present.
 :::
 
 Let $A$ = aircraft present, $B$ = detection: $P(A)=0.05$, $P(B\mid A)=0.99$, $P(B\mid A^c)=0.10$.
@@ -94,7 +97,9 @@ About two thirds of detections are false alarms: aircraft are rare, so the many 
 ## P3 · Prior, likelihood, evidence, posterior
 
 :::orig Problem Set 10, Problem 3
-A drawer contains 2 type-A coins ($P(\text{heads})=0.5$), 2 type-B coins ($P(\text{heads})=0.6$) and 1 type-C coin ($P(\text{heads})=0.9$). You pick a coin at random, toss it once, and get heads. (a) Identify the prior, the likelihood and the evidence in this problem. (b) Find the posterior probability of each coin type.
+A drawer contains 2 type-A coins ($P(\text{heads})=0.5$), 2 type-B coins ($P(\text{heads})=0.6$) and 1 type-C coin ($P(\text{heads})=0.9$). You pick a coin at random, toss it once, and get heads.
+(a) Identify the prior, the likelihood and the evidence in this problem.
+(b) Find the posterior probability of each coin type.
 :::
 
 :::steps
@@ -124,7 +129,9 @@ Heads moves belief away from the fair coin toward the heads-biased ones. The evi
 ## P4 · Pairwise versus mutual independence
 
 :::orig Problem Set 10, Problem 4
-Two fair dice are thrown. (a) Let $A$ = {the sum is 7}, $B$ = {die 1 shows 3} and $C$ = {die 2 shows 4}. Are $A,B,C$ pairwise independent? Are they mutually independent? (b) Let $A$ = {die 1 shows 1, 2 or 3}, $B$ = {die 1 shows 3, 4 or 5} and $C$ = {the sum is 9}. Check whether $P(A\cap B\cap C)=P(A)P(B)P(C)$, and whether the three pairwise conditions hold.
+Two fair dice are thrown.
+(a) Let $A$ = {the sum is 7}, $B$ = {die 1 shows 3} and $C$ = {die 2 shows 4}. Are $A,B,C$ pairwise independent? Are they mutually independent?
+(b) Let $A$ = {die 1 shows 1, 2 or 3}, $B$ = {die 1 shows 3, 4 or 5} and $C$ = {the sum is 9}. Check whether $P(A\cap B\cap C)=P(A)P(B)P(C)$, and whether the three pairwise conditions hold.
 :::
 
 All 36 outcomes $(i,j)$ are equally likely.
@@ -159,7 +166,10 @@ Neither condition implies the other. **Mutual** independence = the product rule 
 ## P5 · The hidden coin
 
 :::orig Problem Set 10, Problem 5
-Coin A lands heads with probability 0.9 and coin B with probability 0.1. You pick one of the coins, each with probability 1/2, and toss it repeatedly. Given which coin was picked, the tosses are independent. Let $H_k$ be the event that toss $k$ is heads. (a) Find $P(H_1)$. (b) Find $P(H_1\cap H_2)$. Are $H_1$ and $H_2$ independent? (c) Find $P(H_{11}\mid H_1\cap\cdots\cap H_{10})$.
+Coin A lands heads with probability 0.9 and coin B with probability 0.1. You pick one of the coins, each with probability 1/2, and toss it repeatedly. Given which coin was picked, the tosses are independent. Let $H_k$ be the event that toss $k$ is heads.
+(a) Find $P(H_1)$.
+(b) Find $P(H_1\cap H_2)$. Are $H_1$ and $H_2$ independent?
+(c) Find $P(H_{11}\mid H_1\cap\cdots\cap H_{10})$.
 :::
 
 :::steps
@@ -182,7 +192,10 @@ The tosses are **conditionally** independent given the coin, but **dependent** u
 ## P6 · Binomial and Poisson (modems)
 
 :::orig Problem Set 10, Problem 6
-An internet service provider has 50 modems serving 1000 customers. At any given time, each customer needs a connection with probability 0.01, independently of the others. Let $X$ be the number of customers needing a connection. (a) Give the pmf of $X$. (b) Approximate the pmf of $X$ by a Poisson pmf, and compare the two at $k=10$. (c) Write exact and approximate expressions for $P(X>50)$, the probability that some customers are blocked, and estimate its size.
+An internet service provider has 50 modems serving 1000 customers. At any given time, each customer needs a connection with probability 0.01, independently of the others. Let $X$ be the number of customers needing a connection.
+(a) Give the pmf of $X$.
+(b) Approximate the pmf of $X$ by a Poisson pmf, and compare the two at $k=10$.
+(c) Write exact and approximate expressions for $P(X>50)$, the probability that some customers are blocked, and estimate its size.
 :::
 
 :::steps
@@ -205,7 +218,15 @@ With 10 customers on average, 50 modems are effectively never exceeded.
 ## P7 · A joint pmf table, start to finish
 
 :::orig Problem Set 10, Problem 7
-Random variables $X$ and $Y$ have joint pmf $p_{X,Y}(x,y)=c\,(x^2+y^2)$ for $x\in\{1,2,4\}$, $y\in\{1,3\}$, and $0$ otherwise. (a) Find $c$. (b) Find $P(Y<X)$, $P(Y>X)$ and $P(Y=X)$. (c) Find the marginal pmfs $p_X$ and $p_Y$. Are $X$ and $Y$ independent? (d) Find the conditional pmf $p_{Y\mid X}(\cdot\mid4)$, and the conditional expectation $\mathbb E[Y\mid X=x]$ for each $x$. (e) Find $\mathbb E[X]$ and $\mathbb E[Y]$, and verify the law of total expectation $\mathbb E\big[\mathbb E[Y\mid X]\big]=\mathbb E[Y]$. (f) Find $\mathbb E[XY]$, $\operatorname{var}(X)$, $\operatorname{var}(Y)$, $\operatorname{cov}(X,Y)$ and $\operatorname{var}(X+Y)$.
+Random variables $X$ and $Y$ have joint pmf
+$$p_{X,Y}(x,y)=c\,(x^2+y^2),\qquad x\in\{1,2,4\},\ y\in\{1,3\},$$
+and $p_{X,Y}(x,y)=0$ otherwise.
+(a) Find $c$.
+(b) Find $P(Y<X)$, $P(Y>X)$ and $P(Y=X)$.
+(c) Find the marginal pmfs $p_X$ and $p_Y$. Are $X$ and $Y$ independent?
+(d) Find the conditional pmf $p_{Y\mid X}(\cdot\mid4)$, and the conditional expectation $\mathbb E[Y\mid X=x]$ for each $x$.
+(e) Find $\mathbb E[X]$ and $\mathbb E[Y]$, and verify the law of total expectation $\mathbb E\big[\mathbb E[Y\mid X]\big]=\mathbb E[Y]$.
+(f) Find $\mathbb E[XY]$, $\operatorname{var}(X)$, $\operatorname{var}(Y)$, $\operatorname{cov}(X,Y)$ and $\operatorname{var}(X+Y)$.
 :::
 
 **(a)** Tabulate $x^2+y^2$; the pmf must sum to 1.
@@ -292,7 +313,12 @@ $$
 ## P9 · pdf, CDF, mean and variance (the tutorial's core skill)
 
 :::orig Problem Set 10, Problem 9
-A continuous random variable $X$ has pdf $f(x)=C(4x-2x^2)$ for $0<x<2$, and $0$ otherwise. (a) Find $C$. (b) Find $P(X>1)$. (c) Find the CDF $F(x)$ for all $x$. (d) Find $\mathbb E[X]$ and $\operatorname{var}(X)$.
+A continuous random variable $X$ has pdf
+$$f(x)=\begin{cases}C(4x-2x^2),&0<x<2,\\0,&\text{otherwise.}\end{cases}$$
+(a) Find $C$.
+(b) Find $P(X>1)$.
+(c) Find the CDF $F(x)$ for all $x$.
+(d) Find $\mathbb E[X]$ and $\operatorname{var}(X)$.
 :::
 
 :::figs
@@ -332,7 +358,10 @@ Checks: $F(2)=3-2=1$, $F(1)=\tfrac12$ (matches (b)), $F'(x)=\tfrac32x-\tfrac34x^
 ## P10 · The Gaussian by standardising
 
 :::orig Problem Set 10, Problem 10
-Let $X\sim N(3,9)$, a Gaussian random variable with mean 3 and variance 9. Find: (a) $P(2<X<5)$; (b) $P(X>0)$; (c) $P(|X-3|>6)$. Let $\Phi$ denote the CDF of the standard normal distribution $N(0,1)$. You may use $\Phi(1/3)=0.6293$, $\Phi(2/3)=0.7486$, $\Phi(1)=0.8413$ and $\Phi(2)=0.9772$.
+Let $X\sim N(3,9)$, a Gaussian random variable with mean 3 and variance 9. Find:
+(a) $P(2<X<5)$;
+(b) $P(X>0)$;
+(c) $P(|X-3|>6)$. Let $\Phi$ denote the CDF of the standard normal distribution $N(0,1)$. You may use $\Phi(1/3)=0.6293$, $\Phi(2/3)=0.7486$, $\Phi(1)=0.8413$ and $\Phi(2)=0.9772$.
 :::
 
 :::steps
@@ -359,7 +388,10 @@ $$
 ## P11 · The Laplace density
 
 :::orig Problem Set 10, Problem 11
-Let $X$ have pdf $f(x)=\frac\lambda2e^{-\lambda|x|}$ for $x\in\mathbb R$, where $\lambda>0$. (a) Verify that $f$ is a valid pdf. (b) Find $\mathbb E[X]$ and $\operatorname{var}(X)$. You may use $\int_0^\infty x^ne^{-\lambda x}\,dx=n!/\lambda^{n+1}$. (c) Find $P(|X|>t)$ for $t>0$.
+Let $X$ have pdf $f(x)=\frac\lambda2e^{-\lambda|x|}$ for $x\in\mathbb R$, where $\lambda>0$.
+(a) Verify that $f$ is a valid pdf.
+(b) Find $\mathbb E[X]$ and $\operatorname{var}(X)$. You may use $\int_0^\infty x^ne^{-\lambda x}\,dx=n!/\lambda^{n+1}$.
+(c) Find $P(|X|>t)$ for $t>0$.
 :::
 
 :::steps
@@ -386,7 +418,8 @@ Tails decay like $e^{-\lambda|x|}$, slower than the Gaussian's $e^{-x^2/2}$: hea
 ## P12 · Entropy and KL divergence
 
 :::orig Problem Set 10, Problem 12
-(a) A fair coin is flipped until the first head appears. Let $X$ be the number of flips required. Find the entropy $H(X)$ in bits. You may use $\sum_{n=0}^\infty nr^n=r/(1-r)^2$ for $|r|<1$. (b) On $\{0,1\}$, let $p=(1/2,1/2)$ and $q=(3/4,1/4)$. Compute $D(p\Vert q)$ and $D(q\Vert p)$ in bits, and comment on the result.
+(a) A fair coin is flipped until the first head appears. Let $X$ be the number of flips required. Find the entropy $H(X)$ in bits. You may use $\sum_{n=0}^\infty nr^n=r/(1-r)^2$ for $|r|<1$.
+(b) On $\{0,1\}$, let $p=(1/2,1/2)$ and $q=(3/4,1/4)$. Compute $D(p\Vert q)$ and $D(q\Vert p)$ in bits, and comment on the result.
 :::
 
 :::steps
@@ -412,7 +445,11 @@ Both are positive (Jensen) and they **differ**: KL is not symmetric, so it is no
 ## P13 · Softmax, cross-entropy, and "expectation with respect to which distribution?"
 
 :::orig Problem Set 10, Problem 13
-A classifier turns a score vector $z$ into class probabilities with $\operatorname{softmax}(z)_k=e^{z_k}/\sum_je^{z_j}$. (a) Compute $\operatorname{softmax}([7,7,7,7])$ and explain the result. (b) Compute $\operatorname{softmax}([1,3,0])$ to three decimal places. (c) For the output in (b), find the cross-entropy loss $-\ln q(\text{true class})$ when the true class is class 1, and when it is class 2. (d) Let $K\in\{1,2,3\}$ be the class index. Compute $\mathbb E[K]$ with respect to the softmax distribution from (b), and with respect to the uniform distribution on $\{1,2,3\}$.
+A classifier turns a score vector $z$ into class probabilities with $\operatorname{softmax}(z)_k=e^{z_k}/\sum_je^{z_j}$.
+(a) Compute $\operatorname{softmax}([7,7,7,7])$ and explain the result.
+(b) Compute $\operatorname{softmax}([1,3,0])$ to three decimal places.
+(c) For the output in (b), find the cross-entropy loss $-\ln q(\text{true class})$ when the true class is class 1, and when it is class 2.
+(d) Let $K\in\{1,2,3\}$ be the class index. Compute $\mathbb E[K]$ with respect to the softmax distribution from (b), and with respect to the uniform distribution on $\{1,2,3\}$.
 :::
 
 :::steps

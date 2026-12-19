@@ -116,7 +116,9 @@ The signs go $+,+,-,-,+,+,\dots$ because $\sin$ contributes the odd powers and $
 ## P5 · Gradient, Hessian and quadratic Taylor in two variables
 
 :::orig Problem Set 8, Problem 5
-Let $f(x,y)=x^2+2xy+y^3$. (a) Compute $\nabla f$ and the Hessian $H$ at the point $(1,2)$. (b) Write the Taylor expansion of $f$ at $(1,2)$ through the quadratic terms.
+Let $f(x,y)=x^2+2xy+y^3$.
+(a) Compute $\nabla f$ and the Hessian $H$ at the point $(1,2)$.
+(b) Write the Taylor expansion of $f$ at $(1,2)$ through the quadratic terms.
 :::
 
 :::steps
@@ -148,10 +150,24 @@ No: $\nabla f\neq0$, so it is not a critical point. $H(1,2)$ has $\det=24-4=20>0
 
 ## Recap of P6–P9 (full working on the Quiz 7 page)
 
+:::orig [PSet 8 · Problem 6 ↗](pdfs/psets/PSet-08.pdf#page=1)
+Let $f(x)=\tfrac12x^\top Qx+c^\top x$ with $Q=\begin{pmatrix}2&1\\1&4\end{pmatrix}$, $c=\begin{pmatrix}5\\3\end{pmatrix}$.
+(a) Compute the Hessian of $f$ and its eigenvalues. Is $f$ convex?
+(b) Find the minimizer $x^*$.
+:::
+
 :::result P6 · quadratic $f=\tfrac12x^\top Qx+c^\top x$, $Q=\begin{bmatrix}2&1\\1&4\end{bmatrix}$, $c=\begin{bmatrix}5\\3\end{bmatrix}$
 $$
 \nabla^2f=Q,\quad\lambda=3\pm\sqrt2>0\ (\text{convex}),\qquad x^*=-Q^{-1}c=\begin{bmatrix}-17/7\\-1/7\end{bmatrix}
 $$
+:::
+
+:::orig [PSet 8 · Problem 7 ↗](pdfs/psets/PSet-08.pdf#page=1)
+For each statement, decide whether it is true for convex functions $f,g:\mathbb{R}\to\mathbb{R}$. Prove it or give a counterexample.
+(a) The sum $f+g$ is convex.
+(b) The difference $f-g$ is convex.
+(c) The product $fg$ is convex.
+(d) The maximum $\max\{f,g\}$ is convex.
 :::
 
 :::result P7 · operations on convex $f,g$
@@ -161,10 +177,23 @@ $$
 - $\max\{f,g\}$: convex ✓ (each chord lies above both graphs, so above their maximum).
 :::
 
+:::orig [PSet 8 · Problem 8 ↗](pdfs/psets/PSet-08.pdf#page=2)
+Let $X\in\mathbb{R}^{N\times D}$, $y\in\mathbb{R}^N$, and $\lambda>0$. Define the regularized least-squares loss $\mathcal L(\theta)=\tfrac1N\|y-X\theta\|^2+\lambda\|\theta\|^2$.
+(a) Compute $\nabla\mathcal L(\theta)$.
+(b) Show that $\mathcal L$ is convex.
+(c) Write the gradient descent update for $\mathcal L$, and give the closed-form minimizer.
+:::
+
 :::result P8 · ridge regression $L(\theta)=\tfrac1N\lVert y-X\theta\rVert^2+\lambda\lVert\theta\rVert^2$
 $$
 \nabla L=\tfrac2NX^\top(X\theta-y)+2\lambda\theta,\qquad\nabla^2L=\tfrac2NX^\top X+2\lambda I\succ0,\qquad\theta^*=\big(X^\top X+N\lambda I\big)^{-1}X^\top y
 $$
+:::
+
+:::orig [PSet 8 · Problem 9 ↗](pdfs/psets/PSet-08.pdf#page=2)
+(a) For a loss $\mathcal L(\theta)=\sum_{n=1}^N\mathcal L_n(\theta)$, write the stochastic gradient descent update with mini-batch size one.
+(b) For a dataset of $N$ points in $D$ dimensions, compare the cost per update of batch gradient descent and of stochastic gradient descent.
+(c) For the quadratic in Problem 6, gradient descent is $x_{k+1}=x_k-\gamma(Qx_k+c)$. Compute $x_1$ starting from $x_0=0$ with $\gamma=0.1$. For which values of $\gamma$ does the iteration converge?
 :::
 
 :::result P9 · SGD and step size

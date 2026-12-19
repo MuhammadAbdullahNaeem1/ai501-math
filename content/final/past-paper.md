@@ -169,7 +169,9 @@ The Hessian is $P$ (taking $P$ symmetric); convex iff $P\succeq0$. The linear an
 ### Problem 1 · Gradient, Hessian, convexity (5 marks, In scope)
 
 :::orig Fall 2025 final, Part II, Problem 1 (5 pts)
-Let $f(x)=\lVert Ax\rVert_2^2$, where $A\in\mathbb R^{m\times n}$ and $x\in\mathbb R^n$. (a) Compute $\nabla f(x)$ and the Hessian of the function. (b) Using the result in part (a), determine whether the function is convex or not.
+Let $f(x)=\lVert Ax\rVert_2^2$, where $A\in\mathbb R^{m\times n}$ and $x\in\mathbb R^n$.
+(a) Compute $\nabla f(x)$ and the Hessian of the function.
+(b) Using the result in part (a), determine whether the function is convex or not.
 :::
 
 :::steps
@@ -204,7 +206,9 @@ Worked in the [L13 notes](l13-notes.html#6-non-linear-decision-boundaries): $\th
 ### Problem 5 · Two factories (2 marks, In scope)
 
 :::orig Fall 2025 final, Part II, Problem 5 (2 pts)
-Two factories A and B supply components. 55% come from A and 45% from B. A component works beyond a specified lifetime with probability $P(H\mid A)=0.97$ if made by A and $P(H\mid B)=0.92$ if made by B, where $H$ is the event "works beyond the lifetime". (a) Compute $P(H)$. (b) Compute $P(A\mid H)$.
+Two factories A and B supply components. 55% come from A and 45% from B. A component works beyond a specified lifetime with probability $P(H\mid A)=0.97$ if made by A and $P(H\mid B)=0.92$ if made by B, where $H$ is the event "works beyond the lifetime".
+(a) Compute $P(H)$.
+(b) Compute $P(A\mid H)$.
 :::
 
 :::steps
@@ -243,7 +247,9 @@ $$
 ### Problem 7 · Hard SVM by hand (4 marks, In scope)
 
 :::orig Fall 2025 final, Part II, Problem 7 (4 pts)
-Consider the following 2D dataset with two classes where each point is labeled either $+1$ or $-1$: Class $-1$: $(1,1),(2,2),(2,4),(1,3)$. Class $+1$: $(4,6),(6,7),(7,6)$. (a) Plot the dataset on the $x_1$–$x_2$ plane (using different marking symbols) for the two classes. Using the plot and the geometric interpretation of maximum-margin separation, identify the support vectors (the closest points to the separating hyperplane from each class). (b) Find the weight vector $w$ and bias parameter $\theta$ for the decision boundary $w^\top x-\theta=0$ that maximizes the classification margin. Also compute the classification margin.
+Consider the following 2D dataset with two classes where each point is labeled either $+1$ or $-1$: Class $-1$: $(1,1),(2,2),(2,4),(1,3)$. Class $+1$: $(4,6),(6,7),(7,6)$.
+(a) Plot the dataset on the $x_1$–$x_2$ plane (using different marking symbols) for the two classes. Using the plot and the geometric interpretation of maximum-margin separation, identify the support vectors (the closest points to the separating hyperplane from each class).
+(b) Find the weight vector $w$ and bias parameter $\theta$ for the decision boundary $w^\top x-\theta=0$ that maximizes the classification margin. Also compute the classification margin.
 :::
 
 :::figs
@@ -284,7 +290,9 @@ The KKT conditions hold with multipliers $\alpha_+=\alpha_-=\tfrac14$ on the two
 ### Problem 8 · Polynomial kernel feature map (2 marks, In scope)
 
 :::orig Fall 2025 final, Part II, Problem 8 (2 pts)
-Let $x=[x_1,x_2]^\top\in\mathbb R^2$ and consider the polynomial kernel $k(x,z)=(x^\top z+1)^2$. (a) Construct an explicit feature map $\phi:\mathbb R^2\to\mathbb R^6$ such that $k(x,z)=\phi(x)^\top\phi(z)$. (b) State the dimension of the corresponding feature space for $(x^\top z+1)^p$ in $\mathbb R^2$ (general $p$).
+Let $x=[x_1,x_2]^\top\in\mathbb R^2$ and consider the polynomial kernel $k(x,z)=(x^\top z+1)^2$.
+(a) Construct an explicit feature map $\phi:\mathbb R^2\to\mathbb R^6$ such that $k(x,z)=\phi(x)^\top\phi(z)$.
+(b) State the dimension of the corresponding feature space for $(x^\top z+1)^p$ in $\mathbb R^2$ (general $p$).
 :::
 
 :::steps
@@ -332,7 +340,9 @@ Notice update 2 leaves the first weight alone: $x_2$ has a 0 in that feature, so
 ## 2025 Quiz 4 — gradient, Hessian, GD, convexity (In scope)
 
 :::orig 2025 Quiz 4, Question 1 (3 marks)
-Consider the bivariate function $f(x,y)=2x^2+3xy+y^2$. (a) Find the gradient of the function, $\nabla f(x,y)$. [1 mark] (b) Find the Hessian matrix of the function, $H_f(x,y)$. [2 marks]
+Consider the bivariate function $f(x,y)=2x^2+3xy+y^2$.
+(a) Find the gradient of the function, $\nabla f(x,y)$. [1 mark]
+(b) Find the Hessian matrix of the function, $H_f(x,y)$. [2 marks]
 :::
 
 :::steps
@@ -351,7 +361,9 @@ $\det H=8-9=-1<0$, so $H$ is **indefinite** (eigenvalues $3\pm\sqrt{10}$): $f$ i
 :::
 
 :::orig 2025 Quiz 4, Question 2 (5 marks)
-(a) [1 mark] Write down the update rule for a single parameter $\theta_j$ in a linear regression model. (b) [4 marks] Consider a single data point $(x_1,y_1)=((2),5)$ for a model $h(x)=\theta_0+\theta_1x_1$. Given initial parameters $\theta_0=1$, $\theta_1=1$ and a learning rate $\alpha=0.1$, compute the updated values for $\theta_0$ and $\theta_1$ after one step of gradient descent.
+This question assesses the batch gradient descent update rule for linear regression.
+(a) [1 mark] Write down the update rule for a single parameter $\theta_j$ in a linear regression model.
+(b) [4 marks] Consider a single data point $(x_1,y_1)=((2),5)$ for a model $h(x)=\theta_0+\theta_1x_1$. Given initial parameters $\theta_0=1$, $\theta_1=1$ and a learning rate $\alpha=0.1$, compute the updated values for $\theta_0$ and $\theta_1$ after one step of gradient descent.
 :::
 
 :::steps
@@ -388,7 +400,12 @@ Equality holds, so "$\le$" holds: $f$ is convex (and, by the same equality, conc
 ## 2025 Quiz 5 — soft SVM and kernels (In scope)
 
 :::orig 2025 Quiz 5, Question 1 (3 marks)
-Consider the Soft SVM objective $\min\ \frac12\lVert w\rVert^2+C\sum_i\xi_i$ subject to $y_i(w^\top x_i+b)\ge1-\xi_i$, $\xi_i\ge0$. Given data points $x_1=(0,0)$, $y_1=+1$, and $x_2=(2,0)$, $y_2=-1$. (a) Show that no perfectly separating linear classifier exists with margin 1. (b) Compute minimal slack $\xi_1$ and $\xi_2$ for classifier $w=(1,0)$, $b=-0.5$. (c) For $C=10$ compute the cost.
+Consider Soft SVM objective:
+$$\min\ \frac12\|w\|^2+C\sum_i\xi_i\qquad\text{subject to}\qquad y_i(w^\top x_i+b)\ge1-\xi_i,\quad\xi_i\ge0$$
+Given data points $x_1=(0,0)$, $y_1=+1$, and $x_2=(2,0)$, $y_2=-1$.
+(a) Show that no perfectly separating linear classifier exists with margin 1.
+(b) Compute minimal slack $\xi_1$ and $\xi_2$ for classifier $w=(1,0)$, $b=-0.5$.
+(c) For $C=10$ compute the cost.
 :::
 
 :::note Read (a) carefully
@@ -413,7 +430,10 @@ $$
 Both slacks exceed 1: both points are misclassified by this classifier.
 
 :::orig 2025 Quiz 5, Question 2 (3 marks)
-Consider the polynomial kernel of degree 2, $K(x,z)=(1+x^\top z)^2$, for $x,z\in\mathbb R^2$. (a) Derive an explicit feature mapping $\phi(x)$ such that $K(x,z)=\phi(x)^\top\phi(z)$. (b) For $x=(1,2)^\top$ and $z=(2,1)^\top$, compute $K(x,z)$ directly from the kernel definition. (c) Using your mapping $\phi(\cdot)$ from part (a), compute $\phi(x)^\top\phi(z)$ for the same $x$ and $z$, and verify that it matches the result from part (b).
+Consider the polynomial kernel of degree 2 defined as $K(x,z)=(1+x^\top z)^2$, for input vectors $x,z\in\mathbb{R}^2$.
+(a) Derive an explicit feature mapping $\phi(x)$ such that $K(x,z)=\phi(x)^\top\phi(z)$.
+(b) For $x=(1,2)^\top$ and $z=(2,1)^\top$, compute $K(x,z)$ directly from the kernel definition.
+(c) Using your mapping $\phi(\cdot)$ from part (a), compute $\phi(x)^\top\phi(z)$ for the same $x$ and $z$, and verify that it matches the result from part (b).
 :::
 
 :::steps
@@ -432,7 +452,11 @@ $$
 :::
 
 :::orig 2025 Quiz 5, Question 3 (MCQs, multiple correct)
-MCQ1: Hard SVM fails when: (a) Data is normalized (b) The margin becomes too large (c) Data is not linearly separable due to noise or outliers (d) Number of features is small. MCQ2: Gaussian (RBF) kernel corresponds to mapping into: (a) 2D space (b) Finite polynomial space (c) Infinite-dimensional space (d) 1D space only. MCQ3: The decision function for SVM is: (a) $y=w+x$ (b) $y=\operatorname{sign}(w^\top x+b)$ (c) $y=x^\top x$ (d) $y=\operatorname{hinge}(x)$. MCQ4: Which of the following interpretations of the SVM weight vector $w$ is correct? (a) Magnitude of $w$ controls number of support vectors (b) $w$ determines bias adjustment (c) $w$ determines the orientation (normal vector) of the separating hyperplane (d) magnitude of $w$ determines the classification margin
+Multiple options can be correct.
+MCQ1: Hard SVM fails when: (a) Data is normalized (b) The margin becomes too large (c) Data is not linearly separable due to noise or outliers (d) Number of features is small
+MCQ2: Gaussian (RBF) kernel corresponds to mapping into: (a) 2D space (b) Finite polynomial space (c) Infinite-dimensional space (d) 1D space only
+MCQ3: The decision function for SVM is: (a) $y=w+x$ (b) $y=\operatorname{sign}(w^\top x+b)$ (c) $y=x^\top x$ (d) $y=\operatorname{hinge}(x)$
+MCQ4: Which of the following interpretations of the SVM weight vector $w$ is correct? (a) Magnitude of $w$ controls number of support vectors (b) $w$ determines bias adjustment (c) $w$ determines the orientation (normal vector) of the separating hyperplane (d) magnitude of $w$ determines the classification margin
 :::
 
 :::solution Answers: MCQ1 (c) · MCQ2 (c) · MCQ3 (b) · MCQ4 (c), (d)

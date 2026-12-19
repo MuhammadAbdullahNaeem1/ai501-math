@@ -41,7 +41,9 @@ The matrix $A^\top A$ measures stretching: $x^\top A^\top Ax=\|Ax\|^2$ is the sq
 ## Problem 1 — the SVD of a diagonal matrix
 
 :::orig [PSet 7 · Problem 1 ↗](pdfs/psets/PSet-07.pdf#page=1)
-Consider $A=\begin{pmatrix}3&0\\0&1\end{pmatrix}$. (a) Give matrices $U$, $\Sigma$ and $V$ such that $A=U\Sigma V^\top$. (b) What are the singular values of $A$? Which input direction is stretched more by the transformation $x\mapsto Ax$?
+Consider $A=\begin{pmatrix}3&0\\0&1\end{pmatrix}$.
+(a) Give matrices $U$, $\Sigma$ and $V$ such that $A=U\Sigma V^\top$.
+(b) What are the singular values of $A$? Which input direction is stretched more by the transformation $x\mapsto Ax$?
 :::
 
 **What it is really asking.** The SVD describes any matrix as *rotate → stretch → rotate*. A diagonal matrix with non-negative entries does **only** the stretch: it multiplies the $x$-coordinate by 3 and the $y$-coordinate by 1. So the two rotations should be "do nothing" — the identity.
@@ -97,7 +99,10 @@ Singular values are never negative. For $\operatorname{diag}(3,-1)$ the singular
 ## Problem 2 — a rank-one matrix
 
 :::orig [PSet 7 · Problem 2 ↗](pdfs/psets/PSet-07.pdf#page=1)
-Let $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$. (a) Compute $A^\top A$ and find its eigenvalues and an orthonormal set of eigenvectors. (b) Use your answer to identify the singular values of $A$. (c) State the rank of $A$. How many nonzero singular values does it have?
+Let $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$.
+(a) Compute $A^\top A$ and find its eigenvalues and an orthonormal set of eigenvectors.
+(b) Use your answer to identify the singular values of $A$.
+(c) State the rank of $A$. How many nonzero singular values does it have?
 :::
 
 **What it is really asking.** Run the SVD recipe on a matrix whose two columns are identical, and notice that one singular value comes out as zero — that zero is the rank dropping.
@@ -162,7 +167,10 @@ Number of non-zero singular values = rank. A zero singular value means a whole d
 ## Problem 3 — checking a given SVD
 
 :::orig [PSet 7 · Problem 3 ↗](pdfs/psets/PSet-07.pdf#page=1)
-One SVD of $A=\begin{pmatrix}3&0\\4&0\end{pmatrix}$ is $U=\begin{pmatrix}3/5&-4/5\\4/5&3/5\end{pmatrix}$, $\Sigma=\begin{pmatrix}5&0\\0&0\end{pmatrix}$, $V=\begin{pmatrix}1&0\\0&1\end{pmatrix}$. (a) Verify the factorization by multiplying the three matrices. (b) For a unit vector $x=(x_1,x_2)^\top$, what is $\|Ax\|$? Which input direction gives the largest output length? (c) Describe geometrically what this matrix does to the plane.
+One SVD of $A=\begin{pmatrix}3&0\\4&0\end{pmatrix}$ is $U=\begin{pmatrix}3/5&-4/5\\4/5&3/5\end{pmatrix}$, $\Sigma=\begin{pmatrix}5&0\\0&0\end{pmatrix}$, $V=\begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+(a) Verify the factorization by multiplying the three matrices.
+(b) For a unit vector $x=(x_1,x_2)^\top$, what is $\|Ax\|$? Which input direction gives the largest output length?
+(c) Describe geometrically what this matrix does to the plane.
 :::
 
 **(a) Multiply in two steps.** Matrix multiplication is associative, so do $U\Sigma$ first, then multiply by $V^\top$.
@@ -217,7 +225,10 @@ For a unit vector $|x_1|\le1$, so the largest output length is $5=\sigma_1$, rea
 ## Problem 4 — rank and low-rank approximation from singular values
 
 :::orig [PSet 7 · Problem 4 ↗](pdfs/psets/PSet-07.pdf#page=2)
-Suppose a data matrix has singular values $10$, $2$ and $0.5$. (a) What is the rank of the matrix? (b) If we keep only the largest singular value, what rank approximation do we obtain, and what is the Frobenius norm of the discarded part? (c) Compute the fraction of the squared Frobenius norm retained by this rank-one approximation.
+Suppose a data matrix has singular values $10$, $2$ and $0.5$.
+(a) What is the rank of the matrix?
+(b) If we keep only the largest singular value, what rank approximation do we obtain, and what is the Frobenius norm of the discarded part?
+(c) Compute the fraction of the squared Frobenius norm retained by this rank-one approximation.
 :::
 
 **The idea you need.** An SVD splits a matrix into a sum of rank-one "layers", one per singular value:
@@ -264,7 +275,10 @@ So one layer keeps **95.9%** of the matrix's "energy". This is why low-rank appr
 ## Problem 5 — PCA by hand: covariance and principal components
 
 :::orig [PSet 7 · Problem 5 ↗](pdfs/psets/PSet-07.pdf#page=2)
-Four observations, each with two features, are $x_1=(2,1)^\top$, $x_2=(0,-1)^\top$, $x_3=(1,2)^\top$, $x_4=(-1,0)^\top$. (a) Find the sample mean and write the centered observations as rows of a matrix $X_c$. (b) Compute the covariance matrix $C=\tfrac14X_c^\top X_c$. (c) Find the eigenvalues and corresponding unit eigenvectors of $C$. Which direction is the first principal component?
+Four observations, each with two features, are $x_1=(2,1)^\top$, $x_2=(0,-1)^\top$, $x_3=(1,2)^\top$, $x_4=(-1,0)^\top$.
+(a) Find the sample mean and write the centered observations as rows of a matrix $X_c$.
+(b) Compute the covariance matrix $C=\tfrac14X_c^\top X_c$.
+(c) Find the eigenvalues and corresponding unit eigenvectors of $C$. Which direction is the first principal component?
 :::
 
 **What it is really asking.** Find the direction in which these four points are most spread out. PCA does that in three moves: move the cloud so its centre is at the origin, measure how the two features vary together (the covariance matrix), and take the eigenvector with the biggest eigenvalue.
@@ -345,7 +359,10 @@ $$
 ## Problem 6 — scores and reconstruction
 
 :::orig [PSet 7 · Problem 6 ↗](pdfs/psets/PSet-07.pdf#page=3)
-Use the centered observations from Problem 5. (a) Project each observation onto the first principal component to obtain its one-dimensional PCA score. (b) Reconstruct each observation using only this score and the first principal component. Give the reconstructed points in the original two-feature coordinates. (c) In words, describe what information this one-dimensional representation keeps and what it loses.
+Use the centered observations from Problem 5.
+(a) Project each observation onto the first principal component to obtain its one-dimensional PCA score.
+(b) Reconstruct each observation using only this score and the first principal component. Give the reconstructed points in the original two-feature coordinates.
+(c) In words, describe what information this one-dimensional representation keeps and what it loses.
 :::
 
 **What it is really asking.** Describe each point by **one** number — its position along $v_1$ — then go back from that one number to a 2-D point and see what was lost.
@@ -404,7 +421,11 @@ The one-number description **keeps** the position along the diagonal $(1,1)$ —
 ## Problem 7 — how many components to keep
 
 :::orig [PSet 7 · Problem 7 ↗](pdfs/psets/PSet-07.pdf#page=3)
-The centered observations $X_c=\begin{pmatrix}2&0\\0&1\\-2&0\\0&-1\end{pmatrix}$ describe four objects using two measurements. (a) Compute $C=\tfrac14X_c^\top X_c$ and its eigenvalues. (b) What fraction of the total variance is retained by keeping only the first principal component? (c) A researcher wants a two-dimensional view for visualization. Should they keep one or two components? Explain the trade-off.
+The following centered observations describe four objects using two measurements:
+$$X_c=\begin{pmatrix}2&0\\0&1\\-2&0\\0&-1\end{pmatrix}.$$
+(a) Compute the covariance matrix $C=\tfrac14X_c^\top X_c$ and its eigenvalues.
+(b) What fraction of the total variance is retained by keeping only the first principal component?
+(c) A researcher wants a two-dimensional view for visualization. Should they keep one or two components? Explain the trade-off using your results.
 :::
 
 :::steps
@@ -472,7 +493,10 @@ For a $k$-dimensional representation use the **first $k$ columns of $V$**: they 
 ## Problem 9 — image compression with the SVD
 
 :::orig [PSet 7 · Problem 9 ↗](pdfs/psets/PSet-07.pdf#page=4)
-An image is represented by a matrix $A\in\mathbb{R}^{m\times n}$ of pixel intensities. Its rank-$k$ SVD approximation is $A_k=U_k\Sigma_kV_k^\top$. (a) How many real numbers are needed to store $A$ directly? How many are needed to store the three factors in $A_k$? (b) For an image of size $1000\times800$, compare these counts when $k=20$. (c) Explain why increasing $k$ generally improves image fidelity but reduces compression.
+An image is represented by a matrix $A\in\mathbb{R}^{m\times n}$ of pixel intensities. Its rank-$k$ SVD approximation is $A_k=U_k\Sigma_kV_k^\top$.
+(a) How many real numbers are needed to store $A$ directly? How many are needed to store the three factors in $A_k$?
+(b) For an image of size $1000\times800$, compare these counts when $k=20$.
+(c) Explain why increasing $k$ generally improves image fidelity but reduces compression.
 :::
 
 **(a) Count what you store.**
@@ -512,7 +536,10 @@ $$
 ## Problem 10 — designing a PCA pipeline
 
 :::orig [PSet 7 · Problem 10 ↗](pdfs/psets/PSet-07.pdf#page=4)
-You are asked to build a compact representation of a dataset containing thousands of customer records, each described by hundreds of numeric measurements. The downstream model is too slow with all measurements. (a) Describe a PCA-based preprocessing pipeline from raw measurements to reduced features, including how you handle centering and how you choose the number of components. (b) Two measurements use very different units (annual income in dollars and age in years). What should you check before applying PCA, and what choice would you make if scale differences are not meaningful? (c) Give one measure of information retained and one downstream check you would use to decide whether the reduction is useful.
+You are asked to build a compact representation of a dataset containing thousands of customer records, each described by hundreds of numeric measurements. The downstream model is too slow with all measurements.
+(a) Describe a PCA-based preprocessing pipeline from raw measurements to reduced features. Include how you handle centering and how you choose the number of components.
+(b) Two measurements use very different units (annual income in dollars and age in years). What should you check before applying PCA, and what choice would you make if scale differences are not meaningful?
+(c) Give one measure of information retained and one downstream check you would use to decide whether the reduction is useful.
 :::
 
 **(a) The pipeline, step by step, with the reason for each step.**
@@ -535,7 +562,10 @@ You are asked to build a compact representation of a dataset containing thousand
 ## Problem 11 — compressing face photographs
 
 :::orig [PSet 7 · Problem 11 ↗](pdfs/psets/PSet-07.pdf#page=4)
-A team wants to compress a collection of face photographs using a low-rank representation. Propose a practical SVD-based design. (a) Explain how you would arrange the pixel data into a matrix and how the SVD would produce a compressed representation. (b) What quantity would you inspect to choose the rank $k$? Give one reason not to choose $k$ solely by maximizing visual quality. (c) Describe how you would compare the compressed images with the originals, and name one limitation of low-rank compression for photographs.
+A team wants to compress a collection of face photographs using a low-rank representation. Propose a practical SVD-based design.
+(a) Explain how you would arrange the pixel data into a matrix and how the SVD would produce a compressed representation.
+(b) What quantity would you inspect to choose the rank $k$? Give one reason not to choose $k$ solely by maximizing visual quality.
+(c) Describe how you would compare the compressed images with the originals, and name one limitation of low-rank compression for photographs.
 :::
 
 **(a) Arrange and decompose.** Flatten each photo into one long row of pixels (always in the same pixel order) and stack the rows: a matrix with one face per row. Compute its SVD and keep the first $k$ columns of $U$, the first $k$ singular values and the first $k$ rows of $V^\top$. Multiplying them back gives an approximate set of faces. The rows of $V^\top$ are "basis faces" (often called eigenfaces); each photo is stored as $k$ weights on those basis faces.
@@ -555,7 +585,10 @@ and pick $k$ to hit a storage or quality target. Why not just maximise visual qu
 ## Problem 12 — movie ratings with missing entries
 
 :::orig [PSet 7 · Problem 12 ↗](pdfs/psets/PSet-07.pdf#page=5)
-A movie service has a user-by-movie table of ratings, but most entries are missing because users have not watched most movies. The team wants to predict some missing ratings using a low-rank model. (a) Explain why directly applying an ordinary SVD to a table that replaces every missing rating by zero can give misleading results. (b) Propose a reasonable workflow that uses low-rank structure while respecting which ratings were actually observed. State what the model should be fitted to and how its rank could be selected. (c) Name a suitable validation strategy and one metric for judging rating predictions. Explain why the training error alone is not enough.
+A movie service has a user-by-movie table of ratings, but most entries are missing because users have not watched most movies. The team wants to predict some missing ratings using a low-rank model.
+(a) Explain why directly applying an ordinary SVD to a table that replaces every missing rating by zero can give misleading results.
+(b) Propose a reasonable workflow that uses low-rank structure while respecting which ratings were actually observed. State what the model should be fitted to and how its rank could be selected.
+(c) Name a suitable validation strategy and one metric for judging rating predictions. Explain why the training error alone is not enough.
 :::
 
 **(a) Why zeros mislead.** A zero means "this user hated this movie", but a missing entry means "we don't know". Filling every gap with 0 invents thousands of terrible ratings. Since most entries are missing, those fake zeros dominate the matrix, and the SVD faithfully learns the pattern of the zeros instead of people's real taste.

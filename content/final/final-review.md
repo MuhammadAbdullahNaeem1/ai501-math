@@ -289,22 +289,65 @@ $$
 :::
 :::
 
-:::example Three PSet 7 questions in one box
+:::example A rank-1 matrix (PSet 7 P2)
+:::orig [PSet 7 · Problem 2 ↗](pdfs/psets/PSet-07.pdf#page=1)
+Let $A=\begin{pmatrix}1&1\\0&0\end{pmatrix}$.
+(a) Compute $A^\top A$ and find its eigenvalues and an orthonormal set of eigenvectors.
+(b) Use your answer to identify the singular values of $A$.
+(c) State the rank of $A$. How many nonzero singular values does it have?
+:::
 :::steps
-P2 — $A=\begin{bmatrix}1&1\\0&0\end{bmatrix}$: equal columns, so rank 1
+$A=\begin{bmatrix}1&1\\0&0\end{bmatrix}$: equal columns, so rank 1
 $$
 A^\top A=\begin{bmatrix}1&1\\1&1\end{bmatrix},\quad\lambda=2,\ 0\quad\Longrightarrow\quad\sigma=\sqrt2,\ 0
 $$
-P4 — singular values $10,\ 2,\ 0.5$: rank 3; keep one term
+Unit eigenvectors of $A^\top A$ (one non-zero singular value, matching rank 1)
+$$
+v_1=\tfrac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix},\qquad v_2=\tfrac1{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix}
+$$
+:::
+:::
+
+:::example Rank, discarded part, energy kept (PSet 7 P4)
+:::orig [PSet 7 · Problem 4 ↗](pdfs/psets/PSet-07.pdf#page=2)
+Suppose a data matrix has singular values $10$, $2$ and $0.5$.
+(a) What is the rank of the matrix?
+(b) If we keep only the largest singular value, what rank approximation do we obtain, and what is the Frobenius norm of the discarded part?
+(c) Compute the fraction of the squared Frobenius norm retained by this rank-one approximation.
+:::
+:::steps
+Singular values $10,\ 2,\ 0.5$: rank 3; keep one term
 $$
 \lVert A-A_1\rVert_F=\sqrt{2^2+0.5^2}=\sqrt{4.25}\approx2.06,\qquad\text{energy kept}=\frac{10^2}{10^2+2^2+0.5^2}=\frac{400}{417}\approx95.9\%
 $$
-P9 — a $1000\times800$ image at rank $k=20$
+:::
+:::
+
+:::example Storage of a compressed image (PSet 7 P9)
+:::orig [PSet 7 · Problem 9 ↗](pdfs/psets/PSet-07.pdf#page=4)
+An image is represented by a matrix $A\in\mathbb{R}^{m\times n}$ of pixel intensities. Its rank-$k$ SVD approximation is $A_k=U_k\Sigma_kV_k^\top$.
+(a) How many real numbers are needed to store $A$ directly? How many are needed to store the three factors in $A_k$?
+(b) For an image of size $1000\times800$, compare these counts when $k=20$.
+(c) Explain why increasing $k$ generally improves image fidelity but reduces compression.
+:::
+:::steps
+(a) Directly $mn$ numbers; the three factors need $mk+k+kn=k(m+n+1)$. (b) For $1000\times800$ at rank $k=20$
 $$
 k(m+n+1)=20(1000+800+1)=36{,}020\ \text{ numbers vs }\ 800{,}000\ \ (\approx4.5\%)
 $$
 :::
-P3's geometry: $A=\begin{bmatrix}3&0\\4&0\end{bmatrix}$ sends $x$ to $x_1(3,4)$, so $\lVert Ax\rVert=5|x_1|$: largest stretch $\sigma_1=5$ along $(1,0)$, the other direction is collapsed ($\sigma_2=0$).
+(c) Each extra component lowers (or keeps) the error, so the image improves, but costs $m+n+1$ more numbers.
+:::
+
+:::example What a rank-1 map does to the plane (PSet 7 P3)
+:::orig [PSet 7 · Problem 3 ↗](pdfs/psets/PSet-07.pdf#page=1)
+One SVD of $A=\begin{pmatrix}3&0\\4&0\end{pmatrix}$ is $U=\begin{pmatrix}3/5&-4/5\\4/5&3/5\end{pmatrix}$, $\Sigma=\begin{pmatrix}5&0\\0&0\end{pmatrix}$, $V=\begin{pmatrix}1&0\\0&1\end{pmatrix}$.
+(a) Verify the factorization by multiplying the three matrices.
+(b) For a unit vector $x=(x_1,x_2)^\top$, what is $\|Ax\|$? Which input direction gives the largest output length?
+(c) Describe geometrically what this matrix does to the plane.
+:::
+(a) $U\Sigma=\begin{bmatrix}3&0\\4&0\end{bmatrix}$ and $V=I$, so $U\Sigma V^\top=A$ ✓
+(b), (c) $A=\begin{bmatrix}3&0\\4&0\end{bmatrix}$ sends $x$ to $x_1(3,4)$, so $\lVert Ax\rVert=5|x_1|$: largest stretch $\sigma_1=5$ along $(1,0)$, the other direction is collapsed ($\sigma_2=0$).
 :::
 
 :::thm SVD versus eigen-decomposition
@@ -435,6 +478,12 @@ d-pca-example|PC1 along (1,1); the PSet 7 data below has the same covariance and
 :::
 
 :::example PCA by hand — PSet 7 P5 and P6: $x_1=(2,1)$, $x_2=(0,-1)$, $x_3=(1,2)$, $x_4=(-1,0)$
+:::orig [PSet 7 · Problem 5 ↗](pdfs/psets/PSet-07.pdf#page=2)
+Four observations, each with two features, are $x_1=(2,1)^\top$, $x_2=(0,-1)^\top$, $x_3=(1,2)^\top$, $x_4=(-1,0)^\top$.
+(a) Find the sample mean and write the centered observations as rows of a matrix $X_c$.
+(b) Compute the covariance matrix $C=\tfrac14X_c^\top X_c$.
+(c) Find the eigenvalues and corresponding unit eigenvectors of $C$. Which direction is the first principal component?
+:::
 :::steps
 P5(a) Mean and centred data (rows = observations)
 $$
@@ -448,6 +497,14 @@ P5(c) Eigen-pairs (a matrix $\begin{bmatrix}a&b\\b&a\end{bmatrix}$ has $\lambda=
 $$
 \lambda_1=2,\ q_1=\tfrac1{\sqrt2}\begin{bmatrix}1\\1\end{bmatrix};\qquad\lambda_2=\tfrac12,\ q_2=\tfrac1{\sqrt2}\begin{bmatrix}1\\-1\end{bmatrix}
 $$
+:::
+:::orig [PSet 7 · Problem 6 ↗](pdfs/psets/PSet-07.pdf#page=3)
+Use the centered observations from Problem 5.
+(a) Project each observation onto the first principal component to obtain its one-dimensional PCA score.
+(b) Reconstruct each observation using only this score and the first principal component. Give the reconstructed points in the original two-feature coordinates.
+(c) In words, describe what information this one-dimensional representation keeps and what it loses.
+:::
+:::steps
 P6(a) Scores $z_i=q_1^\top\tilde x_i$, e.g. $z_1=\tfrac1{\sqrt2}\big(\tfrac32+\tfrac12\big)=\sqrt2$
 $$
 z=\big(\sqrt2,\ -\sqrt2,\ \sqrt2,\ -\sqrt2\big),\qquad\tfrac14\sum z_i^2=2=\lambda_1\ \checkmark
@@ -461,7 +518,18 @@ $$
 T(1)=\frac{2}{2+1/2}=0.8
 $$
 :::
-P6(c) in words: the 1-D score keeps the spread along the diagonal $(1,1)$ and throws away the spread along $(1,-1)$ (the $\lambda_2=\tfrac12$ part). **PSet 7 P7** is the same skill: $X_c$ with rows $(2,0),(0,1),(-2,0),(0,-1)$ gives $C=\operatorname{diag}(2,\tfrac12)$, again 80% with one component; keep two only if a 2-D view is required (100% kept, no reduction).
+P6(c) in words: the 1-D score keeps the spread along the diagonal $(1,1)$ and throws away the spread along $(1,-1)$ (the $\lambda_2=\tfrac12$ part).
+:::
+
+:::example How many components to keep? (PSet 7 P7)
+:::orig [PSet 7 · Problem 7 ↗](pdfs/psets/PSet-07.pdf#page=3)
+The following centered observations describe four objects using two measurements:
+$$X_c=\begin{pmatrix}2&0\\0&1\\-2&0\\0&-1\end{pmatrix}.$$
+(a) Compute the covariance matrix $C=\tfrac14X_c^\top X_c$ and its eigenvalues.
+(b) What fraction of the total variance is retained by keeping only the first principal component?
+(c) A researcher wants a two-dimensional view for visualization. Should they keep one or two components? Explain the trade-off using your results.
+:::
+The same skill as P5: $X_c$ with rows $(2,0),(0,1),(-2,0),(0,-1)$ gives $C=\operatorname{diag}(2,\tfrac12)$, again 80% with one component; keep two only if a 2-D view is required (100% kept, no reduction).
 :::
 
 :::warn Practical points and limitations (slide 27)
@@ -510,6 +578,9 @@ Useful derivatives: $(x^n)'=nx^{n-1}$, $(e^x)'=e^x$, $(\ln x)'=1/x$, $(\sin x)'=
 :::
 
 :::example The sigmoid's derivative (PSet 8 P1)
+:::orig [PSet 8 · Problem 1 ↗](pdfs/psets/PSet-08.pdf#page=1)
+Let $f(x)=\dfrac{1}{1+e^{-x}}$ be the logistic sigmoid. Show that $f'(x)=f(x)\big(1-f(x)\big)$.
+:::
 :::steps
 Chain rule on $\sigma(x)=(1+e^{-x})^{-1}$
 $$
@@ -594,13 +665,25 @@ $$
 If $f$ depends on $x$ through intermediate variables, **multiply the derivatives along each path from $x$ to $f$ and add over the paths**. For a scalar inside: $\nabla_xf(g(x))=f'(g(x))\,\nabla g(x)$.
 :::
 
-:::example PSet 8 P2 and P3
+:::example Chain rule with a squared norm (PSet 8 P2)
+:::orig [PSet 8 · Problem 2 ↗](pdfs/psets/PSet-08.pdf#page=1)
+Let $f(z)=\log(1+z)$ with $z=x^\top x$ and $x\in\mathbb R^D$. Use the chain rule to compute $\nabla f$ (the gradient of $f$ with respect to $x$), and state the dimension of each quantity you use.
+:::
 :::steps
-P2: $f=\log(1+z)$, $z=x^\top x$; outer derivative (scalar) times inner gradient ($\mathbb R^D$)
+$f=\log(1+z)$, $z=x^\top x$; outer derivative (scalar) times inner gradient ($\mathbb R^D$)
 $$
 \nabla_xf=\frac{1}{1+z}\cdot2x=\frac{2x}{1+x^\top x}\in\mathbb R^D
 $$
-P3: $\operatorname{tr}(xx^\top)$ adds the diagonal $x_1^2+\cdots+x_D^2$, and $\operatorname{tr}(\sigma^2I)=D\sigma^2$ is a constant
+:::
+Dimensions: $z$ and $\tfrac{df}{dz}$ are scalars; $\nabla_xz=2x$ and $\nabla_xf$ are $D\times1$.
+:::
+
+:::example Gradient of a trace (PSet 8 P3)
+:::orig [PSet 8 · Problem 3 ↗](pdfs/psets/PSet-08.pdf#page=1)
+Compute $\nabla f$ for $f(x)=\operatorname{tr}\big(xx^\top+\sigma^2I\big)$, where $x\in\mathbb R^D$ and $I$ is the $D\times D$ identity. (Hint: write out the outer product $xx^\top$ explicitly.)
+:::
+:::steps
+$\operatorname{tr}(xx^\top)$ adds the diagonal $x_1^2+\cdots+x_D^2$, and $\operatorname{tr}(\sigma^2I)=D\sigma^2$ is a constant
 $$
 f=x^\top x+D\sigma^2\ \Longrightarrow\ \nabla f=2x
 $$
@@ -662,12 +745,26 @@ $$
 Order 1 is the tangent plane (used by gradient descent); order 2 adds the curvature (decides minima and step sizes).
 :::
 
-:::example PSet 8 P4 and P5
+:::example Taylor polynomials of $\sin x+\cos x$ (PSet 8 P4)
+:::orig [PSet 8 · Problem 4 ↗](pdfs/psets/PSet-08.pdf#page=1)
+Compute the Taylor polynomials $T_n$ for $n=0,1,\dots,5$ of $f(x)=\sin x+\cos x$ at $x_0=0$.
+:::
 :::steps
 $\sin x+\cos x$ at 0: derivatives cycle $1,1,-1,-1,1,1,\dots$
 $$
 T_5(x)=1+x-\frac{x^2}{2}-\frac{x^3}{6}+\frac{x^4}{24}+\frac{x^5}{120}
 $$
+:::
+$T_0,\dots,T_4$ are the same sum stopped after the $x^0,\dots,x^4$ term.
+:::
+
+:::example Gradient, Hessian and quadratic Taylor (PSet 8 P5)
+:::orig [PSet 8 · Problem 5 ↗](pdfs/psets/PSet-08.pdf#page=1)
+Let $f(x,y)=x^2+2xy+y^3$.
+(a) Compute $\nabla f$ and the Hessian $H$ at the point $(1,2)$.
+(b) Write the Taylor expansion of $f$ at $(1,2)$ through the quadratic terms.
+:::
+:::steps
 $f=x^2+2xy+y^3$ at $(1,2)$: value, gradient, Hessian
 $$
 f=13,\qquad\nabla f=\begin{bmatrix}2x+2y\\2x+3y^2\end{bmatrix}=\begin{bmatrix}6\\14\end{bmatrix},\qquad H=\begin{bmatrix}2&2\\2&6y\end{bmatrix}=\begin{bmatrix}2&2\\2&12\end{bmatrix}
@@ -680,6 +777,11 @@ $$
 :::
 
 :::example Fall 2025 final Q1: $f(x)=\lVert Ax\rVert_2^2$
+:::orig [Fall 2025 final, Part II · Problem 1 ↗](pdfs/past/Final-2025-Part2.pdf#page=1)
+Let $f(x)=\lVert Ax\rVert_2^2$, where $A\in\mathbb R^{m\times n}$ and $x\in\mathbb R^n$.
+(a) Compute $\nabla f(x)$ and the Hessian of the function.
+(b) Using the result in part (a), determine whether the function is convex or not.
+:::
 :::steps
 Quadratic form with the symmetric $B=A^\top A$
 $$
@@ -755,6 +857,9 @@ $$
 :::
 
 :::example 2025 Quiz 4 Q3: an affine function is convex
+:::orig [2025 Quiz 4 · Question 3 ↗](pdfs/past/Quiz-2025-4.pdf#page=2)
+Using Jensen's inequality, $f(\theta x+(1-\theta)y)\le\theta f(x)+(1-\theta)f(y)$, prove that the linear function $f(x)=a^\top x+b$ is convex.
+:::
 :::steps
 Substitute and split $b=\theta b+(1-\theta)b$
 $$
@@ -798,11 +903,24 @@ $\gamma=0.25$: halves each step. $\gamma=0.5$: lands on 0 in one step. $\gamma=1
 :::
 
 :::example PSet 8 P6 and P9(c): $f=\tfrac12x^\top Qx+c^\top x$, $Q=\begin{bmatrix}2&1\\1&4\end{bmatrix}$, $c=\begin{bmatrix}5\\3\end{bmatrix}$
+:::orig [PSet 8 · Problem 6 ↗](pdfs/psets/PSet-08.pdf#page=1)
+Let $f(x)=\tfrac12x^\top Qx+c^\top x$ with $Q=\begin{pmatrix}2&1\\1&4\end{pmatrix}$, $c=\begin{pmatrix}5\\3\end{pmatrix}$.
+(a) Compute the Hessian of $f$ and its eigenvalues. Is $f$ convex?
+(b) Find the minimizer $x^*$.
+:::
 :::steps
 Convex: $\nabla^2f=Q$ with eigenvalues $3\pm\sqrt2>0$. Minimiser from $Qx+c=0$
 $$
 x^*=-Q^{-1}c=-\frac17\begin{bmatrix}4&-1\\-1&2\end{bmatrix}\begin{bmatrix}5\\3\end{bmatrix}=\begin{bmatrix}-17/7\\-1/7\end{bmatrix}
 $$
+:::
+:::orig [PSet 8 · Problem 9 ↗](pdfs/psets/PSet-08.pdf#page=2)
+(a) For a loss $\mathcal L(\theta)=\sum_{n=1}^N\mathcal L_n(\theta)$, write the stochastic gradient descent update with mini-batch size one.
+(b) For a dataset of $N$ points in $D$ dimensions, compare the cost per update of batch gradient descent and of stochastic gradient descent.
+(c) For the quadratic in Problem 6, gradient descent is $x_{k+1}=x_k-\gamma(Qx_k+c)$. Compute $x_1$ starting from $x_0=0$ with $\gamma=0.1$. For which values of $\gamma$ does the iteration converge?
+:::
+(a), (b): see the table in §5.3 below. (c):
+:::steps
 One GD step from $x_0=0$ with $\gamma=0.1$
 $$
 x_1=x_0-0.1(Qx_0+c)=\begin{bmatrix}-0.5\\-0.3\end{bmatrix}
@@ -827,8 +945,17 @@ Batch update: $\theta_j\leftarrow\theta_j-\alpha\,\frac1n\sum_i(h_\theta(x_i)-y_
 **Why not the closed form $(X^\top X)^{-1}X^\top y$?** Inverting a $d\times d$ matrix costs about $d^3$ operations and needs all data in memory; GD needs only matrix–vector products and works for losses with no closed form (logistic regression, SVMs, networks).
 
 :::example One step (2025 Quiz 4 Q2): $(x,y)=(2,5)$, $\theta_0=\theta_1=1$, $\alpha=0.1$
+:::orig [2025 Quiz 4 · Question 2 ↗](pdfs/past/Quiz-2025-4.pdf#page=1)
+This question assesses the batch gradient descent update rule for linear regression.
+(a) [1 mark] Write down the update rule for a single parameter $\theta_j$ in a linear regression model.
+(b) [4 marks] Consider a single data point $(x_1,y_1)=((2),5)$ for a model $h(x)=\theta_0+\theta_1x_1$. Given initial parameters $\theta_0=1$, $\theta_1=1$ and a learning rate $\alpha=0.1$, compute the updated values for $\theta_0$ and $\theta_1$ after one step of gradient descent.
+:::
 :::steps
-Error
+(a) Update rule, with $x_{i0}=1$ for the intercept
+$$
+\theta_j\leftarrow\theta_j-\alpha\,\frac1n\sum_{i=1}^n\big(h(x_i)-y_i\big)x_{ij}
+$$
+(b) Error
 $$
 e=\theta_0+\theta_1\cdot2-5=-2
 $$
@@ -840,10 +967,16 @@ $$
 :::
 
 :::thm Ridge regression (PSet 8 P8)
+:::orig [PSet 8 · Problem 8 ↗](pdfs/psets/PSet-08.pdf#page=2)
+Let $X\in\mathbb{R}^{N\times D}$, $y\in\mathbb{R}^N$, and $\lambda>0$. Define the regularized least-squares loss $\mathcal L(\theta)=\tfrac1N\|y-X\theta\|^2+\lambda\|\theta\|^2$.
+(a) Compute $\nabla\mathcal L(\theta)$.
+(b) Show that $\mathcal L$ is convex.
+(c) Write the gradient descent update for $\mathcal L$, and give the closed-form minimizer.
+:::
 $$
 L(\theta)=\frac1N\lVert y-X\theta\rVert^2+\lambda\lVert\theta\rVert^2,\qquad\nabla L=\frac2NX^\top(X\theta-y)+2\lambda\theta,\qquad\nabla^2L=\frac2NX^\top X+2\lambda I\succ0
 $$
-Setting $\nabla L=0$: $\theta^*=(X^\top X+N\lambda I)^{-1}X^\top y$. Strictly convex for $\lambda>0$.
+Gradient descent: $\theta\leftarrow\theta-\gamma\nabla L(\theta)$. Setting $\nabla L=0$: $\theta^*=(X^\top X+N\lambda I)^{-1}X^\top y$. Strictly convex for $\lambda>0$.
 :::
 
 ### 5.3 Stochastic and mini-batch gradient descent
@@ -858,6 +991,9 @@ SGD update: $\theta\leftarrow\theta-\gamma\nabla L_n(\theta)$ with $n$ random (o
 :::
 
 :::example Two SGD steps (Fall 2025 final Q9)
+:::orig [Fall 2025 final, Part II · Problem 9 ↗](pdfs/past/Final-2025-Part2.pdf#page=7)
+Assume the MSE loss $L(w)=\frac1N\sum_{i=1}^N(y_i-x_i^\top w)^2$, with $N=4$ samples and $d=2$ features: $X=\begin{bmatrix}1&0\\0&1\\1&1\\2&1\end{bmatrix}$, $y=\begin{bmatrix}1\\2\\3\\4\end{bmatrix}$, $w^{(0)}=\begin{bmatrix}0\\0\end{bmatrix}$. Use SGD (batch size 1) with learning rate $\eta=0.1$ and the update $w\leftarrow w-\eta\,\frac{dL}{dw}$. Perform two SGD updates using samples in the order $i=4$ then $i=2$. Report $w^{(1)}$ and $w^{(2)}$.
+:::
 $L=\frac1N\sum(y_i-x_i^\top w)^2$, $N=4$, $\eta=0.1$, $w^{(0)}=0$, samples $x_4=(2,1),y_4=4$ then $x_2=(0,1),y_2=2$.
 :::steps
 Per-sample gradient, with $2/N=1/2$
@@ -1039,6 +1175,11 @@ d-f25-svm|Last year's exam: the street between (2,4) and (4,6)
 :::
 
 :::example Hard SVM by hand (Fall 2025 final, Part II Q7)
+:::orig [Fall 2025 final, Part II · Problem 7 ↗](pdfs/past/Final-2025-Part2.pdf#page=6)
+Consider the following 2D dataset with two classes where each point is labeled either $+1$ or $-1$: Class $-1$: $(1,1),(2,2),(2,4),(1,3)$. Class $+1$: $(4,6),(6,7),(7,6)$.
+(a) Plot the dataset on the $x_1$–$x_2$ plane (using different marking symbols) for the two classes. Using the plot and the geometric interpretation of maximum-margin separation, identify the support vectors (the closest points to the separating hyperplane from each class).
+(b) Find the weight vector $w$ and bias parameter $\theta$ for the decision boundary $w^\top x-\theta=0$ that maximizes the classification margin. Also compute the classification margin.
+:::
 Class −1: $(1,1),(2,2),(2,4),(1,3)$; class +1: $(4,6),(6,7),(7,6)$; boundary written $w^\top x-\theta=0$.
 :::steps
 Plot; the closest cross-class pair are the support vectors
@@ -1102,6 +1243,13 @@ The **hinge loss** is 0 for points safely on the right side and grows linearly w
 :::
 
 :::example Training the soft SVM by gradient descent (PSet 9 P4)
+:::orig [PSet 9 · Problem 4 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=4)
+**(Training a soft SVM by gradient descent)** The soft SVM can be rewritten as the unconstrained problem
+$$\text{minimise}\quad J(w,\theta)=\|w\|^2+C\sum_{i=1}^n\max\big(0,\,1-y_i(w^\top x_i-\theta)\big).$$
+(a) For one training point, the hinge loss is $\ell_i=\max(0,1-y_i(w^\top x_i-\theta))$. Find $\nabla_w\ell_i$ and $\partial\ell_i/\partial\theta$ when $y_i(w^\top x_i-\theta)<1$ and when $y_i(w^\top x_i-\theta)>1$. Write the gradient of $J$ with respect to $w$ and $\theta$.
+(b) Take two training points, $x_1=[1\ \ 2]^\top$ with $y_1=+1$ and $x_2=[2\ \ 0]^\top$ with $y_2=-1$, and use $C=1$. Starting from $w=0$, $\theta=0$, carry out two gradient descent steps with step size $\eta=0.1$. Record $w$, $\theta$ and $J$ after each step.
+(c) The 0/1 loss version, $\|w\|^2+C$ (number of misclassified points), cannot be minimised this way. Explain why, in terms of its gradient.
+:::
 $J(w,\theta)=\lVert w\rVert^2+C\sum_i\max\big(0,1-y_i(w^\top x_i-\theta)\big)$, $C=1$, points $x_1=(1,2)$, $y_1=+1$ and $x_2=(2,0)$, $y_2=-1$, start $w=0$, $\theta=0$, $\eta=0.1$.
 :::steps
 Gradient of one hinge term: if $y_i(w^\top x_i-\theta)<1$ (point in the active set $A$) it is linear, otherwise 0
@@ -1121,6 +1269,14 @@ Why not minimise the 0/1 error count this way: its gradient is zero almost every
 :::
 
 :::example Slacks and cost (2025 Quiz 5 Q1)
+:::orig [2025 Quiz 5 · Question 1 ↗](pdfs/past/Quiz-2025-5.pdf#page=3)
+Consider Soft SVM objective:
+$$\min\ \frac12\|w\|^2+C\sum_i\xi_i\qquad\text{subject to}\qquad y_i(w^\top x_i+b)\ge1-\xi_i,\quad\xi_i\ge0$$
+Given data points $x_1=(0,0)$, $y_1=+1$, and $x_2=(2,0)$, $y_2=-1$.
+(a) Show that no perfectly separating linear classifier exists with margin 1.
+(b) Compute minimal slack $\xi_1$ and $\xi_2$ for classifier $w=(1,0)$, $b=-0.5$.
+(c) For $C=10$ compute the cost.
+:::
 $x_1=(0,0)$ with $y=+1$, $x_2=(2,0)$ with $y=-1$; classifier $w=(1,0)$, $b=-0.5$, $C=10$.
 :::steps
 Margins $y_i(w^\top x_i+b)$
@@ -1166,6 +1322,11 @@ We never build $\phi$; we store only the support vectors and their weights.
 :::
 
 :::example Feature map of $(x^\top z+1)^2$ in $\mathbb R^2$ (Fall 2025 Q8, 2025 Quiz 5 Q2)
+:::orig [Fall 2025 final, Part II · Problem 8 ↗](pdfs/past/Final-2025-Part2.pdf#page=7)
+Let $x=[x_1,x_2]^\top\in\mathbb R^2$ and consider the polynomial kernel $k(x,z)=(x^\top z+1)^2$.
+(a) Construct an explicit feature map $\phi:\mathbb R^2\to\mathbb R^6$ such that $k(x,z)=\phi(x)^\top\phi(z)$.
+(b) State the dimension of the corresponding feature space for $(x^\top z+1)^p$ in $\mathbb R^2$ (general $p$).
+:::
 :::steps
 Expand
 $$
@@ -1175,7 +1336,17 @@ Write each term as (a function of $x$) × (the same function of $z$)
 $$
 \phi(x)=\begin{bmatrix}x_1^2&\sqrt2\,x_1x_2&x_2^2&\sqrt2\,x_1&\sqrt2\,x_2&1\end{bmatrix}^\top\in\mathbb R^6
 $$
-Check with $x=(1,2)$, $z=(2,1)$: directly $x^\top z=4$, $K=25$; through the features
+:::
+F25 Q8(b): for general $p$ the features are all monomials of degree $\le p$ in two variables, so the dimension is $\binom{p+2}{2}=\tfrac{(p+1)(p+2)}2$ (for $p=2$: 6 ✓).
+:::orig [2025 Quiz 5 · Question 2 ↗](pdfs/past/Quiz-2025-5.pdf#page=3)
+Consider the polynomial kernel of degree 2 defined as $K(x,z)=(1+x^\top z)^2$, for input vectors $x,z\in\mathbb{R}^2$.
+(a) Derive an explicit feature mapping $\phi(x)$ such that $K(x,z)=\phi(x)^\top\phi(z)$.
+(b) For $x=(1,2)^\top$ and $z=(2,1)^\top$, compute $K(x,z)$ directly from the kernel definition.
+(c) Using your mapping $\phi(\cdot)$ from part (a), compute $\phi(x)^\top\phi(z)$ for the same $x$ and $z$, and verify that it matches the result from part (b).
+:::
+(a) is the same $\phi$ as above.
+:::steps
+(b), (c) Check with $x=(1,2)$, $z=(2,1)$: directly $x^\top z=4$, $K=25$; through the features
 $$
 \phi(x)^\top\phi(z)=1\cdot4+(2\sqrt2)(2\sqrt2)+4\cdot1+(\sqrt2)(2\sqrt2)+(2\sqrt2)(\sqrt2)+1=4+8+4+4+4+1=25\ \checkmark
 $$
@@ -1183,6 +1354,15 @@ $$
 :::
 
 :::example The XOR pattern with a polynomial kernel (PSet 9 P5)
+:::orig [PSet 9 · Problem 5 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=4)
+**(A kernel SVM for an "XOR" pattern)** A machine-monitoring system reads two sensors, each measuring deviation from its normal value. A fault ($y=+1$) occurs when both deviate in the same direction; otherwise the machine is fine ($y=-1$). The training data are
+$$\begin{aligned}x_1&=\begin{pmatrix}1\\1\end{pmatrix},&x_2&=\begin{pmatrix}-1\\-1\end{pmatrix}&&(y=+1),\\x_3&=\begin{pmatrix}1\\-1\end{pmatrix},&x_4&=\begin{pmatrix}-1\\1\end{pmatrix}&&(y=-1).\end{aligned}$$
+An SVM with the polynomial kernel $K(x,z)=(1+x^\top z)^2$ is trained on these data. All four points are support vectors, with $\alpha_i=1/8$ for every $i$, and $\theta=0$.
+(a) Sketch the data and explain why no linear classifier can separate them.
+(b) Compute the $4\times4$ Gram matrix with entries $K(x_i,x_j)$.
+(c) Use the Gram matrix to evaluate $f(x_j)=\sum_i\alpha_iy_iK(x_i,x_j)-\theta$ at each training point. Where do the training points lie relative to the plus and minus planes?
+(d) Expand $f(x)$ for a general $x=[x^{(1)}\ x^{(2)}]^\top$ and simplify it. (Hint: write $a=x^{(1)}+x^{(2)}$ and $b=x^{(1)}-x^{(2)}$.) Describe the decision boundary, and classify the new readings $[2\ \ 0.5]^\top$ and $[-3\ \ 0.2]^\top$.
+:::
 Faults $(1,1),(-1,-1)$ with $y=+1$; healthy $(1,-1),(-1,1)$ with $y=-1$. No line separates them (each pair's segment passes through the centre). With $K=(1+x^\top z)^2$, all four points are support vectors, $\alpha_i=\tfrac18$, $\theta=0$.
 :::steps
 Gram matrix: $x_i^\top x_i=2\Rightarrow9$; opposite corners $x^\top z=-2\Rightarrow1$; neighbours $x^\top z=0\Rightarrow1$
@@ -1201,10 +1381,29 @@ $$
 Boundary $x^{(1)}x^{(2)}=0$: the two axes. $(2,0.5)$: $f=1>0$, fault; $(-3,0.2)$: $f=-0.6<0$, healthy.
 :::
 
-:::example What the kernel saves, and the RBF as similarity (PSet 9 P6–P7)
+:::example What the kernel saves (PSet 9 P6)
+:::orig [PSet 9 · Problem 6 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=5)
+**(What the kernel trick saves)** For $d=2$ the quadratic kernel $K(x,z)=(1+x^\top z)^2$ equals $\phi(x)^\top\phi(z)$ with
+$$\phi(x)=\big[\,1\ \ (x^{(1)})^2\ \ \sqrt2\,x^{(1)}x^{(2)}\ \ (x^{(2)})^2\ \ \sqrt2\,x^{(1)}\ \ \sqrt2\,x^{(2)}\,\big]^\top.$$
+(a) For $x=[1\ \ 2]^\top$ and $z=[3\ \ {-1}]^\top$, compute $K(x,z)$ in two ways: directly from the formula, and by forming $\phi(x)$ and $\phi(z)$ and taking their inner product. Which way is less work?
+(b) A digit classifier works on $28\times28$ grayscale images, so $x\in\mathbb{R}^{784}$. For the cubic kernel $(1+x^\top z)^3$, the matching feature vectors $\phi(x)$ have about 81 million entries. Roughly how many multiplications does one inner product $\phi(x)^\top\phi(z)$ take, compared with computing $(1+x^\top z)^3$ directly? In one or two sentences, explain what the kernel trick lets the SVM do.
+(c) Training needs the kernel value for every pair of training points. If the number of training images doubles, by what factor does the number of kernel values grow? What does this suggest about kernel SVMs on very large datasets?
+:::
 - $x=(1,2)$, $z=(3,-1)$: directly $x^\top z=1$, $K=(1+1)^2=4$ (2 multiplications); through the 6 features it is 6 products. For images in $\mathbb R^{784}$ with the cubic kernel, $\phi$ has about 81 million entries, but $K$ needs about 784 multiplications.
 - Training needs $K$ for every pair: doubling the data multiplies the kernel values by about 4 ($n^2$ growth), so kernel SVMs are slow on huge datasets.
-- RBF with $\gamma=0.5$: $K\big((1,0),(0,0)\big)=e^{-0.5\cdot1}\approx0.61$; identical points give 1; far points give nearly 0. Large $\gamma$ makes similarity die off fast (wiggly boundary, overfit); choose $C$ and $\gamma$ by validation (PSet 9 P8).
+:::
+
+:::example The RBF kernel as similarity (PSet 9 P7)
+:::orig [PSet 9 · Problem 7 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=6)
+**(The Gaussian kernel as a similarity score)** The Gaussian (radial basis function) kernel is $K(x,z)=\exp\big(-\|x-z\|^2/\sigma^2\big)=\exp\big(-\gamma\|x-z\|^2\big)$. Consider three training points $x_1=[0\ \ 0]^\top$, $x_2=[1\ \ 0]^\top$, $x_3=[3\ \ 0]^\top$.
+(a) With $\gamma=1$, compute $K(x_1,x_1)$, $K(x_1,x_2)$ and $K(x_1,x_3)$. Explain why $K$ behaves like a similarity score between 0 and 1.
+(b) What happens to $K(x_1,x_2)$ when $\gamma$ is very small (say 0.01) and when it is very large (say 100)? In each case, does the SVM see the training points as all alike or all unrelated, and is it more likely to underfit or overfit?
+(c) The classifier is $f(x)=\sum_i\alpha_iy_iK(x_i,x)-\theta$. With a very large $\gamma$, what is $f(x)$ at a point far from every training point? What does this say about how the classifier behaves on new data?
+:::
+- **(a)** $\gamma=1$: $K(x_1,x_1)=e^0=1$, $K(x_1,x_2)=e^{-1}\approx0.368$, $K(x_1,x_3)=e^{-9}\approx0.0001$. Identical points give 1 and the value decays to 0 with distance: a similarity score.
+- **(b)** $\gamma=0.01$: $K(x_1,x_2)=e^{-0.01}\approx0.99$, all points look alike, very smooth boundary, underfit. $\gamma=100$: $e^{-100}\approx0$, all points look unrelated, boundary wraps around single points, overfit.
+- **(c)** Far from every training point all $K\approx0$, so $f(x)\approx-\theta$: the same answer everywhere. It memorised the data and does not generalise.
+- Another value, $\gamma=0.5$: $K\big((1,0),(0,0)\big)=e^{-0.5\cdot1}\approx0.61$; identical points give 1; far points give nearly 0. Large $\gamma$ makes similarity die off fast (wiggly boundary, overfit); choose $C$ and $\gamma$ by validation (PSet 9 P8).
 :::
 
 :::warn Traps
@@ -1287,9 +1486,19 @@ Names: **prior** $P(A)$ (belief before the data), **likelihood** $P(B\mid A)$ (h
 :::
 
 :::example Radar (PSet 10 P2)
+:::orig [PSet 10 · Problem 2 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=1)
+An aircraft is present in an area with probability 0.05. If it is present, the radar detects it with probability 0.99. If it is not present, the radar raises a false alarm with probability 0.10.
+(a) Find the probability of a false alarm (no aircraft, but a detection) and of a missed detection (aircraft present, but no detection).
+(b) Find the probability that the radar registers a detection.
+(c) Given that the radar registers a detection, find the probability that an aircraft is actually present.
+:::
 Aircraft present $P(A)=0.05$; detection $P(B\mid A)=0.99$; false alarm $P(B\mid A^c)=0.10$.
 :::steps
-Evidence by total probability
+(a) False alarm and missed detection, by the product rule
+$$
+P(A^c\cap B)=0.95(0.10)=0.095,\qquad P(A\cap B^c)=0.05(0.01)=0.0005
+$$
+(b) Evidence by total probability
 $$
 P(B)=0.05(0.99)+0.95(0.10)=0.0495+0.095=0.1445
 $$
@@ -1302,6 +1511,15 @@ Two thirds of alarms are false: aircraft are rare (the **base rate** dominates).
 :::
 
 :::example Three companies (2025 Quiz 6 Q1, 4 marks)
+:::orig [2025 Quiz 6 · Question 1 ↗](pdfs/past/Quiz-2025-6.pdf#page=1)
+To ensure reliable IoT-enabled vending machines in Pakistan, manufacturers monitor machine defects through AI-based anomaly detection systems. Suppose three companies A, B, and C produce vending machines, and their market shares and defect rates are as follows:
+
+- Company A: Produces 80% of all vending machines and has a defect rate of 4%.
+- Company B: Produces 15% of all vending machines and has a defect rate of 6%.
+- Company C: Produces 5% of all vending machines and has a defect rate of 9%.
+
+An AI model has flagged a randomly selected vending machine as defective. We aim to determine the probability that this defective machine came from Company A
+:::
 Market shares $0.80,\ 0.15,\ 0.05$; defect rates $0.04,\ 0.06,\ 0.09$. A machine is flagged defective: $P(A\mid D)$?
 :::steps
 Evidence by total probability
@@ -1313,10 +1531,23 @@ $$
 P(A\mid D)=\frac{0.032}{0.0455}\approx0.703
 $$
 :::
-F25 Part II Q5 is the same with two factories: $P(H)=0.97(0.55)+0.92(0.45)=0.9475$, $P(A\mid H)=0.5335/0.9475\approx0.563$.
+:::
+
+:::example Two factories (Fall 2025 final, Part II Q5)
+:::orig [Fall 2025 final, Part II · Problem 5 ↗](pdfs/past/Final-2025-Part2.pdf#page=5)
+Two factories A and B supply components. 55% come from A and 45% from B. A component works beyond a specified lifetime with probability $P(H\mid A)=0.97$ if made by A and $P(H\mid B)=0.92$ if made by B, where $H$ is the event "works beyond the lifetime".
+(a) Compute $P(H)$.
+(b) Compute $P(A\mid H)$.
+:::
+The same method with two sources: $P(H)=0.97(0.55)+0.92(0.45)=0.9475$, $P(A\mid H)=0.5335/0.9475\approx0.563$.
 :::
 
 :::example Prior × likelihood table (PSet 10 P3: coins A, B, C)
+:::orig [PSet 10 · Problem 3 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=2)
+A drawer contains 2 type-A coins ($P(\text{heads})=0.5$), 2 type-B coins ($P(\text{heads})=0.6$) and 1 type-C coin ($P(\text{heads})=0.9$). You pick a coin at random, toss it once, and get heads.
+(a) Identify the prior, the likelihood and the evidence in this problem.
+(b) Find the posterior probability of each coin type.
+:::
 | type | prior | likelihood $P(H\mid\cdot)$ | product | posterior |
 |---|---|---|---|---|
 | A | 0.4 | 0.5 | 0.20 | 0.323 |
@@ -1434,6 +1665,14 @@ d-pdf-cdf|PSet 10 P9: the pdf (area = probability) and its CDF
 :::
 
 :::example The standard pdf question (PSet 10 P9): $f(x)=C(4x-2x^2)$ on $(0,2)$
+:::orig [PSet 10 · Problem 9 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=5)
+A continuous random variable $X$ has pdf
+$$f(x)=\begin{cases}C(4x-2x^2),&0<x<2,\\0,&\text{otherwise.}\end{cases}$$
+(a) Find $C$.
+(b) Find $P(X>1)$.
+(c) Find the CDF $F(x)$ for all $x$.
+(d) Find $\mathbb E[X]$ and $\operatorname{var}(X)$.
+:::
 :::steps
 Normalise (total area 1)
 $$
@@ -1534,6 +1773,11 @@ Independent ⇒ $\mathbb E[XY]=\mathbb E X\,\mathbb E Y$ ⇒ $\operatorname{cov}
 :::
 
 :::example Uniform quantisation noise (2025 Quiz 6 Q2, 6 marks)
+:::orig [2025 Quiz 6 · Question 2 ↗](pdfs/past/Quiz-2025-6.pdf#page=1)
+In digital audio and image processing, a continuous-valued signal is often quantized to a finite set of levels. A common model for quantization error is uniform noise.
+Let a single clean sample (e.g., a pixel or audio sample) be denoted by $x_0\in\mathbb{R}$. After uniform quantization with step size $\Delta>0$, we model the observed (noisy) value as $Y=x_0+U$, where $U$ represents the quantization error and follows a uniform distribution given by $U\sim\text{Unif}\big[-\tfrac\Delta2,\tfrac\Delta2\big]$.
+For fixed $x_0$ and $\Delta$, view $Y$ as a random variable over the noise $U$. Find the mean and variance of $Y$. What is the pdf of $Y$?
+:::
 $Y=x_0+U$ with $x_0$ fixed and $U\sim\text{Unif}\big[-\tfrac\Delta2,\tfrac\Delta2\big]$. Find $\mathbb E[Y]$, $\operatorname{var}(Y)$ and the pdf of $Y$.
 :::steps
 Uniform facts with $a=-\tfrac\Delta2$, $b=\tfrac\Delta2$
@@ -1552,6 +1796,19 @@ $$
 :::
 
 :::example A joint pmf table end to end (PSet 10 P7, condensed)
+:::orig [PSet 10 · Problem 7 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=4)
+Random variables $X$ and $Y$ have joint pmf
+$$p_{X,Y}(x,y)=c\,(x^2+y^2),\qquad x\in\{1,2,4\},\ y\in\{1,3\},$$
+and $p_{X,Y}(x,y)=0$ otherwise.
+(a) Find $c$.
+(b) Find $P(Y<X)$, $P(Y>X)$ and $P(Y=X)$.
+(c) Find the marginal pmfs $p_X$ and $p_Y$. Are $X$ and $Y$ independent?
+(d) Find the conditional pmf $p_{Y\mid X}(\cdot\mid4)$, and the conditional expectation $\mathbb E[Y\mid X=x]$ for each $x$.
+(e) Find $\mathbb E[X]$ and $\mathbb E[Y]$, and verify the law of total expectation $\mathbb E\big[\mathbb E[Y\mid X]\big]=\mathbb E[Y]$.
+(f) Find $\mathbb E[XY]$, $\operatorname{var}(X)$, $\operatorname{var}(Y)$, $\operatorname{cov}(X,Y)$ and $\operatorname{var}(X+Y)$.
+:::
+*Condensed: the key steps only. Parts (b), (d), (e) and the variances in (f) are worked in full on the [PSet 10 page](pset10-explained.html).*
+
 $p(x,y)=\tfrac{x^2+y^2}{72}$ for $x\in\{1,2,4\}$, $y\in\{1,3\}$ (the 72 makes the six entries $2,5,17,10,13,25$ sum to 1).
 :::steps
 Marginals (column and row sums over 72)
@@ -1570,6 +1827,9 @@ $$
 :::
 
 :::example The trapped miner (PSet 10 P8): total expectation
+:::orig [PSet 10 · Problem 8 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=5)
+A miner is trapped in a mine with three doors. Door 1 leads to safety after 3 hours of travel. Door 2 leads back to the mine after 5 hours, and door 3 leads back to the mine after 7 hours. Each time he chooses, he is equally likely to pick any of the three doors. Find the expected time until he reaches safety.
+:::
 Door 1: safe after 3 h; door 2: back after 5 h; door 3: back after 7 h; each door equally likely each time.
 :::steps
 Condition on the first door; after doors 2 or 3 the problem restarts
@@ -1590,7 +1850,11 @@ $$
 - **KL divergence** $\mathrm{KL}(p\Vert q)=\sum_xp(x)\log\frac{p(x)}{q(x)}=H(p,q)-H(p)\ge0$, $=0$ iff $p=q$, **not symmetric** ($0.2075$ vs $0.1887$ bits in PSet 10 P12).
 :::
 
-:::example Entropy, KL and softmax numbers (PSet 10 P12–P13)
+:::example Entropy and KL numbers (PSet 10 P12)
+:::orig [PSet 10 · Problem 12 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=7)
+(a) A fair coin is flipped until the first head appears. Let $X$ be the number of flips required. Find the entropy $H(X)$ in bits. You may use $\sum_{n=0}^\infty nr^n=r/(1-r)^2$ for $|r|<1$.
+(b) On $\{0,1\}$, let $p=(1/2,1/2)$ and $q=(3/4,1/4)$. Compute $D(p\Vert q)$ and $D(q\Vert p)$ in bits, and comment on the result.
+:::
 :::steps
 Flips until the first head: $P(X=n)=2^{-n}$, surprise $n$ bits
 $$
@@ -1600,9 +1864,29 @@ $p=(\tfrac12,\tfrac12)$, $q=(\tfrac34,\tfrac14)$
 $$
 D(p\Vert q)=1-\tfrac12\log_23\approx0.2075,\qquad D(q\Vert p)=\tfrac34\log_23-1\approx0.1887\quad(\text{bits; not equal})
 $$
-Softmax of $[1,3,0]$ and the cross-entropy for true class 1 vs class 2
+:::
+:::
+
+:::example Softmax and cross-entropy (PSet 10 P13)
+:::orig [PSet 10 · Problem 13 ↗](pdfs/psets/PSet-10-with-Solutions.pdf#page=7)
+A classifier turns a score vector $z$ into class probabilities with $\operatorname{softmax}(z)_k=e^{z_k}/\sum_je^{z_j}$.
+(a) Compute $\operatorname{softmax}([7,7,7,7])$ and explain the result.
+(b) Compute $\operatorname{softmax}([1,3,0])$ to three decimal places.
+(c) For the output in (b), find the cross-entropy loss $-\ln q(\text{true class})$ when the true class is class 1, and when it is class 2.
+(d) Let $K\in\{1,2,3\}$ be the class index. Compute $\mathbb E[K]$ with respect to the softmax distribution from (b), and with respect to the uniform distribution on $\{1,2,3\}$.
+:::
+:::steps
+(a) Equal scores give equal probabilities (no preference)
+$$
+\operatorname{softmax}([7,7,7,7])=\big(\tfrac14,\tfrac14,\tfrac14,\tfrac14\big)
+$$
+(b), (c) Softmax of $[1,3,0]$ and the cross-entropy for true class 1 vs class 2
 $$
 \frac{(e,\ e^3,\ 1)}{e+e^3+1}\approx(0.114,\ 0.844,\ 0.042),\qquad-\ln0.114\approx2.17,\qquad-\ln0.844\approx0.17
+$$
+(d) Same $K$, two distributions
+$$
+\mathbb E_{\text{softmax}}[K]=0.114+2(0.844)+3(0.042)\approx1.93,\qquad\mathbb E_{\text{uniform}}[K]=2
 $$
 :::
 :::
@@ -1697,7 +1981,7 @@ $$
 :::
 :::
 
-:::example Non-linear boundary (slides 14–15; Fall 2025 Q4)
+:::example Non-linear boundary (slides 14–15)
 Add squared features: $h_\theta(x)=\sigma\big(\theta_0+\theta_1x^{(1)}+\theta_2x^{(2)}+\theta_3(x^{(1)})^2+\theta_4(x^{(2)})^2\big)$, with $\theta=(-2.25,0,0,1,1)$:
 :::steps
 Boundary
@@ -1709,7 +1993,13 @@ $$
 (1,1):\ -2.25+2=-0.25<0\Rightarrow\text{class }0;\qquad(1,2):\ -2.25+5=2.75>0\Rightarrow\text{class }1
 $$
 :::
-For a circle of radius $r$: $\theta=(-r^2,0,0,1,1)$. The model stays linear in $\theta$: the same trick as polynomial regression and kernel feature maps.
+:::
+
+:::example Circular boundary of radius $r$ (Fall 2025 final, Part II Q4)
+:::orig [Fall 2025 final, Part II · Problem 4 ↗](pdfs/past/Final-2025-Part2.pdf#page=5)
+You are asked to learn a circular decision boundary in $\mathbb R^2$ of radius $r>0$ centered at the origin. Consider the feature map $\phi(x)=\big(1,\ x_1,\ x_2,\ x_1^2,\ x_2^2\big)^\top$ and $h_\theta(x)=\sigma(\theta^\top\phi(x))$. Find a parameter vector $\theta$ for the decision boundary.
+:::
+The circle is $x_1^2+x_2^2-r^2=0$, so match coefficients with $\theta^\top\phi(x)$: $\theta=(-r^2,0,0,1,1)$. The model stays linear in $\theta$: the same trick as polynomial regression and kernel feature maps.
 :::
 
 :::remember ★ Remember

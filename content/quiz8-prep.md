@@ -60,8 +60,22 @@ Geometric shortcut: the max-margin boundary is the **perpendicular bisector of t
 
 ### P1 · Hard SVM for a spam filter
 
-:::origc [PSet 9 · Problem 1 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=1)
-Spam ($+1$): $(2,2),(2,3),(3,2)$. Legitimate ($-1$): $(0,0),(1,0),(0,1)$. (a) Boundaries $H_1: x^{(1)}=1.5$ and $H_2: x^{(1)}+x^{(2)}=2.5$ both separate the data; a new legitimate email arrives at $(1.6,0.2)$ — which boundary gets it right, and why? (b) Find the hard SVM $(w,\theta)$ assuming $w=(a,a)$. (c) Support vectors, plus/minus planes, margin. (d) Which emails can be removed without changing the classifier? What if a new legitimate email at $(1.5,1)$ is added?
+:::orig [PSet 9 · Problem 1 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=1)
+**(Hard SVM for a spam filter)** A spam filter describes each email by $x=[x^{(1)}\ x^{(2)}]^\top$, where $x^{(1)}$ is a scaled count of suspicious links and $x^{(2)}$ a scaled count of words like "free" or "winner". Spam is labelled $y=+1$ and legitimate email $y=-1$.
+
+| Email | $x^{(1)}$ | $x^{(2)}$ | $y$ |
+|---|---|---|---|
+| 1 | 2 | 2 | +1 |
+| 2 | 2 | 3 | +1 |
+| 3 | 3 | 2 | +1 |
+| 4 | 0 | 0 | −1 |
+| 5 | 1 | 0 | −1 |
+| 6 | 0 | 1 | −1 |
+
+(a) Two engineers propose the boundaries $H_1$: $x^{(1)}=1.5$ and $H_2$: $x^{(1)}+x^{(2)}=2.5$. Both classify all six emails correctly. A new legitimate email arrives at $x=[1.6\ \ 0.2]^\top$, slightly different from email 5. Which boundary gets it right, and what property of that boundary explains this?
+(b) Find the hard SVM classifier $(w,\theta)$. The data are symmetric about the line $x^{(1)}=x^{(2)}$, so you may assume $w=[a\ \ a]^\top$. Write the six constraints in terms of $a$ and $\theta$, decide which of them matter, and minimise $\|w\|^2$.
+(c) Identify the support vectors, write the equations of the plus and minus planes, and compute the margin $\rho$.
+(d) Which emails could be removed from the training set without changing the classifier? What happens if a new legitimate email at $[1.5\ \ 1]^\top$ is added to the training set?
 :::
 
 :::figs
@@ -97,8 +111,12 @@ $w=\big(\tfrac23,\tfrac23\big)$, $\theta=\tfrac53$: boundary $x^{(1)}+x^{(2)}=2.
 
 ### P2 · When the hard SVM breaks, and what the soft SVM does
 
-:::origc [PSet 9 · Problem 2 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=2)
-One feature, $f(x)=wx-\theta$, boundary $x=\theta/w$. Data: $x=-3,-1$ (label $-1$) and $x=2,4$ (label $+1$). (a) Hard SVM, boundary, margin. (b) Add $x=0$ with label $+1$: new solution; by what factor did the margin change? (c) Compare A = answer (a) and B = answer (b) under $w^2+C\sum\xi_i$; for which $C$ is A preferred? (d) Instead add $x=3$ with label $-1$: why does the hard SVM fail and the soft SVM not?
+:::orig [PSet 9 · Problem 2 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=2)
+**(When the hard SVM breaks, and what the soft SVM does)** A one-feature classifier is $f(x)=wx-\theta$, with boundary point $x=\theta/w$. The training data are $x=-3,-1$ with label $-1$ and $x=2,4$ with label $+1$.
+(a) Find the hard SVM solution $(w,\theta)$, the boundary point and the margin $\rho$.
+(b) One extra training point is added: $x=0$ with label $+1$ (a correct but unusual example). Find the new hard SVM solution, boundary and margin. By what factor did the margin change?
+(c) For the data in (b), compare two candidates under the soft SVM objective $w^2+C\sum_i\xi_i$: classifier A is your answer to (a) and classifier B your answer to (b). Compute both objectives as functions of $C$, and find the range of $C$ for which A is preferred. Interpret the result.
+(d) Suppose instead that the extra point is $x=3$ with label $-1$ (a labelling mistake). Explain why the hard SVM now has no solution, and why the soft SVM still does.
 :::
 
 :::figs
@@ -141,8 +159,17 @@ Small $C$: violations are cheap, so the wide-margin classifier wins and treats $
 
 ### P3 · Reading a soft SVM: slacks and errors
 
-:::origc [PSet 9 · Problem 3 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=3)
-A soft SVM ($C=4$) gives $w=(1,1)$, $\theta=2$. Disease ($+1$): $(2,2),(2,1),(1,1.5),(0.5,1)$. Healthy ($-1$): $(0,0),(1,0),(0.2,1.5),(1.3,1)$. (a) $y_i(w^\top x_i-\theta)$ and $\xi_i$ for each. (b) Group into $\xi=0$, $0<\xi\le1$, $\xi>1$; count errors vs $\sum\xi_i$. (c) Which are support vectors?
+:::orig [PSet 9 · Problem 3 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=3)
+**(Reading a soft SVM: slacks and errors)** A clinic screens patients using two standardised blood-test measurements $x=[x^{(1)}\ x^{(2)}]^\top$, with $y=+1$ for disease and $y=-1$ for healthy. A soft SVM trained with $C=4$ gives $w=[1\ \ 1]^\top$, $\theta=2$.
+
+| Patient | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| $x$ | (2, 2) | (2, 1) | (1, 1.5) | (0.5, 1) | (0, 0) | (1, 0) | (0.2, 1.5) | (1.3, 1) |
+| $y$ | +1 | +1 | +1 | +1 | −1 | −1 | −1 | −1 |
+
+(a) Compute $y_i(w^\top x_i-\theta)$ and the slack $\xi_i$ for every patient.
+(b) Sort the patients into three groups: on or beyond the plus/minus plane of their class ($\xi_i=0$), correctly classified but inside the margin ($0<\xi_i\le1$), and misclassified ($\xi_i>1$). How many training errors does the classifier make, and how does this compare with $\sum_i\xi_i$? Explain why $\sum_i\xi_i$ can never be smaller than the number of training errors.
+(c) Which patients influence the classifier (are support vectors), and which could move slightly without changing it?
 :::
 
 :::figs
@@ -165,8 +192,12 @@ With $s=x^{(1)}+x^{(2)}$, $f=s-2$, and $\xi=\max(0,1-yf)$:
 
 ### P4 · Training a soft SVM by gradient descent
 
-:::origc [PSet 9 · Problem 4 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=4)
-$J(w,\theta)=\|w\|^2+C\sum_i\max(0,1-y_i(w^\top x_i-\theta))$. (a) Gradients of one hinge term when $m_i<1$ and $m_i>1$; the gradient of $J$. (b) $x_1=(1,2)$, $y_1=+1$; $x_2=(2,0)$, $y_2=-1$; $C=1$, start $w=0,\theta=0$, step $\eta=0.1$: two steps, record $w,\theta,J$. (c) Why can't the 0/1-loss version be minimised this way?
+:::orig [PSet 9 · Problem 4 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=4)
+**(Training a soft SVM by gradient descent)** The soft SVM can be rewritten as the unconstrained problem
+$$\text{minimise}\quad J(w,\theta)=\|w\|^2+C\sum_{i=1}^n\max\big(0,\,1-y_i(w^\top x_i-\theta)\big).$$
+(a) For one training point, the hinge loss is $\ell_i=\max(0,1-y_i(w^\top x_i-\theta))$. Find $\nabla_w\ell_i$ and $\partial\ell_i/\partial\theta$ when $y_i(w^\top x_i-\theta)<1$ and when $y_i(w^\top x_i-\theta)>1$. Write the gradient of $J$ with respect to $w$ and $\theta$.
+(b) Take two training points, $x_1=[1\ \ 2]^\top$ with $y_1=+1$ and $x_2=[2\ \ 0]^\top$ with $y_2=-1$, and use $C=1$. Starting from $w=0$, $\theta=0$, carry out two gradient descent steps with step size $\eta=0.1$. Record $w$, $\theta$ and $J$ after each step.
+(c) The 0/1 loss version, $\|w\|^2+C$ (number of misclassified points), cannot be minimised this way. Explain why, in terms of its gradient.
 :::
 
 **(a)** If $m_i<1$: $\nabla_w\ell_i=-y_ix_i$, $\partial\ell_i/\partial\theta=y_i$; if $m_i>1$: both $0$. With $\mathcal A=\{i:m_i<1\}$: $\nabla_wJ=2w-C\sum_{\mathcal A}y_ix_i$, $\partial J/\partial\theta=C\sum_{\mathcal A}y_i$.
@@ -208,8 +239,14 @@ Both points are classified correctly after step 1, and $J$ keeps falling as the 
 
 ### P5 · A kernel SVM for an "XOR" pattern
 
-:::origc [PSet 9 · Problem 5 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=4)
-Faults ($+1$): $(1,1),(-1,-1)$; fine ($-1$): $(1,-1),(-1,1)$. Kernel $K(x,z)=(1+x^\top z)^2$, all four are support vectors with $\alpha_i=\tfrac18$, $\theta=0$. (a) Why can no line separate them? (b) The $4\times4$ Gram matrix. (c) $f(x_j)$ at each training point. (d) Expand $f(x)$ and classify $(2,0.5)$ and $(-3,0.2)$.
+:::orig [PSet 9 · Problem 5 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=4)
+**(A kernel SVM for an "XOR" pattern)** A machine-monitoring system reads two sensors, each measuring deviation from its normal value. A fault ($y=+1$) occurs when both deviate in the same direction; otherwise the machine is fine ($y=-1$). The training data are
+$$\begin{aligned}x_1&=\begin{pmatrix}1\\1\end{pmatrix},&x_2&=\begin{pmatrix}-1\\-1\end{pmatrix}&&(y=+1),\\x_3&=\begin{pmatrix}1\\-1\end{pmatrix},&x_4&=\begin{pmatrix}-1\\1\end{pmatrix}&&(y=-1).\end{aligned}$$
+An SVM with the polynomial kernel $K(x,z)=(1+x^\top z)^2$ is trained on these data. All four points are support vectors, with $\alpha_i=1/8$ for every $i$, and $\theta=0$.
+(a) Sketch the data and explain why no linear classifier can separate them.
+(b) Compute the $4\times4$ Gram matrix with entries $K(x_i,x_j)$.
+(c) Use the Gram matrix to evaluate $f(x_j)=\sum_i\alpha_iy_iK(x_i,x_j)-\theta$ at each training point. Where do the training points lie relative to the plus and minus planes?
+(d) Expand $f(x)$ for a general $x=[x^{(1)}\ x^{(2)}]^\top$ and simplify it. (Hint: write $a=x^{(1)}+x^{(2)}$ and $b=x^{(1)}-x^{(2)}$.) Describe the decision boundary, and classify the new readings $[2\ \ 0.5]^\top$ and $[-3\ \ 0.2]^\top$.
 :::
 
 :::figs
@@ -244,8 +281,12 @@ The boundary $x^{(1)}x^{(2)}=0$ is the pair of axes: fault when the two deviatio
 
 ### P6 · What the kernel trick saves
 
-:::origc [PSet 9 · Problem 6 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=5)
-(a) For $x=(1,2)$, $z=(3,-1)$ compute $K=(1+x^\top z)^2$ directly and via $\phi$. (b) For 784-pixel images and the cubic kernel ($\phi$ has ~81 million entries), compare the work. (c) If the number of training images doubles, how many more kernel values?
+:::orig [PSet 9 · Problem 6 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=5)
+**(What the kernel trick saves)** For $d=2$ the quadratic kernel $K(x,z)=(1+x^\top z)^2$ equals $\phi(x)^\top\phi(z)$ with
+$$\phi(x)=\big[\,1\ \ (x^{(1)})^2\ \ \sqrt2\,x^{(1)}x^{(2)}\ \ (x^{(2)})^2\ \ \sqrt2\,x^{(1)}\ \ \sqrt2\,x^{(2)}\,\big]^\top.$$
+(a) For $x=[1\ \ 2]^\top$ and $z=[3\ \ {-1}]^\top$, compute $K(x,z)$ in two ways: directly from the formula, and by forming $\phi(x)$ and $\phi(z)$ and taking their inner product. Which way is less work?
+(b) A digit classifier works on $28\times28$ grayscale images, so $x\in\mathbb{R}^{784}$. For the cubic kernel $(1+x^\top z)^3$, the matching feature vectors $\phi(x)$ have about 81 million entries. Roughly how many multiplications does one inner product $\phi(x)^\top\phi(z)$ take, compared with computing $(1+x^\top z)^3$ directly? In one or two sentences, explain what the kernel trick lets the SVM do.
+(c) Training needs the kernel value for every pair of training points. If the number of training images doubles, by what factor does the number of kernel values grow? What does this suggest about kernel SVMs on very large datasets?
 :::
 
 **(a)** Directly: $x^\top z=3-2=1$, $K=(1+1)^2=4$. Via features: $\phi(x)=(1,1,2\sqrt2,4,\sqrt2,2\sqrt2)$, $\phi(z)=(1,9,-3\sqrt2,1,3\sqrt2,-\sqrt2)$, so $\phi(x)^\top\phi(z)=1+9-12+4+6-4=4$ ✓. The direct way needs one 2-D dot product instead of building two 6-D vectors.
@@ -256,8 +297,11 @@ The boundary $x^{(1)}x^{(2)}=0$ is the pair of axes: fault when the two deviatio
 
 ### P7 · The Gaussian kernel as a similarity score
 
-:::origc [PSet 9 · Problem 7 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=6)
-$K(x,z)=\exp(-\gamma\|x-z\|^2)$, points $x_1=(0,0)$, $x_2=(1,0)$, $x_3=(3,0)$. (a) With $\gamma=1$ compute $K(x_1,x_1)$, $K(x_1,x_2)$, $K(x_1,x_3)$. (b) $K(x_1,x_2)$ for $\gamma=0.01$ and $100$: underfit or overfit? (c) With very large $\gamma$, what is $f(x)$ far from all training points?
+:::orig [PSet 9 · Problem 7 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=6)
+**(The Gaussian kernel as a similarity score)** The Gaussian (radial basis function) kernel is $K(x,z)=\exp\big(-\|x-z\|^2/\sigma^2\big)=\exp\big(-\gamma\|x-z\|^2\big)$. Consider three training points $x_1=[0\ \ 0]^\top$, $x_2=[1\ \ 0]^\top$, $x_3=[3\ \ 0]^\top$.
+(a) With $\gamma=1$, compute $K(x_1,x_1)$, $K(x_1,x_2)$ and $K(x_1,x_3)$. Explain why $K$ behaves like a similarity score between 0 and 1.
+(b) What happens to $K(x_1,x_2)$ when $\gamma$ is very small (say 0.01) and when it is very large (say 100)? In each case, does the SVM see the training points as all alike or all unrelated, and is it more likely to underfit or overfit?
+(c) The classifier is $f(x)=\sum_i\alpha_iy_iK(x_i,x)-\theta$. With a very large $\gamma$, what is $f(x)$ at a point far from every training point? What does this say about how the classifier behaves on new data?
 :::
 
 :::figs
@@ -272,8 +316,19 @@ d-svm-rbf|K as a function of distance for three values of γ
 
 ### P8 · Choosing $C$ and $\gamma$
 
-:::origc [PSet 9 · Problem 8 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=6)
-Training/validation accuracy (%) for $C\in\{0.1,1,10,100\}$ and $\gamma\in\{0.001,0.01,0.1,1\}$ (table in the PSet). (a) Which $(C,\gamma)$, and why not one with 100% training accuracy? (b) Where does it underfit / overfit? (c) 9,000 support vectors out of 60,000: what must be stored, and what is computed for a new image?
+:::orig [PSet 9 · Problem 8 ↗](pdfs/psets/PSet-09-with-Solutions.pdf#page=6)
+**(Choosing $C$ and $\gamma$)** A team trains a Gaussian-kernel SVM to recognise handwritten digits. They try several values of $C$ and $\gamma$ and record the accuracy on the training set and on a separate validation set. The results below are hypothetical.
+
+| Training / validation accuracy (%) | $\gamma=0.001$ | $\gamma=0.01$ | $\gamma=0.1$ | $\gamma=1$ |
+|---|---|---|---|---|
+| $C=0.1$ | 88 / 87 | 92 / 91 | 95 / 90 | 99 / 70 |
+| $C=1$ | 91 / 90 | 96 / 95 | 99 / 93 | 100 / 72 |
+| $C=10$ | 93 / 92 | 98.5 / 96.5 | 100 / 93 | 100 / 72 |
+| $C=100$ | 94 / 92.5 | 99.8 / 96 | 100 / 93 | 100 / 72 |
+
+(a) Which $(C,\gamma)$ would you choose, and why not a setting with 100% training accuracy?
+(b) Where in the table does the model underfit, and where does it overfit? Explain each in terms of what $C$ and $\gamma$ control.
+(c) The chosen model has 9,000 support vectors out of 60,000 training images. What does the model need to keep in order to classify a new image, and what does it compute?
 :::
 
 **(a)** $C=10$, $\gamma=0.01$: the highest **validation** accuracy (96.5%). Several settings reach 100% training accuracy but only 72–93% validation — memorisation.
@@ -286,9 +341,21 @@ Training/validation accuracy (%) for $C\in\{0.1,1,10,100\}$ and $\gamma\in\{0.00
 
 ### 2025 HW3 P9 · Where can the fourth point go?
 
-:::origc [2025 HW3 · Problem 9 (16 marks) ↗](pdfs/past/HW3-2025.pdf#page=10) · [solution](pdfs/past/HW3-2025-Solution.pdf#page=10)
-Positive class (circles): $(0,0)$ and $(2,0)$. Negative class (triangles): $(1,3)$ and a variable point $(x,y)$. (a) For which $(x,y)$ is the data linearly separable? (b) With $(x,y)=(1,1)$: draw the max-margin separator, label the support vectors, find $w_0$ and $w=[w_1,w_2]$. (c) The same with $(x,y)=(1,4)$.
+:::orig [2025 HW3 · Problem 9 (16 marks) ↗](pdfs/past/HW3-2025.pdf#page=10) · [solution](pdfs/past/HW3-2025-Solution.pdf#page=10)
+Consider the following 2-class classification problem with circle class as the positive class and triangle class as the negative class. There are a total of 4 points; however, one of the points is labeled as $(x,y)$.
+<img src="assets/fig/o-hw3-p9.jpg" alt="Figure from the homework: circles at (0,0) and (2,0), triangles at (1,3) and a point labelled (x,y)" style="max-width:320px;width:100%" loading="lazy">
+(a) Determine the range of values for $x$ and $y$ for which the data remains linearly separable.
+(b) Now suppose $x=y=1$:
+(i) Draw the maximum margin separator on the graph.
+(ii) Clearly label Support Vectors.
+(iii) Find bias $w_0$ and orientation vector $w=[w_1,w_2]$ for the maximum margin separator.
+(c) Now suppose $x=1$ and $y=4$:
+(i) Draw the maximum margin separator on the graph.
+(ii) Clearly label Support Vectors.
+(iii) Find bias $w_0$ and orientation vector $w=[w_1,w_2]$ for the maximum margin separator.
 :::
+*(Read off the figure: circles at $(0,0)$ and $(2,0)$; triangles at $(1,3)$ and the movable point $(x,y)$.)*
+
 
 :::figs
 d-svm-hw3p9|(b) the gap is from x₂ = 0 to 1; (c) from 0 to 3
@@ -331,9 +398,21 @@ $w_0=1$, $w=(0,-2)$: boundary $1-2x_2=0$, i.e. $x_2=0.5$; margin $2/\|w\|=1$ ✓
 
 ### 2025 HW3 P10 · A feature map makes it separable
 
-:::origc [2025 HW3 · Problem 10 (16 marks) ↗](pdfs/past/HW3-2025.pdf#page=11) · [solution](pdfs/past/HW3-2025-Solution.pdf#page=13)
-Triangles ($+1$): $(0,1),(0,2),(2,0),(3,1),(2,3)$. Circles ($-1$): $(-1,0),(1,1),(1.5,1),(2,1),(1.5,2)$. (a) Fit $w^\top x+w_0$ by gradient descent on the average hinge loss; how many points are misclassified? (b) Map $\hat x=(x_1^2,\ x_2^2,\ \sqrt2x_1x_2)$ and fit a linear classifier on $\hat x$; how many are misclassified now?
+:::orig [2025 HW3 · Problem 10 (16 marks) ↗](pdfs/past/HW3-2025.pdf#page=11) · [solution](pdfs/past/HW3-2025-Solution.pdf#page=13)
+In the following figure, a 2-class (circle $(-1)$ or triangle $(+1)$) classification is being considered based on two input features $x_1$ and $x_2$. Clearly, the data is not linearly separable by a single linear classifier. Our goal is to obtain a new representation of the original 2-dimensional data such that the new data becomes linearly separable by a single linear classifier in the new domain. For this purpose, perform the following:
+(a) Using the given data points, fit a linear classifier of the form: $w^\top x+w_0=0$ using the average Hinge-loss over all points:
+$$I(w)=\frac1N\sum_{i=1}^N\max(0,1-m_i)$$
+where $m_i=y_i(w^\top x_i+w_0)$ is the margin.
+You may want to write a small piece of code for Gradient Descent to obtain the final weight vector. Report the training accuracy of this classifier (specifically, how many points are misclassified?).
+(b) Now, use the following feature map (or kernel) to transform every 2-dimensional point $x_i$ into a new 3-dimensional vector $\hat x_i$: $\hat x_i=\begin{bmatrix}x_{i1}^2\\x_{i2}^2\\\sqrt2\,x_{i1}x_{i2}\end{bmatrix}$
+Once you have the new data, fit a linear classifier (with one extra dimension) on the transformed data: $w^\top\hat x+w_0=0$ using the average Hinge-loss over all points:
+$$\tilde I(w)=\frac1N\sum_{i=1}^N\max(0,1-\hat m_i)$$
+where $\hat m_i=y_i(w^\top\hat x_i+w_0)$.
+You may want to write a small piece of code for Gradient Descent to obtain the final weight vector. Report the training accuracy of this classifier (specifically, how many points are misclassified?).
+<img src="assets/fig/o-hw3-p10.jpg" alt="Figure from the homework: five triangles and five circles on the x1–x2 plane" style="max-width:320px;width:100%" loading="lazy">
 :::
+*(Read off the figure: triangles ($+1$) at $(0,1),(0,2),(2,0),(3,1),(2,3)$; circles ($-1$) at $(-1,0),(1,1),(1.5,1),(2,1),(1.5,2)$.)*
+
 
 :::figs
 d-svm-hw3p10|The posted 3-D weights give a curved (conic) boundary in the plane
@@ -343,6 +422,13 @@ d-svm-hw3p10|The posted 3-D weights give a curved (conic) boundary in the plane
 - **(b)** In the lifted space a plane $w^\top\hat x+w_0=0$ is, back in the original plane, the **conic** $w_1x_1^2+w_2x_2^2+\sqrt2w_3x_1x_2+w_0=0$. The posted weights $w_0=-1.569$, $w=(0.7025,1.053,-1.148)$ classify **9/10** correctly (only $(0,1)$ is still wrong) — the kernel idea in action: linear in $\hat x$, curved in $x$. Note this $\hat x$ is part of the $\phi$ for $(1+x^\top z)^2$ (without the constant and linear terms), i.e. the kernel $(x^\top z)^2$.
 
 ### 2025 HW3 P8 · Why smooth the hinge?
+
+:::orig [2025 HW3 · Problem 8 (12 marks) ↗](pdfs/past/HW3-2025.pdf#page=9)
+The ML operations team at Cohere is training a large classification model using the hinge loss (the loss function used by support vector machines): $L(\alpha)=\max(0,1-\alpha)$
+However, they want to apply gradient-based methods like L-BFGS that require smooth, differentiable objectives. The problem? The hinge loss has a kink at $\alpha=1$.
+(a) Compute the convex conjugate of the hinge loss $L^*(\beta)$, where $\beta$ is the dual variable. Add a proximal term and compute the conjugate of: $L^*(\beta)+\frac\gamma2\beta^2$ where $\gamma$ is a given hyperparameter that controls smoothing strength.
+(b) Explain how this transformation enables the use of subgradient-free methods while approximating the original hinge loss.
+:::
 
 The hinge $\max(0,1-\alpha)$ has a kink at $\alpha=1$, so it has no gradient there (a subgradient method is needed). The homework asked for its convex conjugate plus a proximal term $\tfrac\gamma2\beta^2$, which produces a **smoothed hinge** (quadratic near the kink, linear far away) that L-BFGS-type methods can use while staying close to the original as $\gamma\to0$. This conjugate machinery is beyond the 2026 slides — know the idea, not the algebra.
 
