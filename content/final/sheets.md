@@ -280,7 +280,7 @@ $w=(1,1)$, $\theta=2$; $yf$: $2,1,.5,-.5,2,1,.3,-.3$ ⇒ $\xi$: $0,0,.5,1.5,0,0,
 - Misclassified ($\xi>1$): 2 points. $\sum\xi=4\ge$ #errors always. SVs: $yf\le1$.
 
 ## Hinge gradient descent (PSet 9 P4)
-$J=\lVert w\rVert^2+C\sum\max(0,1-y_i(w^\top x_i-\theta))$; active set $y_if<1$:
+$J=\lVert w\rVert^2+C\sum\max(0,1-y_i(w^\top x_i-\theta))$. Margin $m=yf$; a point is **active** if $m<1$, and only active points push $w$ (by $+yx$):
 $$\nabla_wJ=2w-C\sum_{act}y_ix_i,\qquad\partial_\theta J=C\sum_{act}y_i$$
 $(1,2)+$, $(2,0)-$, $\eta=.1$: $w=(-.1,.2)$, $J=1.55$; then $(-.18,.36)$, $J=1.262$.
 

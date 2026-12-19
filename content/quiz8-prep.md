@@ -200,42 +200,101 @@ $$\text{minimise}\quad J(w,\theta)=\|w\|^2+C\sum_{i=1}^n\max\big(0,\,1-y_i(w^\to
 (c) The 0/1 loss version, $\|w\|^2+C$ (number of misclassified points), cannot be minimised this way. Explain why, in terms of its gradient.
 :::
 
-**(a)** If $m_i<1$: $\nabla_w\ell_i=-y_ix_i$, $\partial\ell_i/\partial\theta=y_i$; if $m_i>1$: both $0$. With $\mathcal A=\{i:m_i<1\}$: $\nabla_wJ=2w-C\sum_{\mathcal A}y_ix_i$, $\partial J/\partial\theta=C\sum_{\mathcal A}y_i$.
+**The idea.** Give each point a score and ask one question: is it safely on its own side? If yes, ignore it. If no, let it push $w$.
 
-**(b)**
+**(a) The gradient, in three plain facts.**
+
 :::steps
-Start: $f=0$ at both points, both in $\mathcal A$
+1 — Score and **margin** of a point ($y$ is its label)
 $$
-J=0+1+1=2
+f(x)=w^\top x-\theta,\qquad m=y\cdot f(x)
 $$
-Step 1 gradient ($w=0$)
+2 — Its hinge loss is $\max(0,\,1-m)$. If $m>1$ the loss is 0 and flat, so the point does nothing
 $$
-\nabla_wJ=0-\big[(+1)(1,2)+(-1)(2,0)\big]=(1,-2),\qquad\partial_\theta J=1-1=0
+m>1:\qquad\nabla_w\ell=\begin{bmatrix}0\\0\end{bmatrix},\qquad\frac{\partial\ell}{\partial\theta}=0
 $$
-Update
+3 — If $m<1$ the point is **active**: the loss is $1-y\,w^\top x+y\,\theta$, so differentiate that
 $$
-w=(0,0)-0.1(1,-2)=(-0.1,\,0.2),\quad\theta=0
+m<1:\qquad\nabla_w\ell=-y\,x,\qquad\frac{\partial\ell}{\partial\theta}=y
 $$
-Now $f(x_1)=-0.1+0.4=0.3$, $f(x_2)=-0.2$; $y_1f=0.3$, $y_2f=0.2$ (both still in $\mathcal A$)
+Add up: $2w$ comes from $\lVert w\rVert^2$, and only the active points contribute the rest
 $$
-J=\|w\|^2+0.7+0.8=0.05+1.5=1.55
-$$
-Step 2 gradient
-$$
-\nabla_wJ=2(-0.1,0.2)+(1,-2)=(0.8,-1.6),\qquad\partial_\theta J=0
-$$
-Update
-$$
-w=(-0.1,0.2)-0.1(0.8,-1.6)=(-0.18,\,0.36),\quad\theta=0
-$$
-Now $y_1f=-0.18+0.72=0.54$, $y_2f=0.36$
-$$
-J=0.162+0.46+0.64=1.262
+\nabla_wJ=2w-C\sum_{\text{active}}y\,x,\qquad\frac{\partial J}{\partial\theta}=C\sum_{\text{active}}y
 $$
 :::
-Both points are classified correctly after step 1, and $J$ keeps falling as the scores grow towards 1.
 
-**(c)** The number of mistakes is piecewise constant: its gradient is $0$ almost everywhere and undefined at the jumps, so gradient descent gets no direction. The hinge has a non-zero slope for every point inside the margin.
+In words: gradient descent subtracts the gradient, so each active point **pushes $w$ by a bit of $+y\,x$** (times $\eta C$). A $+1$ point pulls $w$ towards itself, a $-1$ point pushes $w$ away. The $2w$ term shrinks $w$ a little.
+
+**(b) Two steps.** The pushes $y\,x$ never change, so work them out once ($C=1$, $\eta=0.1$):
+
+:::steps
+Push from point 1, push from point 2, and their sum
+$$
+(+1)\begin{bmatrix}1\\2\end{bmatrix}=\begin{bmatrix}1\\2\end{bmatrix},\qquad(-1)\begin{bmatrix}2\\0\end{bmatrix}=\begin{bmatrix}-2\\0\end{bmatrix},\qquad\text{sum}=\begin{bmatrix}-1\\2\end{bmatrix}
+$$
+:::
+
+**Start: $w=(0,0)$, $\theta=0$.** Both margins are 0, so each point has loss 1 and $J=0+1+1=2$.
+
+**Step 1**
+
+:::steps
+Margins
+$$
+m_1=(+1)(0)=0,\qquad m_2=(-1)(0)=0
+$$
+Which are active? Both, because $0<1$. Gradient: $2w$ minus the sum of the pushes
+$$
+\nabla_wJ=2\begin{bmatrix}0\\0\end{bmatrix}-\begin{bmatrix}-1\\2\end{bmatrix}=\begin{bmatrix}1\\-2\end{bmatrix},\qquad\frac{\partial J}{\partial\theta}=(+1)+(-1)=0
+$$
+Update: new = old $-\ \eta\,\times$ gradient ($\theta$ stays 0)
+$$
+w=\begin{bmatrix}0\\0\end{bmatrix}-0.1\begin{bmatrix}1\\-2\end{bmatrix}=\begin{bmatrix}-0.1\\0.2\end{bmatrix},\qquad\theta=0
+$$
+New margins, which give the new $J$ and are also the starting margins of step 2
+$$
+\begin{aligned}m_1&=(+1)\big(-0.1(1)+0.2(2)\big)=0.3\\m_2&=(-1)\big(-0.1(2)+0.2(0)\big)=0.2\end{aligned}
+$$
+New $J$: $\lVert w\rVert^2$, plus $1-m$ for each active point
+$$
+J=\underbrace{0.01+0.04}_{\lVert w\rVert^2}+\underbrace{(1-0.3)}_{\text{point 1}}+\underbrace{(1-0.2)}_{\text{point 2}}=0.05+0.7+0.8=1.55
+$$
+:::
+
+**Step 2**
+
+:::steps
+Margins (from above)
+$$
+m_1=0.3,\qquad m_2=0.2
+$$
+Which are active? Both again, because $0.3<1$ and $0.2<1$. Gradient: the pushes are the same, but $2w$ is no longer zero
+$$
+\nabla_wJ=2\begin{bmatrix}-0.1\\0.2\end{bmatrix}-\begin{bmatrix}-1\\2\end{bmatrix}=\begin{bmatrix}-0.2+1\\0.4-2\end{bmatrix}=\begin{bmatrix}0.8\\-1.6\end{bmatrix},\qquad\frac{\partial J}{\partial\theta}=0
+$$
+Update
+$$
+w=\begin{bmatrix}-0.1\\0.2\end{bmatrix}-0.1\begin{bmatrix}0.8\\-1.6\end{bmatrix}=\begin{bmatrix}-0.18\\0.36\end{bmatrix},\qquad\theta=0
+$$
+New margins
+$$
+\begin{aligned}m_1&=(+1)\big(-0.18(1)+0.36(2)\big)=0.54\\m_2&=(-1)\big(-0.18(2)+0.36(0)\big)=0.36\end{aligned}
+$$
+New $J$
+$$
+J=\underbrace{0.0324+0.1296}_{\lVert w\rVert^2}+(1-0.54)+(1-0.36)=0.162+0.46+0.64=1.262
+$$
+:::
+
+:::result
+$$
+\boxed{\,w:\ (0,0)\to(-0.1,\ 0.2)\to(-0.18,\ 0.36),\qquad\theta=0,\qquad J:\ 2\to1.55\to1.262\,}
+$$
+:::
+
+Both margins keep growing ($0\to0.3\to0.54$ and $0\to0.2\to0.36$) and $J$ keeps falling: it is working. Once a point's margin passes 1, it stops being active and stops pushing.
+
+**(c)** The number of mistakes only jumps between whole numbers. Nudge $w$ slightly and the count usually does not change, so its gradient is 0 almost everywhere (and undefined at the jumps): gradient descent gets no direction. The hinge has a slope for every point with $m<1$.
 
 ### P5 · A kernel SVM for an "XOR" pattern
 
